@@ -301,7 +301,7 @@ export const sitePageSeo = {
       {
         h2: "How it works",
         paragraphs: [
-          "On open and Refresh, headlines are fetched live via rss2json.com. The page also auto-refreshes about every 5 minutes. A snapshot file (updated about every 5 minutes via GitHub Actions) is used if live fetch fails. We do not host full article text.",
+          "On open and Refresh, headlines are fetched live via rss2json.com. The page also auto-refreshes about every 5 minutes. A snapshot file (refreshed every few hours) is used if live fetch fails. We do not host full article text.",
         ],
       },
     ],
