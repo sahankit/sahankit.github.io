@@ -2852,7 +2852,9 @@ const sitemapEntries = [
   ...blogPosts.map((p) => ({ loc: p.path, bucket: "guides", category: p.topic || "tools" })),
   { loc: "/y-chat/blog/", bucket: "guides", category: "chat" },
   ...chatBlogPosts.map((p) => ({ loc: p.path, bucket: "guides", category: "chat" })),
-  ...micrositeUrls.map((u) => ({ loc: u })),
+  ...micrositeUrls
+    .filter((u) => shouldIndexMicrosite({ slug: u.slice(1, -1) }))
+    .map((u) => ({ loc: u })),
   ...tools
     .filter((t) => shouldIndexEnglishTool(t))
     .map((t) => ({
