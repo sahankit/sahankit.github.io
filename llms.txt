@@ -1,0 +1,69 @@
+# ToolHQ
+> Free, private, in-browser calculators and converters. Most tools never upload your files. Canonical host: https://thetoolhq.com
+
+ToolHQ is a utilities site (not a government, bank, or tax-filing portal). Tax and EMI figures are illustrations for FY 2026–27 unless a page says otherwise.
+
+## Hubs
+- [Home](https://thetoolhq.com/): search all calculators
+- [India utilities](https://thetoolhq.com/india/): income tax, GST, PAN, UPI, HRA
+- [Finance](https://thetoolhq.com/finance/): EMI, SIP, FD, GST
+- [PDF & images](https://thetoolhq.com/design/): compress, resize, merge PDF
+- [Developer](https://thetoolhq.com/dev/): JSON, cron, JWT, schema
+- [SEO lab](https://thetoolhq.com/seo-lab/): meta, schema, SERP preview
+
+## Chat (Y-Chat)
+- [Y-Chat — free Yahoo-style chat rooms](https://thetoolhq.com/y-chat/): guest rooms + private messenger in the browser (18+)
+- [Y-Chat guide](https://thetoolhq.com/guides/y-chat-guide/)
+- [Y-Chat blog](https://thetoolhq.com/blog/): chat-only posts (rooms, guest nicknames, messenger)
+- [Chat rooms guide](https://thetoolhq.com/y-chat/chat-rooms.html)
+- [Private messenger guide](https://thetoolhq.com/y-chat/messenger.html)
+
+## India tax calculators (FY 2026–27)
+- [Income tax calculator (new vs old regime)](https://thetoolhq.com/income-tax-calculator/)
+- [Income tax on ₹10 LPA](https://thetoolhq.com/income-tax-on-10-lpa-fy-2026-27/)
+- [Income tax on ₹12.75 LPA (87A zero-tax threshold)](https://thetoolhq.com/income-tax-on-12-75-lpa-fy-2026-27/)
+- [Income tax on ₹15 LPA](https://thetoolhq.com/income-tax-on-15-lpa-fy-2026-27/)
+- [Income tax on ₹18 LPA](https://thetoolhq.com/income-tax-on-18-lpa-fy-2026-27/)
+- [Income tax on ₹20 LPA](https://thetoolhq.com/income-tax-on-20-lpa-fy-2026-27/)
+- [Income tax on ₹25 LPA](https://thetoolhq.com/income-tax-on-25-lpa-fy-2026-27/)
+- [Income tax on ₹30 LPA](https://thetoolhq.com/income-tax-on-30-lpa-fy-2026-27/)
+- [HRA exemption calculator](https://thetoolhq.com/hra-calculator/)
+- [Rent receipt generator](https://thetoolhq.com/rent-receipt-generator/)
+- [Old vs new tax regime](https://thetoolhq.com/old-vs-new-tax-regime-calculator/)
+- [Capital gains & indexation](https://thetoolhq.com/india-capital-gains-tax-calculator/)
+- [FY 2026–27 slab reference](https://thetoolhq.com/guides/india-income-tax-slabs-fy-2026-27/)
+
+## Loans, SIP, GST
+- [EMI calculator](https://thetoolhq.com/emi-calculator/)
+- [Home loan EMI](https://thetoolhq.com/home-loan-calculator/)
+- [Home loan prepayment](https://thetoolhq.com/home-loan-prepayment-calculator/)
+- [SBI home loan EMI preset](https://thetoolhq.com/sbi-home-loan-emi-calculator/)
+- [HDFC home loan EMI preset](https://thetoolhq.com/hdfc-home-loan-emi-calculator/)
+- [ICICI home loan EMI preset](https://thetoolhq.com/icici-home-loan-emi-calculator/)
+- [No-cost EMI true cost (GST on interest)](https://thetoolhq.com/no-cost-emi-calculator/)
+- [SIP calculator](https://thetoolhq.com/sip-calculator/)
+- [Step-up SIP](https://thetoolhq.com/step-up-sip-calculator/)
+- [FD vs liquid/arbitrage fund](https://thetoolhq.com/fd-vs-liquid-fund-calculator/)
+- [GST calculator](https://thetoolhq.com/gst-calculator/)
+
+## Exam photo & PDF utilities
+- [Reduce image size in KB](https://thetoolhq.com/reduce-image-size-in-kb/)
+- [UPSC photo & signature resizer](https://thetoolhq.com/upsc-photo-signature-resizer/)
+- [SSC photo resizer](https://thetoolhq.com/ssc-photo-resizer/)
+- [IBPS / SBI photo & thumb resizer](https://thetoolhq.com/ibps-sbi-photo-thumb-resizer/)
+- [NEET / JEE photo & postcard](https://thetoolhq.com/neet-jee-photo-postcard-converter/)
+- [PAN photo & signature resizer](https://thetoolhq.com/pan-card-photo-signature-resizer/)
+- [Compress PDF](https://thetoolhq.com/compress-pdf/)
+- [Merge PDF](https://thetoolhq.com/pdf-merge/)
+
+## Developer & AI-search utilities
+- [llms.txt generator](https://thetoolhq.com/llms-txt-generator/)
+- [JSON-LD schema generator](https://thetoolhq.com/schema-markup-generator/)
+- [Cron helper (IST / UTC next runs)](https://thetoolhq.com/cron-helper/)
+- [Cron next run calculator](https://thetoolhq.com/cron-next-run-calculator/)
+- [UPI payment QR & deep link](https://thetoolhq.com/upi-payment-link-generator/)
+- [Visa requirements for Indian passport](https://thetoolhq.com/visa-requirements-india/)
+
+## Optional
+- [This llms.txt](https://thetoolhq.com/llms.txt)
+- [Sitemap index](https://thetoolhq.com/sitemap-index.xml)
