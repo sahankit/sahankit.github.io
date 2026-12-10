@@ -1,0 +1,139 @@
+/**
+ * Crawl/index policy for AdSense quality: thin, novelty, UGC, and translated duplicates.
+ */
+
+/** English tools that stay indexable and may receive shared SEO fillers. */
+export const PREMIUM_SEO_TOOLS = new Set([
+  "income-tax-calculator.html",
+  "gst-calculator.html",
+  "gst-inclusive-calculator.html",
+  "reverse-gst-calculator.html",
+  "emi-calculator.html",
+  "sip-calculator.html",
+  "step-up-sip-calculator.html",
+  "hra-calculator.html",
+  "salary-breakup-calculator.html",
+  "ctc-to-in-hand-calculator.html",
+  "old-vs-new-tax-regime-calculator.html",
+  "advance-tax-calculator.html",
+  "nps-tier-1-calculator.html",
+  "india-capital-gains-tax-calculator.html",
+  "fd-vs-liquid-fund-calculator.html",
+  "ltcg-tax-calculator.html",
+  "stcg-tax-calculator.html",
+  "pdf-merge.html",
+  "compress-pdf.html",
+  "reduce-image-size-in-kb.html",
+  "word-counter.html",
+  "character-counter.html",
+  "json-formatter.html",
+  "personal-loan-calculator.html",
+  "home-loan-calculator.html",
+  "fd-calculator.html",
+  "epf-calculator.html",
+  "upi-payment-link-generator.html",
+  "form-16-calculator.html",
+  "no-cost-emi-calculator.html",
+  "ppf-calculator.html",
+  "gratuity-calculator.html",
+  "rent-receipt-generator.html",
+  "pdf-to-word.html",
+  "qr-code-generator.html",
+  "salary-hike-calculator.html",
+  "eighth-pay-commission-calculator.html",
+  "gst-interest-late-fee-calculator.html",
+  "whatsapp-link.html",
+  "tds-calculator.html",
+  "car-loan-calculator.html",
+  "attendance-calculator.html",
+  "fica-tax-calculator.html",
+  "self-employment-tax-calculator.html",
+  "paycheck-calculator.html",
+  "sales-tax-calculator.html",
+  "vat-calculator.html",
+  "nigeria-paye-calculator.html",
+  "kenya-paye-calculator.html",
+  "south-africa-paye-calculator.html",
+  "africa-vat-calculator.html",
+  "mpesa-fee-calculator.html",
+  "uae-vat-calculator.html",
+  "saudi-vat-calculator.html",
+  "gcc-vat-calculator.html",
+  "uae-gratuity-calculator.html",
+  "saudi-end-of-service-calculator.html",
+  "qatar-gratuity-calculator.html",
+  "bahrain-vat-calculator.html",
+  "oman-vat-calculator.html",
+  "egypt-vat-calculator.html",
+  "egypt-income-tax-calculator.html",
+  "uae-corporate-tax-calculator.html",
+  "uae-salary-calculator.html",
+  "zakat-calculator.html",
+  "nigeria-vat-calculator.html",
+  "kenya-vat-calculator.html",
+  "south-africa-vat-calculator.html",
+  "ghana-paye-calculator.html",
+  "nigeria-corporate-tax-calculator.html",
+  "kenya-corporate-tax-calculator.html",
+  "uif-calculator.html",
+  "philippines-salary-calculator.html",
+  "bir-withholding-tax-calculator.html",
+  "sss-contribution-calculator.html",
+  "philhealth-contribution-calculator.html",
+  "pag-ibig-contribution-calculator.html",
+  "13th-month-pay-calculator.html",
+  "philippines-income-tax-calculator.html",
+]);
+
+const NOINDEX_CATEGORIES = new Set(["games", "chat", "tests"]);
+
+const INDEX_CATEGORIES = new Set([
+  "india",
+  "calculators",
+  "documents",
+  "writing",
+  "developer",
+  "seo",
+  "productivity",
+  "design",
+]);
+
+const NOINDEX_TOOL_FILES = new Set([
+  "free-online-chat.html",
+  "hindi-chat.html",
+  "study-chat.html",
+  "anonymous-chat.html",
+  "osint-search.html",
+  "love-calculator.html",
+]);
+
+const NOINDEX_MICROSITE_SLUGS = new Set([
+  "osint",
+  "health",
+  "chat",
+  "games",
+  "online-tests",
+  "quiz",
+  // brief is indexed (news hub) — keep crawlable
+]);
+
+export function shouldIndexEnglishTool(tool) {
+  if (!tool?.file) return false;
+  if (NOINDEX_CATEGORIES.has(tool.category)) return false;
+  if (NOINDEX_TOOL_FILES.has(tool.file)) return false;
+  if (PREMIUM_SEO_TOOLS.has(tool.file)) return true;
+  return INDEX_CATEGORIES.has(tool.category);
+}
+
+/** Machine-translated tool pages stay noindex until they have unique copy. */
+export function shouldIndexLocaleToolPage() {
+  return false;
+}
+
+export function allowGenericSeoBoilerplate(tool) {
+  return PREMIUM_SEO_TOOLS.has(tool?.file);
+}
+
+export function shouldIndexMicrosite(def) {
+  return Boolean(def?.slug) && !NOINDEX_MICROSITE_SLUGS.has(def.slug);
+}
