@@ -133,6 +133,7 @@ import { buildInfoPages } from "./site-legal.mjs";
 import {
   shouldIndexEnglishTool,
   shouldIndexLocaleToolPage,
+  visibleWordCount,
   shouldIndexMicrosite,
 } from "./seo-index-policy.mjs";
 import { buildBriefFeedsJson } from "./fetch-brief-feeds.mjs";
@@ -346,7 +347,7 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   const robots = opts.noindex ? "noindex, follow" : "index, follow, max-image-preview:large";
   // Preconnect only — AdSense/GA scripts load after first paint via ads.js / analytics.js
   // so they do not compete with render-blocking CSS on mobile Slow 4G.
-  const adHead = opts.noAds
+  const adHead = opts.noAds || opts.noindex
     ? ""
     : `
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
@@ -379,7 +380,7 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <meta property="og:url" content="${canonical}" />
   <meta property="og:locale" content="${opts.ogLocale || localeMeta(opts.lang || DEFAULT_LOCALE).ogLocale}" />
   ${ogLocaleAlternateTags(opts.lang || DEFAULT_LOCALE)}
-  ${opts.hreflang !== false && (opts.hreflangPath || opts.hreflangHome) ? hreflangHeadTags(BASE, opts.hreflangPath || "/") : ""}
+  ${opts.hreflang !== false && !opts.noindex && (opts.hreflangPath || opts.hreflangHome) ? hreflangHeadTags(BASE, opts.hreflangPath || "/") : ""}
   ${opts.lang ? `<meta http-equiv="content-language" content="${escapeMeta(localeMeta(opts.lang).hreflang)}" />` : ""}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:image:width" content="1200" />
@@ -391,7 +392,7 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <meta name="twitter:image" content="${ogImage}" />
   <script id="cookieyes" type="text/javascript" src="${COOKIEYES_SCRIPT}" defer></script>
   <script src="/assets/analytics.js" defer></script>
-  ${opts.noAds ? "" : '<script src="/assets/ads.js" defer></script>\n  '}
+  ${opts.noAds || opts.noindex ? "" : '<script src="/assets/ads.js" defer></script>\n  '}
   <script src="/assets/tool-busy.js" defer></script>
   <script src="/assets/site-ui.js" defer></script>
   <script src="/assets/printable.js" defer></script>
@@ -476,7 +477,7 @@ function page(urlPath, title, desc, mainHtml, breadcrumb = "", opts = {}) {
 <head>${headCommon(title, desc, canonicalPath, opts.keywords || "", opts)}
 ${buildJsonLd(title, desc, canonicalPath, opts)}
 </head>
-<body${opts.noAds ? ' class="no-ads"' : ""}>
+<body${opts.noAds || opts.noindex ? ' class="no-ads"' : ""}>
 ${navHtml(opts.isHome, lang, pagePath)}
 <main class="wrap" id="main">
 ${breadcrumb}
@@ -2270,6 +2271,9 @@ function fullMain(file, entity) {
   return body + related + (seo ? renderSeoHtml({ ...seo, related: [] }) : "");
 }
 
+/** English tool files that passed the index policy (including the thin-content gate). */
+const indexedToolFiles = new Set();
+
 for (const t of tools) {
   const seo = resolveSeo(t.file, t);
   const canonical = seo?.canonicalPath || canonicalFromFile(t.file);
@@ -2283,14 +2287,18 @@ for (const t of tools) {
   const bc = breadcrumbHtml(crumbs);
   const main = fullMain(t.file, t);
   const allowAds = adsAllowedForTool(t);
+  const indexable = shouldIndexEnglishTool(t, visibleWordCount(main));
+  if (indexable) indexedToolFiles.add(t.file);
   const opts = {
     ...pageOpts(t.file, t),
     canonical,
     breadcrumbs: crumbs,
+    // Translated tool pages are noindex, so do not advertise them as hreflang alternates.
+    hreflang: shouldIndexLocaleToolPage(),
     hreflangPath: canonical,
     pagePath: canonical,
-    noAds: !allowAds,
-    noindex: !shouldIndexEnglishTool(t),
+    noAds: !allowAds || !indexable,
+    noindex: !indexable,
   };
   write(t.file, redirectPage(canonical));
   write(`${t.file.replace(/\.html$/, "")}/index.html`, page(canonical, title, desc, main, bc, opts));
@@ -2301,7 +2309,7 @@ for (const t of tools) {
     leadFallback: t.cardDesc,
     metaRaw: buildMetaDescription(seo?.metaDescription || t.desc, t.card),
     noindex: !shouldIndexLocaleToolPage(),
-    noAds: !allowAds,
+    noAds: true,
   });
 }
 
@@ -2420,7 +2428,8 @@ function writeLandingPreset(preset, raw, main) {
     howTo,
     canonical: preset.path,
     softwareApp: true,
-    hreflangPath: preset.path,
+    // English-only landing pages: no translated copies exist, so no hreflang cluster.
+    hreflang: false,
     pagePath: preset.path,
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -2856,7 +2865,7 @@ const sitemapEntries = [
     .filter((u) => shouldIndexMicrosite({ slug: u.slice(1, -1) }))
     .map((u) => ({ loc: u })),
   ...tools
-    .filter((t) => shouldIndexEnglishTool(t))
+    .filter((t) => indexedToolFiles.has(t.file))
     .map((t) => ({
       loc: canonicalFromFile(t.file),
       category: t.category,

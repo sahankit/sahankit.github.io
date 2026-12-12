@@ -83,6 +83,13 @@ export const PREMIUM_SEO_TOOLS = new Set([
   "pag-ibig-contribution-calculator.html",
   "13th-month-pay-calculator.html",
   "philippines-income-tax-calculator.html",
+  // Curated sitemap-seed pages (UK/health/business) that Search Console already shows impressions for.
+  "uk-stamp-duty-calculator.html",
+  "uk-take-home-pay-calculator.html",
+  "margin-calculator.html",
+  "calorie-calculator.html",
+  "bmr-calculator.html",
+  "llms-txt-generator.html",
 ]);
 
 const NOINDEX_CATEGORIES = new Set(["games", "chat", "tests"]);
@@ -117,12 +124,34 @@ const NOINDEX_MICROSITE_SLUGS = new Set([
   // brief is indexed (news hub) — keep crawlable
 ]);
 
-export function shouldIndexEnglishTool(tool) {
+/**
+ * Non-premium tools need at least this many words of visible page text (tool UI + guidance + FAQs)
+ * to be indexed and to carry ads. Thinner pages stay usable but are noindex and ad-free, which
+ * avoids "low value content" signals for both Google Search and AdSense.
+ */
+export const MIN_INDEX_WORDS = 250;
+
+/** Visible word count of an HTML fragment (scripts, styles and tags removed). */
+export function visibleWordCount(html) {
+  const text = String(html || "")
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * @param {object} tool
+ * @param {number} [wordCount] visible words on the built page; when given, thin non-premium pages are excluded.
+ */
+export function shouldIndexEnglishTool(tool, wordCount) {
   if (!tool?.file) return false;
   if (NOINDEX_CATEGORIES.has(tool.category)) return false;
   if (NOINDEX_TOOL_FILES.has(tool.file)) return false;
   if (PREMIUM_SEO_TOOLS.has(tool.file)) return true;
-  return INDEX_CATEGORIES.has(tool.category);
+  if (!INDEX_CATEGORIES.has(tool.category)) return false;
+  if (typeof wordCount === "number" && wordCount < MIN_INDEX_WORDS) return false;
+  return true;
 }
 
 /** Machine-translated tool pages stay noindex until they have unique copy. */

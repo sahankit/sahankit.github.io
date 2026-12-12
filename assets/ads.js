@@ -9,6 +9,9 @@
     if (document.documentElement.classList.contains("no-ads") || document.body?.classList.contains("no-ads")) {
       return false;
     }
+    // Never serve ads on pages we ask search engines not to index (thin, translated, utility pages).
+    const robots = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
+    if (/noindex/i.test(robots)) return false;
     try {
       if (document.cookie.includes("cookieyes-advertisement=no")) return false;
     } catch {
@@ -17,13 +20,17 @@
     return true;
   }
 
-  function pickSlot(slots) {
-    if (!slots || typeof slots !== "object") return "";
-    for (const key of ["toolTop", "toolBelow", "display", "guide"]) {
-      const id = String(slots[key] || "").trim();
-      if (/^\d+$/.test(id)) return id;
+  /** Supports `{ "slots": { "toolTop": "123" } }` and the single-slot form `{ "slot": "123" }`. */
+  function pickSlot(cfg) {
+    const slots = cfg && typeof cfg.slots === "object" ? cfg.slots : null;
+    if (slots) {
+      for (const key of ["toolTop", "toolBelow", "display", "guide"]) {
+        const id = String(slots[key] || "").trim();
+        if (/^\d+$/.test(id)) return id;
+      }
     }
-    return "";
+    const single = String(cfg?.slot || "").trim();
+    return /^\d+$/.test(single) ? single : "";
   }
 
   function loadAdSense(client) {
@@ -88,7 +95,7 @@
         .then((res) => (res.ok ? res.json() : null))
         .then((cfg) => {
           const client = /^ca-pub-\d+$/.test(String(cfg?.client || "")) ? cfg.client : DEFAULT_CLIENT;
-          const slot = pickSlot(cfg?.slots);
+          const slot = pickSlot(cfg);
           if (!slot) return;
           return loadAdSense(client).then(() => {
             for (const host of hosts) mountSlot(host, client, slot);

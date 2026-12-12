@@ -20,6 +20,10 @@ export function buildInfoPages({ siteName, toolCount }) {
 <p>A few tools need a public service to answer a question—for example the domain age checker queries public RDAP records and the IP lookup asks ipify.org for your public IP address.</p>
 <h2>Accuracy</h2>
 <p>Calculators give estimates based on the formulas and rates shown on each page. They are not financial, tax, legal, or medical advice—confirm important numbers with a qualified professional or the official source. See our <a href="/disclaimer/">disclaimer</a>.</p>
+<h2>Where the numbers come from</h2>
+<p>Each calculator shows its formula and a worked example on the page, so you can check the arithmetic yourself. Tax and payroll calculators follow published government rules: India income-tax slabs and deductions from the Income Tax Department and the Finance Act, GST rates from the CBIC and GST Council notifications, and loan EMIs from the standard reducing-balance formula. Country pages for the UK, EU, Africa, the Middle East and the Philippines use the official tax authority rates for that country. Rates change, so check the figures against the official source before filing or signing anything.</p>
+<h2>Corrections</h2>
+<p>If you find a wrong figure, an outdated rate or a bug, email <a href="mailto:${mail}">${mail}</a> with the page address and what you expected. Verified errors are fixed in the next site update.</p>
 <h2>Cost</h2>
 <p>Every tool is free with no account. The site is supported by advertising; see the <a href="/privacy/">privacy policy</a> for how ads work.</p>
 <h2>Publisher</h2>
