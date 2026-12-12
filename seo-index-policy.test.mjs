@@ -5,7 +5,8 @@ import {
   shouldIndexLocaleToolPage,
   shouldIndexMicrosite,
   visibleWordCount,
-  MIN_INDEX_WORDS,
+  toolHasEnoughContentForAds,
+  MIN_AD_WORDS,
 } from "./seo-index-policy.mjs";
 import { enrichToolSeo } from "./seo-build.mjs";
 
@@ -23,11 +24,12 @@ assert(!shouldIndexEnglishTool({ file: "love-calculator.html", category: "calcul
 assert(!shouldIndexEnglishTool({ file: "free-online-chat.html", category: "chat" }), "chat landings must be noindex");
 assert(!shouldIndexEnglishTool({ file: "2048-game.html", category: "games" }), "games must be noindex");
 assert(!shouldIndexEnglishTool({ file: "webcam-test.html", category: "tests" }), "device tests must be noindex");
-// Thin-content gate: non-premium tools need MIN_INDEX_WORDS; premium tools are always indexed.
-assert(!shouldIndexEnglishTool({ file: "kph-to-mph-converter.html", category: "calculators" }, 160), "thin converter must be noindex");
-assert(shouldIndexEnglishTool({ file: "kph-to-mph-converter.html", category: "calculators" }, MIN_INDEX_WORDS), "converter with enough copy is indexed");
-assert(shouldIndexEnglishTool({ file: "kph-to-mph-converter.html", category: "calculators" }), "no word count keeps category policy");
-assert(shouldIndexEnglishTool({ file: "income-tax-calculator.html", category: "india" }, 10), "premium tools ignore word gate");
+// Thin pages stay indexed; only ads are gated by word count (premium tools always qualify).
+const thinConverter = { file: "kph-to-mph-converter.html", category: "calculators" };
+assert(shouldIndexEnglishTool(thinConverter), "thin converter stays indexed");
+assert(!toolHasEnoughContentForAds(thinConverter, 160), "thin converter must be ad-free");
+assert(toolHasEnoughContentForAds(thinConverter, MIN_AD_WORDS), "converter with enough copy may carry ads");
+assert(toolHasEnoughContentForAds({ file: "income-tax-calculator.html" }, 10), "premium tools ignore word gate");
 assert(visibleWordCount("<p>one two</p><script>x y z</script><style>a b</style> three &amp; four") === 4, "visibleWordCount strips scripts, styles, tags, entities");
 assert(!shouldIndexLocaleToolPage(), "locale tool pages must be noindex");
 assert(shouldIndexMicrosite({ slug: "finance" }), "finance hub stays indexed");

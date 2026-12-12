@@ -126,10 +126,10 @@ const NOINDEX_MICROSITE_SLUGS = new Set([
 
 /**
  * Non-premium tools need at least this many words of visible page text (tool UI + guidance + FAQs)
- * to be indexed and to carry ads. Thinner pages stay usable but are noindex and ad-free, which
- * avoids "low value content" signals for both Google Search and AdSense.
+ * to carry ads. Thinner pages stay indexed and fully usable, but are ad-free so AdSense never
+ * sees "low value content" pages with ads on them.
  */
-export const MIN_INDEX_WORDS = 250;
+export const MIN_AD_WORDS = 250;
 
 /** Visible word count of an HTML fragment (scripts, styles and tags removed). */
 export function visibleWordCount(html) {
@@ -140,18 +140,18 @@ export function visibleWordCount(html) {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-/**
- * @param {object} tool
- * @param {number} [wordCount] visible words on the built page; when given, thin non-premium pages are excluded.
- */
+/** Ads only on premium tools or pages with enough original copy. */
+export function toolHasEnoughContentForAds(tool, wordCount) {
+  if (PREMIUM_SEO_TOOLS.has(tool?.file)) return true;
+  return typeof wordCount === "number" ? wordCount >= MIN_AD_WORDS : true;
+}
+
 export function shouldIndexEnglishTool(tool, wordCount) {
   if (!tool?.file) return false;
   if (NOINDEX_CATEGORIES.has(tool.category)) return false;
   if (NOINDEX_TOOL_FILES.has(tool.file)) return false;
   if (PREMIUM_SEO_TOOLS.has(tool.file)) return true;
-  if (!INDEX_CATEGORIES.has(tool.category)) return false;
-  if (typeof wordCount === "number" && wordCount < MIN_INDEX_WORDS) return false;
-  return true;
+  return INDEX_CATEGORIES.has(tool.category);
 }
 
 /** Machine-translated tool pages stay noindex until they have unique copy. */

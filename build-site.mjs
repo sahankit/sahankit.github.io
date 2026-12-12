@@ -134,6 +134,7 @@ import {
   shouldIndexEnglishTool,
   shouldIndexLocaleToolPage,
   visibleWordCount,
+  toolHasEnoughContentForAds,
   shouldIndexMicrosite,
 } from "./seo-index-policy.mjs";
 import { buildBriefFeedsJson } from "./fetch-brief-feeds.mjs";
@@ -2271,9 +2272,6 @@ function fullMain(file, entity) {
   return body + related + (seo ? renderSeoHtml({ ...seo, related: [] }) : "");
 }
 
-/** English tool files that passed the index policy (including the thin-content gate). */
-const indexedToolFiles = new Set();
-
 for (const t of tools) {
   const seo = resolveSeo(t.file, t);
   const canonical = seo?.canonicalPath || canonicalFromFile(t.file);
@@ -2287,8 +2285,9 @@ for (const t of tools) {
   const bc = breadcrumbHtml(crumbs);
   const main = fullMain(t.file, t);
   const allowAds = adsAllowedForTool(t);
-  const indexable = shouldIndexEnglishTool(t, visibleWordCount(main));
-  if (indexable) indexedToolFiles.add(t.file);
+  const indexable = shouldIndexEnglishTool(t);
+  // Thin pages stay indexed but ad-free (AdSense low-value-content protection).
+  const adsOk = allowAds && toolHasEnoughContentForAds(t, visibleWordCount(main));
   const opts = {
     ...pageOpts(t.file, t),
     canonical,
@@ -2297,7 +2296,7 @@ for (const t of tools) {
     hreflang: shouldIndexLocaleToolPage(),
     hreflangPath: canonical,
     pagePath: canonical,
-    noAds: !allowAds || !indexable,
+    noAds: !adsOk,
     noindex: !indexable,
   };
   write(t.file, redirectPage(canonical));
@@ -2865,7 +2864,7 @@ const sitemapEntries = [
     .filter((u) => shouldIndexMicrosite({ slug: u.slice(1, -1) }))
     .map((u) => ({ loc: u })),
   ...tools
-    .filter((t) => indexedToolFiles.has(t.file))
+    .filter((t) => shouldIndexEnglishTool(t))
     .map((t) => ({
       loc: canonicalFromFile(t.file),
       category: t.category,
