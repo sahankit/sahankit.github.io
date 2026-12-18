@@ -132,6 +132,7 @@ import { batch58Tools } from "./tools-batch58.mjs";
 import { batch58PageSeo } from "./seo-batch58.mjs";
 import { batch59Tools } from "./tools-batch59.mjs";
 import { batch59PageSeo } from "./seo-batch59.mjs";
+import { dataGuides, dataGuidesPageSeo } from "./data-pages.mjs";
 import { EXAM_PORTAL_PRESETS, examPortalPageSeo } from "./exam-portal-presets.mjs";
 import { BANK_EMI_PRESETS, CREDIT_NOCOST_PRESET, emiPresetPageSeo } from "./seo-emi-presets.mjs";
 import { buildLlmsTxt } from "./llms-txt.mjs";
@@ -255,6 +256,7 @@ const pageSeo = {
   ...batch57PageSeo,
   ...batch58PageSeo,
   ...batch59PageSeo,
+  ...dataGuidesPageSeo,
   ...sitePageSeo,
   ...referencePageSeo,
 };
@@ -2057,6 +2059,7 @@ const guides = [
     body: `<h1>Advance tax calendar</h1>${ad}
 <p>Estimate liability with the <a href="/income-tax-calculator/">income tax calculator</a>. Slab reference: <a href="${INDIA_INCOME_TAX_FY.slabsGuidePath}">FY ${INDIA_INCOME_TAX_FY.fyLabel} slabs</a>.</p>`,
   },
+  ...dataGuides(ad),
 ];
 
 const infoPages = buildInfoPages({ siteName: SITE_NAME, toolCount: tools.length });

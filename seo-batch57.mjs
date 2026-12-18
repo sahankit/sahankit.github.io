@@ -105,6 +105,7 @@ export const batch57PageSeo = {
     sitemapPriority: "0.9",
     directAnswer: `Under the One Big Beautiful Bill Act, workers in a listed tipped occupation can deduct up to <strong>$25,000</strong> of qualified tips on Schedule 1-A for 2025–2028. The deduction drops by $100 for each full $1,000 of modified AGI over $150,000 ($300,000 married filing jointly). Example: single, MAGI $160,000, $20,000 of tips → deduction ${usd(tipsEx1.d)}, saving about ${usd(tipsEx1.s)} of 2026 federal income tax.`,
     related: [
+      { href: "/guides/no-tax-on-tips-savings-2026/", label: "Tips savings tables, 2026" },
       { href: "/no-tax-on-overtime-calculator/", label: "No tax on overtime" },
       { href: "/senior-deduction-calculator/", label: "Senior $6,000 deduction" },
       { href: "/federal-income-tax-calculator/", label: "Federal income tax" },

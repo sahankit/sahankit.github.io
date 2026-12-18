@@ -42,6 +42,7 @@ jobs:
             --exclude='i18n/' \
             --exclude='content/' \
             --exclude='docs/' \
+            --exclude='wordpress-plugin/' \
             --exclude='content-dates.json' \
             --exclude='*.mjs' \
             --exclude='package.json' \
