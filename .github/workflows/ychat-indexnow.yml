@@ -20,14 +20,14 @@ jobs:
               "key": "ychatindexnow2026feb9a7b3c4d5e6f708192",
               "keyLocation": "https://thetoolhq.com/y-chat/ychatindexnow2026feb9a7b3c4d5e6f708192.txt",
               "urlList": [
-                "https://thetoolhq.com/y-chat/index.html",
+                "https://thetoolhq.com/y-chat/",
                 "https://thetoolhq.com/y-chat/chat-rooms.html",
                 "https://thetoolhq.com/y-chat/messenger.html",
                 "https://thetoolhq.com/y-chat/terms.html",
                 "https://thetoolhq.com/y-chat/privacy.html",
-                "https://thetoolhq.com/blog/",
-                "https://thetoolhq.com/blog/yahoo-style-chat-rooms-browser/",
-                "https://thetoolhq.com/blog/guest-chat-without-signup/",
-                "https://thetoolhq.com/blog/building-browser-chat-rooms/"
+                "https://thetoolhq.com/y-chat/blog/",
+                "https://thetoolhq.com/y-chat/blog/yahoo-style-chat-rooms-browser/",
+                "https://thetoolhq.com/y-chat/blog/guest-chat-without-signup/",
+                "https://thetoolhq.com/y-chat/blog/building-browser-chat-rooms/"
               ]
             }' || true

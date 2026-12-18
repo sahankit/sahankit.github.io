@@ -2314,7 +2314,7 @@ for (const t of tools) {
     ...pageOpts(t.file, t),
     canonical,
     breadcrumbs: crumbs,
-    // Only indexable translations (Hindi) stay in the cluster; seo-finalize.mjs drops noindex alternates.
+    // Only indexable translations stay in the cluster; seo-finalize.mjs drops noindex alternates.
     hreflang: PREFIX_LOCALES.some((code) => shouldIndexLocaleToolPage(code)),
     hreflangPath: canonical,
     pagePath: canonical,
@@ -2930,7 +2930,9 @@ const sitemapIndexable = sitemapUnique;
 function sitemapBucket(e) {
   if (e.bucket) return e.bucket;
   const loc = e.loc;
-  if (/^\/(zh|hi|es|ar|fr|pt|ru|bn|ja|de|ko|id|tr|vi)(\/|$)/.test(loc)) return "locales";
+  const localeMatch = /^\/(zh|hi|es|ar|fr|pt|ru|bn|ja|de|ko|id|tr|vi)(\/|$)/.exec(loc);
+  // One sitemap per language keeps each file small and shows per-language coverage in Search Console.
+  if (localeMatch) return `locale-${localeMatch[1]}`;
   if (
     loc === "/" ||
     loc === "/languages/" ||
@@ -2964,7 +2966,7 @@ ${entries
 </urlset>
 `;
 
-write("sitemap.xml", urlsetXml(sitemapIndexable.filter((e) => sitemapBucket(e) !== "locales")));
+write("sitemap.xml", urlsetXml(sitemapIndexable.filter((e) => !sitemapBucket(e).startsWith("locale-"))));
 
 /** Small file for GSC — some *.github.io properties fail on the full sitemap fetch. */
 const seedPaths = new Set([
@@ -3091,7 +3093,7 @@ const SITEMAP_FILES = [
   "dev-writing",
   "guides",
   "tools",
-  "locales",
+  ...PREFIX_LOCALES.map((code) => `locale-${code}`),
 ];
 const sitemapPartPaths = [];
 for (const name of SITEMAP_FILES) {
@@ -3115,7 +3117,8 @@ ${sitemapPartPaths
 write("sitemap-index.xml", sitemapIndex);
 
 for (const name of fs.readdirSync(ROOT)) {
-  if (/^sitemap-part-\d+\.xml$/.test(name)) {
+  // sitemap-locales.xml was split into sitemap-locale-<code>.xml.
+  if (/^sitemap-part-\d+\.xml$/.test(name) || name === "sitemap-locales.xml") {
     fs.unlinkSync(path.join(ROOT, name));
   }
 }

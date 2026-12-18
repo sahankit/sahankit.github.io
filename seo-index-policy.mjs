@@ -155,14 +155,14 @@ export function shouldIndexEnglishTool(tool, wordCount) {
 }
 
 /**
- * Translated tool pages that may be indexed. Hindi serves the India audience most tools target;
- * other machine-translated copies stay noindex until they have unique copy. A Hindi copy is still
- * noindex when its English tool is noindex or its title was never translated (build-site.mjs).
+ * Translated tool pages are indexed in every language: Search Console shows translated pages
+ * earning about half the site's impressions. A copy is still noindex when its English tool is
+ * noindex or its title was never translated (build-site.mjs). List a locale here to withhold it.
  */
-export const INDEXED_TOOL_LOCALES = new Set(["hi"]);
+export const NOINDEX_TOOL_LOCALES = new Set([]);
 
 export function shouldIndexLocaleToolPage(locale) {
-  return INDEXED_TOOL_LOCALES.has(locale);
+  return typeof locale === "string" && /^[a-z]{2}$/.test(locale) && locale !== "en" && !NOINDEX_TOOL_LOCALES.has(locale);
 }
 
 export function allowGenericSeoBoilerplate(tool) {

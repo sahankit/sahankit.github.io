@@ -230,14 +230,14 @@ const loveHtml = pageHtml("love-calculator/index.html");
 if (loveHtml && !loveHtml.includes("noindex")) {
   errors.push("love-calculator/index.html: must be noindex");
 }
-// Hindi tool pages are indexed (seo-index-policy INDEXED_TOOL_LOCALES); other locales stay noindex.
-const hiSalary = pageHtml("hi/salary-calculator/index.html");
-if (hiSalary && !/<meta name="robots" content="index,/.test(hiSalary)) {
-  errors.push("hi/salary-calculator/index.html: Hindi tool must be indexable");
+// Translated tool pages are indexed in every language (seo-index-policy shouldIndexLocaleToolPage).
+for (const rel of ["hi/salary-calculator/index.html", "de/salary-calculator/index.html"]) {
+  const html = pageHtml(rel);
+  if (html && !/<meta name="robots" content="index,/.test(html)) errors.push(`${rel}: translated tool must be indexable`);
 }
-const localeSalary = pageHtml("de/salary-calculator/index.html");
-if (localeSalary && !localeSalary.includes("noindex")) {
-  errors.push("de/salary-calculator/index.html: locale tool must be noindex");
+const localeLove = pageHtml("de/love-calculator/index.html");
+if (localeLove && !localeLove.includes("noindex")) {
+  errors.push("de/love-calculator/index.html: noindex English tool stays noindex in translation");
 }
 try {
   const brief = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/brief-feeds.json"), "utf8"));
