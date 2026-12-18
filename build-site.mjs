@@ -3442,4 +3442,24 @@ try {
   }
 }
 
+/* English-only pages (exam photo resizers, salary pages, the blog, Y-Chat…) have no /hi/…, /zh/… copy.
+   Search engines still try those locale URLs (old hreflang, guessed links) and log 404s, so each missing
+   locale path gets a noindex redirect stub to the English page. Written after finalizeSeo: never in sitemaps. */
+if (process.env.SKIP_LOCALES !== "1") {
+  const enDirs = fs
+    .readdirSync(ROOT, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith(".") && !PREFIX_LOCALES.includes(d.name))
+    .map((d) => d.name)
+    .filter((name) => fs.existsSync(path.join(ROOT, name, "index.html")));
+  let stubs = 0;
+  for (const code of PREFIX_LOCALES) {
+    for (const name of enDirs) {
+      if (fs.existsSync(path.join(ROOT, code, name, "index.html"))) continue;
+      write(`${code}/${name}/index.html`, redirectPage(name === "tools" ? "/" : `/${name}/`));
+      stubs += 1;
+    }
+  }
+  console.log(`Locale fallbacks: ${stubs} redirect stubs to English-only pages`);
+}
+
 console.log("Built", tools.length, "tools,", guides.length, "guides,", micrositeUrls.length, "microsites");
