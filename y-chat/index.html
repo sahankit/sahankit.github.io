@@ -29,11 +29,11 @@
   <link rel="icon" href="icon-180.png" type="image/png" sizes="180x180" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="site-meta.js"></script>
-  <script src="ads-head.js"></script>
-  <script src="analytics.js"></script>
-  <script src="ads-bootstrap.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261219" />
+  <script src="site-meta.js?v=20261219"></script>
+  <script src="ads-head.js?v=20261219"></script>
+  <script src="analytics.js?v=20261219"></script>
+  <script src="ads-bootstrap.js?v=20261219"></script>
   <script>
     try {
       if (localStorage.getItem("ychat-legal") === "3") document.documentElement.classList.add("legal-ok");
@@ -261,10 +261,12 @@
         <button type="button" data-gate="register" role="tab" aria-selected="false">Sign up</button>
       </div>
 
-      <form id="form-guest">
+      <p id="gate-error" class="error" role="alert" hidden></p>
+
+      <form id="form-guest" novalidate>
         <label for="guest-nick">Nickname</label>
-        <input id="guest-nick" name="nick" maxlength="16" autocomplete="nickname" placeholder="e.g. StarGazer" required />
-        <p class="hint">Letters, numbers, and underscores. 2–16 characters. No password needed.</p>
+        <input id="guest-nick" name="nick" minlength="2" maxlength="16" pattern="[A-Za-z][A-Za-z0-9_]{1,15}" title="Start with a letter, then letters, numbers or underscores (2–16 characters)." aria-describedby="gate-error" autocomplete="nickname" placeholder="e.g. StarGazer" required />
+        <p class="hint">Start with a letter, then letters, numbers or underscores. 2–16 characters. No password needed.</p>
         <button class="primary wide" type="submit" aria-label="Join chat as guest">Let's chat</button>
       </form>
 
@@ -290,7 +292,6 @@
 
       <aside id="ad-welcome" class="ad-slot ad-slot-welcome" hidden aria-label="Advertisement"></aside>
 
-      <p id="gate-error" class="error" role="alert" hidden></p>
       <p class="fine">Public rooms, private messages, and guest nicknames. A refresh clears the messages and brings you back to the same room and private chats. Inspired by classic chat rooms. Not affiliated with Yahoo. <span class="legal-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></p>
       <noscript><p class="fine">JavaScript is required for live rooms and private messages.</p></noscript>
     </div>
@@ -428,7 +429,7 @@
   <div id="dock" aria-live="polite"></div>
   <p id="reconnect" class="reconnect" hidden>Hang on — reconnecting. Your tab stays open.</p>
   <div id="toasts" aria-live="polite"></div>
-  <script src="profile.js"></script>
-  <script src="app.js"></script>
+  <script src="profile.js?v=20261219"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>

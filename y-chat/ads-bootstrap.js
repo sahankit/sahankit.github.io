@@ -33,15 +33,8 @@
     return null;
   }
 
-  function queueAutoAds(client, enabled) {
-    if (enabled === false || window.__ychatAutoAdsQueued) return;
-    window.__ychatAutoAdsQueued = true;
-    window.adsbygoogle = window.adsbygoogle || [];
-    window.adsbygoogle.push({
-      google_ad_client: client,
-      enable_page_level_ads: true,
-    });
-  }
+  /* Auto ads are switched on by loading adsbygoogle.js?client=… (settings live in the AdSense dashboard).
+     Pushing the legacy enable_page_level_ads command as well makes AdSense throw "Only one 'enable_page_level_ads' allowed". */
 
   function injectAdSense(client) {
     if (findAdSenseScript(client)) return Promise.resolve();
@@ -59,7 +52,7 @@
   function bootAdSense(client, autoAds = true) {
     if (!/^ca-pub-\d+$/.test(client)) return Promise.resolve();
     window.__ychatAdsClient = client;
-    queueAutoAds(client, autoAds);
+    if (autoAds === false) return Promise.resolve();
     return injectAdSense(client);
   }
 

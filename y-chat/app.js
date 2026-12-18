@@ -276,6 +276,8 @@ function setGateError(message) {
   }
   node.hidden = false;
   node.textContent = message;
+  const box = node.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > window.innerHeight) node.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
 function setBusy(on) {
@@ -757,6 +759,31 @@ function pushAdWhenVisible(ins) {
   });
   watcher.observe(ins);
 }
+
+/**
+ * AdSense Auto ads / responsive slots write `height: auto !important` onto every ancestor of an ad.
+ * That collapses the fixed-height chat shell (and the gate card), so strip those overrides as they appear.
+ */
+function guardLayoutFromAds() {
+  if (typeof MutationObserver !== "function") return;
+  const selector = "#shell, #shell .body, #stage, .gate-card, #gate, .discover, .ad-slot";
+  const clean = (node) => {
+    if (!node || !node.style) return;
+    if (node.style.getPropertyValue("height") === "auto" && node.style.getPropertyPriority("height") === "important") {
+      node.style.removeProperty("height");
+    }
+    if (node.style.getPropertyValue("min-height") && node.style.getPropertyPriority("min-height") === "important") {
+      node.style.removeProperty("min-height");
+    }
+  };
+  document.querySelectorAll(selector).forEach(clean);
+  new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.target.matches && record.target.matches(selector)) clean(record.target);
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: true });
+}
+guardLayoutFromAds();
 
 function fillAd(host, name) {
   const slot = adSlotId(name);
@@ -1515,6 +1542,11 @@ $("legal-check").addEventListener("change", () => {
 $("form-guest").addEventListener("submit", (event) => {
   event.preventDefault();
   const nick = $("guest-nick").value.trim();
+  if (!/^[A-Za-z][A-Za-z0-9_]{1,15}$/.test(nick)) {
+    setGateError("Use 2–16 letters, numbers, or underscores, starting with a letter.");
+    $("guest-nick").focus();
+    return;
+  }
   connect({ type: "guest", nick });
 });
 

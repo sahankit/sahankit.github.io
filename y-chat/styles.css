@@ -1104,6 +1104,7 @@ form .agree input {
 
 .composer-row, .im-form, #add-buddy { display: flex; gap: 8px; align-items: center; }
 .composer-row input { width: auto; flex: 1; border-radius: 999px; }
+.im-form .im-input { width: auto; flex: 1 1 auto; min-width: 0; }
 .composer-row .primary, .im-form .primary { flex: 0 0 auto; min-height: 44px; min-width: 72px; }
 
 .emotes { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1129,6 +1130,8 @@ form .agree input {
 }
 
 .line.me { justify-content: flex-end; }
+/* Full-width rows so a bubble's 78% max-width is measured against the transcript, not the bubble itself. */
+.transcript .line:not(.system) { width: 100%; }
 
 .bubble {
   max-width: min(78%, 480px);
@@ -1260,7 +1263,7 @@ form .agree input {
 #dock > * { pointer-events: auto; }
 
 .im-window {
-  width: 300px;
+  width: 292px;
   height: 390px;
   display: flex;
   flex-direction: column;
@@ -1425,6 +1428,17 @@ form .agree input {
 
 .mobile-nav { display: none; }
 
+/* Laptops (861–1279px): three columns plus the in-room roster left the chat log ~270px wide.
+   Slim the side columns and drop the in-room roster there; "Who's here" on the right still lists people. */
+@media (min-width: 861px) and (max-width: 1279px) {
+  .body { grid-template-columns: 172px minmax(0, 1fr) 260px; }
+  .room-layout { grid-template-columns: minmax(0, 1fr); }
+  .roster { display: none; }
+  .room-head h2 { font-size: 22px; }
+  /* Keep the private-message popup over the "Who's here" column, clear of the room's Send button. */
+  .im-window { width: 248px; }
+}
+
 @media (max-width: 860px) {
   .sky { display: none; }
   .place, .me input, .sound, .top .word { display: none; }
@@ -1512,6 +1526,11 @@ form .agree input {
   .cat { width: auto; white-space: nowrap; margin: 8px 4px; min-height: 44px; }
 
   .room-list { flex: 1; min-height: 0; }
+  /* One row of emotes (scrolls sideways) so the composer doesn't eat into the transcript. */
+  .composer .emotes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .composer .emotes::-webkit-scrollbar { display: none; }
+  .composer .emotes button { flex: 0 0 auto; width: 38px; height: 38px; }
+  .composer { padding: 10px 12px 12px; gap: 8px; }
   /* Phones: the lobby scrolls as one page (rooms first, ad last) so the ad never squeezes the room list. */
   #shell[data-pane="rooms"] .stage[data-mode="lobby"] { overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .stage[data-mode="lobby"] .room-list { flex: none; overflow: visible; min-height: auto; }
@@ -1581,6 +1600,11 @@ form .agree input {
   }
   .mobile-nav button.on { background: var(--yahoo-purple); color: #fff; }
 
+  /* The phone chat shell is position:fixed at z-index 40: private chats, the reconnect banner and
+     toasts must sit above it or they open invisibly behind it. */
+  #dock { z-index: 46; }
+  .reconnect { z-index: 47; }
+  #toasts { z-index: 48; }
   #dock {
     left: 8px;
     right: 8px;
