@@ -346,10 +346,6 @@ function boostThinToolSeo(base, tool) {
       q: `Does the ${name} work on mobile?`,
       a: "Yes. Pages are responsive and tools run in mobile browsers the same way as on desktop.",
     },
-    {
-      q: `How is this different from a generic ${name} search result?`,
-      a: "This page combines the calculator or utility with short answers, FAQs, and links to the next step in the same workflow.",
-    },
   ];
   base.faqs = uniqueFaqs(base.faqs, extraFaqs);
 }

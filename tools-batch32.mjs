@@ -68,10 +68,12 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const ctc=+document.getElementById('ctc').value;
+  // Employer PF is part of CTC but not salary, so it is neither taxed nor paid out; employee PF comes off the payslip.
   const pf=ctc*0.4*(+document.getElementById('ded').value/100);
-  const tax=IndiaTax.fromGross(ctc,'new',{}).total;
-  const net=Math.max(0,ctc-pf-tax);
-  document.getElementById('out').textContent='Est. in-hand ₹'+Math.round(net/12).toLocaleString('en-IN')+'/month · tax ₹'+Math.round(tax).toLocaleString('en-IN')+' · PF ₹'+Math.round(pf).toLocaleString('en-IN');
+  const gross=Math.max(0,ctc-pf);
+  const tax=IndiaTax.fromGross(gross,'new',{}).total;
+  const net=Math.max(0,gross-pf-tax);
+  document.getElementById('out').textContent='Est. in-hand ₹'+Math.round(net/12).toLocaleString('en-IN')+'/month · tax ₹'+Math.round(tax).toLocaleString('en-IN')+' · your PF ₹'+Math.round(pf).toLocaleString('en-IN')+' + employer PF ₹'+Math.round(pf).toLocaleString('en-IN')+' a year';
 };
 document.getElementById('go').click();
 </script>`,

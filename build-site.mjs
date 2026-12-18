@@ -11,6 +11,7 @@ import {
 } from "./seo-content.mjs";
 import { extraPageSeo } from "./seo-extra.mjs";
 import { finalizeSeo } from "./seo-finalize.mjs";
+import { moneyPageDepth, withMoneyDepth } from "./seo-money-depth.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
 import { referencePageSeo } from "./seo-reference.mjs";
 import { INDIA_INCOME_TAX_FY, indiaTaxEngineJs } from "./india-tax-fy.mjs";
@@ -238,6 +239,11 @@ const pageSeo = {
   ...sitePageSeo,
   ...referencePageSeo,
 };
+
+// In-depth guides on the main India money pages (seo-money-depth.mjs).
+for (const [file, depth] of Object.entries(moneyPageDepth)) {
+  pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
+}
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const BASE = "https://thetoolhq.com";

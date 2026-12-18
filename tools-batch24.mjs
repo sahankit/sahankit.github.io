@@ -353,27 +353,41 @@ document.getElementById('go').click();
       file: "epf-calculator.html",
       category: "india",
       title: "EPF Calculator India — Employee PF Contribution Estimate",
-      desc: "Estimate monthly EPF (Provident Fund) employee and employer shares from basic salary. Illustration for India payroll.",
+      desc: "Estimate monthly EPF contributions, the employer's EPS pension share and your retirement EPF corpus from basic salary. Illustration for India payroll.",
       card: "EPF calculator",
       cardDesc: "Employee PF estimate.",
       body: `<h1>EPF calculator (India)</h1>${ad}
 <div class="tool-panel">
-<label for="basic">Monthly basic salary (₹)</label><input id="basic" type="number" value="30000" />
-<label for="rate">Employee PF rate (%)</label><input id="rate" type="number" step="0.01" value="12" />
+<label for="basic">Monthly basic salary + DA (₹)</label><input id="basic" type="number" min="0" value="30000" />
+<label for="rate">Employee PF rate (%)</label><input id="rate" type="number" step="0.01" min="0" value="12" />
+<label for="years">Years until retirement</label><input id="years" type="number" min="1" max="45" value="25" />
+<label for="hike">Expected yearly salary increase (%)</label><input id="hike" type="number" step="0.5" min="0" value="5" />
+<label for="int">EPF interest rate (% a year)</label><input id="int" type="number" step="0.05" min="0" value="8.25" />
 <button type="button" class="primary" id="go">Calculate</button>
 <div class="stats" id="stats"></div>
-<p class="prose" style="font-size:0.85rem">Simplified: 12% of basic (wage ceiling rules not applied). Not payroll advice.</p>
+<p id="corpus" class="ok"></p>
+<p class="prose" style="font-size:0.85rem">Employer pays 12% of basic: 8.33% of up to ₹15,000 (max ₹1,250) goes to the pension scheme (EPS), the rest to your EPF. Interest compounded monthly as an approximation; EPFO credits it once a year. Not payroll advice.</p>
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const basic=+document.getElementById('basic').value;
-  const r=+document.getElementById('rate').value/100;
-  const emp=basic*r;
-  const er=basic*r;
+  const val=id=>Math.max(0,+document.getElementById(id).value||0);
+  const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  let basic=val('basic');
+  const r=val('rate')/100, years=Math.min(45,Math.max(1,Math.round(val('years')))), hike=val('hike')/100, i=val('int')/100/12;
+  const split=b=>{ const emp=b*r, erTotal=b*0.12, eps=Math.round(Math.min(erTotal, Math.min(b,15000)*0.0833)); return {emp:emp, eps:eps, erEpf:erTotal-eps}; };
+  const now=split(basic);
   document.getElementById('stats').innerHTML=
-    '<div class="stat"><strong>₹'+Math.round(emp)+'</strong>Employee/month</div>'
-    +'<div class="stat"><strong>₹'+Math.round(er)+'</strong>Employer/month (typical match)</div>'
-    +'<div class="stat"><strong>₹'+Math.round(emp*12)+'</strong>Employee/year</div>';
+    '<div class="stat"><strong>'+fmt(now.emp)+'</strong>Your share / month</div>'
+    +'<div class="stat"><strong>'+fmt(now.erEpf)+'</strong>Employer to EPF / month</div>'
+    +'<div class="stat"><strong>'+fmt(now.eps)+'</strong>Employer to EPS (pension)</div>'
+    +'<div class="stat"><strong>'+fmt(now.emp+now.erEpf)+'</strong>Into your EPF / month</div>';
+  let bal=0, paid=0;
+  for(let y=0;y<years;y++){
+    const m=split(basic);
+    for(let k=0;k<12;k++){ bal=(bal+m.emp+m.erEpf)*(1+i); paid+=m.emp+m.erEpf; }
+    basic*=1+hike;
+  }
+  document.getElementById('corpus').textContent='EPF corpus after '+years+' years ≈ '+fmt(bal)+' (contributions '+fmt(paid)+', interest '+fmt(bal-paid)+').';
 };
 document.getElementById('go').click();
 </script>`,
