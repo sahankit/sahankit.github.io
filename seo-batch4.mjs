@@ -4,9 +4,17 @@ function t(kw, h2, p) {
 
 export const batch4PageSeo = {
   "number-base-converter.html": t("binary hex decimal converter", "Programmer bases", "Convert between common radixes for debugging and learning."),
-  "days-between-dates.html": t("days between dates calculator", "Calendar math", "Inclusive difference in days between two dates."),
+  // Same tool as /days-between-dates-calculator/ (identical title); point search engines at that one.
+  "days-between-dates.html": {
+    ...t("days between dates calculator", "Calendar math", "Inclusive difference in days between two dates."),
+    canonicalPath: "/days-between-dates-calculator/",
+  },
   "simple-interest.html": t("simple interest calculator", "Simple interest formula", "Interest = principal × rate × time."),
-  "percentage-change.html": t("percentage change calculator", "Percent increase decrease", "Compare old and new values as a percentage."),
+  // Same tool as /percentage-change-calculator/ (identical title); point search engines at that one.
+  "percentage-change.html": {
+    ...t("percentage change calculator", "Percent increase decrease", "Compare old and new values as a percentage."),
+    canonicalPath: "/percentage-change-calculator/",
+  },
   "roman-numerals.html": t("roman numerals converter", "Roman ↔ Arabic", "Supports values 1 through 3999."),
   "slug-generator.html": t("url slug generator seo", "SEO slugs", "Lowercase hyphenated slugs from titles."),
   "strip-html.html": t("strip html tags online", "Plain text from HTML", "Quickly remove tags from snippets."),

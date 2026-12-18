@@ -9,7 +9,11 @@ export const batch6PageSeo = {
   "whatsapp-link.html": t("whatsapp link generator wa.me", "Click to chat", "Share prefilled WhatsApp messages."),
   "random-picker.html": t("random name picker, raffle generator", "Fair random choice", "Uses crypto random for picks."),
   "text-diff.html": t("text diff online, compare two texts", "Simple diff", "Line-based +/- comparison."),
-  "standard-deviation.html": t("standard deviation calculator", "Sample SD", "Statistics for small datasets in the browser."),
+  // Same tool as /standard-deviation-calculator/ (identical title); point search engines at that one.
+  "standard-deviation.html": {
+    ...t("standard deviation calculator", "Sample SD", "Statistics for small datasets in the browser."),
+    canonicalPath: "/standard-deviation-calculator/",
+  },
   "median-calculator.html": t("median calculator", "Median value", "Sorts numbers and finds the middle."),
   "exchange-rate.html": t("currency converter custom rate", "Manual FX rate", "You supply the rate—no live forex feed."),
   "work-days.html": t("business days calculator", "Weekdays only", "Excludes Saturday and Sunday."),

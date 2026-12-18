@@ -3,7 +3,11 @@ function t(kw, h2, p) {
 }
 
 export const batch9PageSeo = {
-  "hourly-to-salary.html": t("hourly to salary calculator annual", "Annualize hourly pay", "Multiply hourly rate by hours per year."),
+  // Same tool as /hourly-to-salary-calculator/ (identical title); point search engines at that one.
+  "hourly-to-salary.html": {
+    ...t("hourly to salary calculator annual", "Annualize hourly pay", "Multiply hourly rate by hours per year."),
+    canonicalPath: "/hourly-to-salary-calculator/",
+  },
   "cagr-calculator.html": t("cagr calculator compound annual growth", "Investment CAGR", "Growth rate between two values over time."),
   "rule-of-72.html": t("rule of 72 calculator double money", "Quick doubling estimate", "72 divided by annual return percent."),
   "fraction-calculator.html": t("fraction calculator add fractions", "Fraction math", "Add, subtract, multiply, divide fractions."),

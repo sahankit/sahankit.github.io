@@ -80,6 +80,8 @@ export function localeHref(locale, href) {
   if (href.startsWith("//")) return href;
   let pathOnly = href.split("?")[0].split("#")[0];
   const suffix = href.slice(pathOnly.length);
+  // Y-Chat is an English-only static app whose pages are real .html files: leave its links as written.
+  if (pathOnly === "/y-chat" || pathOnly.startsWith("/y-chat/")) return href;
   if (pathOnly.endsWith(".html") && !pathOnly.includes("://")) {
     pathOnly = `/${pathOnly.replace(/^\//, "").replace(/\.html$/, "")}/`;
     href = `${pathOnly}${suffix}`;

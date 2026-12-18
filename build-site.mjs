@@ -10,6 +10,7 @@ import {
   pageSeo as corePageSeo,
 } from "./seo-content.mjs";
 import { extraPageSeo } from "./seo-extra.mjs";
+import { finalizeSeo } from "./seo-finalize.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
 import { referencePageSeo } from "./seo-reference.mjs";
 import { INDIA_INCOME_TAX_FY, indiaTaxEngineJs } from "./india-tax-fy.mjs";
@@ -311,7 +312,11 @@ function footerHtml(locale = DEFAULT_LOCALE) {
   const lbl = (s) => (dict ? trDict(dict, s) : s);
   const lp = (p) => localeHref(locale, p);
   const list = (items) => items.map(([href, label]) => `<li><a href="${lp(href)}">${lbl(label)}</a></li>`).join("");
-  const hubs = micrositeDefs.slice(0, 5).map((s) => [`/${s.slug}/`, lbl(s.hero)]);
+  // Footer appears on every page: spend those links on hubs that can rank, not noindex ones.
+  const hubs = micrositeDefs
+    .filter((s) => shouldIndexMicrosite(s))
+    .slice(0, 5)
+    .map((s) => [`/${s.slug}/`, lbl(s.hero)]);
   const home = localeHomePath(locale);
   return `
 <footer class="site-footer">
@@ -1919,7 +1924,11 @@ function redirectPage(targetPath) {
 `;
 }
 
+/** Every HTML file this build wrote, for the final consistency pass (seo-finalize.mjs). */
+const writtenHtml = new Set();
+
 function write(rel, content) {
+  if (rel.endsWith(".html")) writtenHtml.add(rel);
   const full = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, rel.endsWith(".html") ? canonicalizeLinks(content) : content);
@@ -2005,7 +2014,10 @@ function writeLocaleCopies(englishPath, title, desc, main, breadcrumb, opts = {}
     const meta = localeMeta(code);
     const urlPath = localePath(code, englishPath);
     const dict = dictFor(code);
-    const locTitle = dict.get(titleKey(title)) || dict.get(title) || titleKey(title);
+    const titleHit = dict.get(titleKey(title)) || dict.get(title);
+    const locTitle = titleHit || titleKey(title);
+    // No translated title means the copy is mostly English: an indexable duplicate of the English page.
+    const untranslated = !titleHit || titleHit === titleKey(title) || titleHit === title;
     const locDesc = localizedMetaDescription(dict, desc, opts);
     const locMain = withLeadFallback(main, opts, dict);
     const html = localizeHtml(
@@ -2017,7 +2029,7 @@ function writeLocaleCopies(englishPath, title, desc, main, breadcrumb, opts = {}
         ogLocale: meta.ogLocale,
         hreflangPath: englishPath,
         pagePath: englishPath,
-        noindex: opts.noindex,
+        noindex: opts.noindex || untranslated,
         appName: opts.seoLabel ? trDict(dict, opts.seoLabel) : undefined,
         keywords: "",
       }),
@@ -2314,6 +2326,13 @@ for (const t of tools) {
 
 write("guides/india-income-tax-slabs-fy-2025-26.html", redirectPage(INDIA_INCOME_TAX_FY.slabsGuidePath));
 write("guides/india-income-tax-slabs-fy-2025-26/index.html", redirectPage(INDIA_INCOME_TAX_FY.slabsGuidePath));
+// Older builds wrote translated copies of the retired guide; send those to the current guide too.
+for (const code of PREFIX_LOCALES) {
+  write(
+    localeFile(code, "/guides/india-income-tax-slabs-fy-2025-26/"),
+    redirectPage(localePath(code, INDIA_INCOME_TAX_FY.slabsGuidePath)),
+  );
+}
 
 function kbPresetToolHref(p) {
   if (p.toolHref) return p.toolHref;
@@ -2749,6 +2768,8 @@ ${blogPostCta(post)}
       canonical: urlPath,
       hreflangPath: urlPath,
       pagePath: urlPath,
+      // seo-index-policy lists the quiz as a noindex microsite and the sitemaps already leave it out.
+      noindex: !shouldIndexMicrosite({ slug: "quiz" }),
       breadcrumbs: [
         { name: "Home", url: "/" },
         { name: "Quiz", url: urlPath },
@@ -2879,7 +2900,6 @@ const sitemapEntries = [
   // Y-Chat static UI lives in this repo under /y-chat/ (relay remains on Cloud Run).
   // category skips locale hreflang (product pages are English-only).
   { loc: "/y-chat/", bucket: "tools", category: "chat" },
-  { loc: "/y-chat/index.html", bucket: "tools", category: "chat" },
   { loc: "/y-chat/chat-rooms.html", bucket: "tools", category: "chat" },
   { loc: "/y-chat/messenger.html", bucket: "tools", category: "chat" },
   { loc: "/y-chat/terms.html", bucket: "tools", category: "chat" },
@@ -3044,7 +3064,6 @@ const seedPaths = new Set([
   "/y-chat/blog/guest-chat-without-signup/",
   "/y-chat/blog/building-browser-chat-rooms/",
   "/y-chat/",
-  "/y-chat/index.html",
   "/y-chat/chat-rooms.html",
   "/y-chat/messenger.html",
 ]);
@@ -3163,6 +3182,22 @@ try {
   );
 } catch (e) {
   console.warn("Brief feeds: fetch failed (keeping existing assets/brief-feeds.json if present):", e.message);
+}
+
+{
+  const seo = finalizeSeo({
+    root: ROOT,
+    base: BASE,
+    htmlFiles: writtenHtml,
+    sitemapFiles: fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/.test(f)),
+  });
+  console.log(
+    `SEO finalize: ${seo.linksFixed} links repointed, ${seo.hreflangRemoved} hreflang alternates dropped,`,
+    `${seo.sitemapUrlsDropped} sitemap URLs dropped, ${seo.filesChanged} files changed`,
+  );
+  if (seo.linksStillBroken.size) {
+    console.warn("SEO finalize: internal links that still 404:", [...seo.linksStillBroken].slice(0, 20));
+  }
 }
 
 console.log("Built", tools.length, "tools,", guides.length, "guides,", micrositeUrls.length, "microsites");

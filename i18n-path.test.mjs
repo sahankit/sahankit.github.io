@@ -47,11 +47,16 @@ const tags = hreflangHeadTags("https://thetoolhq.com", "/gst-calculator/");
 assert.match(tags, /hreflang="hi" href="https:\/\/thetoolhq.com\/hi\/gst-calculator\/"/);
 assert.match(tags, /hreflang="en" href="https:\/\/thetoolhq.com\/gst-calculator\/"/);
 assert.match(tags, /hreflang="x-default" href="https:\/\/thetoolhq.com\/gst-calculator\/"/);
-assert.doesNotMatch(tags, /hreflang="tr"/);
+assert.match(tags, /hreflang="tr"/);
 
 const alt = sitemapHreflangXml("https://thetoolhq.com", "/hi/gst-calculator/");
 assert.match(alt, /hreflang="hi"/);
 assert.match(alt, /hreflang="x-default"/);
-assert.equal(HREFLANG_LOCALES.length, LOCALES.length - 2);
+// hreflang covers the same locales as the language switcher.
+assert.equal(HREFLANG_LOCALES.length, LOCALES.length);
 
 console.log("i18n-path tests passed");
+
+// Y-Chat pages are real .html files with no translated copies: never rewrite them to /xx/ or /slug/.
+assert.equal(localeHref("hi", "/y-chat/chat-rooms.html"), "/y-chat/chat-rooms.html");
+assert.equal(localeHref("de", "/y-chat/terms.html"), "/y-chat/terms.html");

@@ -53,7 +53,7 @@ function resolveHref(href) {
     if (href === pre || href.startsWith(pre)) return null;
   }
   let p = href.split("?")[0].split("#")[0];
-  if (/\.(css|js|xml|svg|json|png|jpe?g|gif|webp|ico|woff2?|txt|html)$/i.test(p)) {
+  if (/\.(css|js|xml|svg|json|png|jpe?g|gif|webp|ico|woff2?|txt|html|webmanifest)$/i.test(p)) {
     return p.startsWith("/") ? p.slice(1) : p;
   }
   if (p.endsWith("/")) return urlToFile(BASE + p);
@@ -93,6 +93,10 @@ console.log("→ node no-cost-emi.test.mjs");
 execSync("node no-cost-emi.test.mjs", { cwd: ROOT, stdio: "inherit" });
 console.log("→ node quiz-hourly.test.mjs");
 execSync("node quiz-hourly.test.mjs", { cwd: ROOT, stdio: "inherit" });
+console.log("→ node i18n-path.test.mjs");
+execSync("node i18n-path.test.mjs", { cwd: ROOT, stdio: "inherit" });
+console.log("→ node seo-finalize.test.mjs");
+execSync("node seo-finalize.test.mjs", { cwd: ROOT, stdio: "inherit" });
 
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -130,9 +134,12 @@ for (const loc of locs) {
     if (!html.includes("HowTo")) errors.push(`${rel}: missing HowTo JSON-LD`);
     const canon = html.match(/rel="canonical" href="([^"]*)"/)?.[1] || "";
     if (canon && !canon.endsWith("/")) errors.push(`${rel}: canonical should use trailing slash`);
-    if (!html.includes("ad-slot")) errors.push(`${rel}: missing AdSense ad slot`);
-    if (!html.includes("google-adsense-account")) errors.push(`${rel}: missing AdSense account meta`);
-    if (!html.includes("/assets/ads.js")) errors.push(`${rel}: missing ads.js`);
+    // Thin tool pages are deliberately ad-free (seo-index-policy MIN_AD_WORDS); they carry <body class="no-ads">.
+    if (!/<body[^>]*class="no-ads"/.test(html)) {
+      if (!html.includes("ad-slot")) errors.push(`${rel}: missing AdSense ad slot`);
+      if (!html.includes("google-adsense-account")) errors.push(`${rel}: missing AdSense account meta`);
+      if (!html.includes("/assets/ads.js")) errors.push(`${rel}: missing ads.js`);
+    }
     if (!html.includes("/assets/analytics.js")) errors.push(`${rel}: missing analytics.js`);
     if (!html.includes('id="cookieyes"')) errors.push(`${rel}: missing CookieYes consent script`);
     if (!html.includes("ad-slot--below")) errors.push(`${rel}: missing below-tool ad slot`);
