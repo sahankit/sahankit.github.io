@@ -682,7 +682,7 @@ form .agree input {
 }
 
 .stage .ad-slot {
-  width: 100%;
+  width: calc(100% - 28px);
   max-width: none;
   margin: 16px 14px 20px;
   box-sizing: border-box;
@@ -830,7 +830,9 @@ form .agree input {
 .top select, .top input {
   border-color: rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.95);
+  color: #2b1d33;
 }
+.top select option { color: #2b1d33; background: #fff; }
 
 .top .word { font-size: 24px; }
 .top .y-mark { width: 32px; height: 32px; font-size: 18px; }
@@ -838,7 +840,7 @@ form .agree input {
 .place {
   flex: 1;
   font-weight: 800;
-  min-width: 0;
+  min-width: 5.5em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -872,7 +874,8 @@ form .agree input {
   border-radius: 999px;
 }
 
-.me input { width: 160px; }
+.me #status-message { width: 160px; }
+.me input[type="checkbox"] { width: auto; padding: 0; margin: 0; accent-color: #fff; }
 
 .sound {
   font-size: 13px;
@@ -1509,6 +1512,9 @@ form .agree input {
   .cat { width: auto; white-space: nowrap; margin: 8px 4px; min-height: 44px; }
 
   .room-list { flex: 1; min-height: 0; }
+  /* Phones: the lobby scrolls as one page (rooms first, ad last) so the ad never squeezes the room list. */
+  #shell[data-pane="rooms"] .stage[data-mode="lobby"] { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .stage[data-mode="lobby"] .room-list { flex: none; overflow: visible; min-height: auto; }
   .lobby-intro { padding-top: 14px; }
   .lobby-intro h2, .room-head h2 { font-size: 22px; }
 

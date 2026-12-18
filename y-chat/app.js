@@ -743,6 +743,21 @@ function ensureAdsScript(client) {
   return adsScript;
 }
 
+/** AdSense needs a measurable width: wait until the slot is actually on screen (e.g. the chat view is shown). */
+function pushAdWhenVisible(ins) {
+  const push = () => {
+    if (!ins.isConnected || ins.dataset.adsbygoogleStatus) return;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* already filled */ }
+  };
+  if (ins.offsetWidth > 0) { push(); return; }
+  if (typeof ResizeObserver !== "function") return;
+  const watcher = new ResizeObserver(() => {
+    if (!ins.isConnected) { watcher.disconnect(); return; }
+    if (ins.offsetWidth > 0) { watcher.disconnect(); push(); }
+  });
+  watcher.observe(ins);
+}
+
 function fillAd(host, name) {
   const slot = adSlotId(name);
   if (!host || !state.ads || !slot) return false;
@@ -758,10 +773,8 @@ function fillAd(host, name) {
   host.dataset.ychatAdSlot = slot;
   host.replaceChildren(el("p", { class: "ad-label" }, "Advertisement"), ins);
   host.hidden = false;
-  ensureAdsScript(state.ads.client).then(() => {
-    if (!ins.isConnected || ins.dataset.adsbygoogleStatus) return;
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* already filled */ }
-  }).catch(() => { host.hidden = true; });
+  ensureAdsScript(state.ads.client).then(() => pushAdWhenVisible(ins))
+    .catch(() => { host.hidden = true; });
   return true;
 }
 
@@ -1595,16 +1608,16 @@ function markRelayPill(ok, mode) {
   if (mode === "missing-config") {
     pill.textContent = loopback
       ? "Chat relay is not configured — run npm start or set config.json"
-      : "Chat relay URL missing in config.json";
+      : "Chat is down for maintenance — please try again soon";
     return;
   }
   if (mode === "ws-failed") {
-    pill.textContent = "Relay health OK but chat connection failed";
+    pill.textContent = "Couldn't connect to chat — check your connection and reload";
     return;
   }
     pill.textContent = loopback
       ? "Server offline — run npm start in the project folder"
-      : "Can't reach chat server — check config.json";
+      : "Chat server is waking up — try again in a minute";
 }
 
 function probeRelaySocket(timeoutMs = 6000) {

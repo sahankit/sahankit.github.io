@@ -34,7 +34,8 @@
   }
 
   function queueAutoAds(client, enabled) {
-    if (enabled === false) return;
+    if (enabled === false || window.__ychatAutoAdsQueued) return;
+    window.__ychatAutoAdsQueued = true;
     window.adsbygoogle = window.adsbygoogle || [];
     window.adsbygoogle.push({
       google_ad_client: client,
