@@ -282,9 +282,9 @@ export const pageSeo = {
     related: [rel.json, rel.age],
   },
   "bmi-calculator.html": {
-    metaTitle: "BMI Calculator — Body Mass Index in kg/cm or ft/lb",
+    metaTitle: "BMI Calculator — WHO, Asian & Chinese Standards (kg or lb)",
     metaDescription:
-      "Free BMI calculator for adults. Enter height and weight in cm/kg or feet/pounds to get your BMI, WHO category, and healthy weight range instantly.",
+      "Free adult BMI calculator in cm/kg or ft/lb. See your category under WHO, Asian (India) or Chinese cut-offs and the healthy weight range for your height.",
     keywords: "BMI calculator, body mass index calculator, BMI calculator kg cm, BMI calculator feet pounds, healthy weight range, BMI chart",
     sections: [
       {
@@ -306,8 +306,25 @@ export const pageSeo = {
           "Many Asian health bodies, including guidance used in India, treat 23+ as overweight and 25+ as obese because risk rises at lower BMI. BMI does not distinguish muscle from fat, so athletes can score high while being healthy.",
         ],
       },
+      {
+        h2: "WHO, Asian and Chinese BMI cut-offs compared",
+        paragraphs: [
+          "Choose the standard in the calculator. Asian populations tend to carry more body fat at the same BMI, so diabetes and heart risk start earlier; that is why India and China use lower thresholds than the WHO international scale.",
+        ],
+        table: {
+          headers: ["Category", "WHO (international)", "Asian / Indian", "China (WGOC)"],
+          rows: [
+            ["Underweight", "Below 18.5", "Below 18.5", "Below 18.5"],
+            ["Healthy", "18.5–24.9", "18.5–22.9", "18.5–23.9"],
+            ["Overweight", "25–29.9", "23–24.9", "24–27.9"],
+            ["Obese", "30 and above", "25 and above", "28 and above"],
+          ],
+        },
+      },
     ],
     faqs: [
+      { q: "What BMI is normal for Indian adults?", a: "Under the Asian cut-offs used in India, 18.5 to 22.9 is normal, 23 to 24.9 is overweight and 25 or more is obese. Pick \"Asian / Indian\" in the calculator to use them." },
+      { q: "What is the Chinese BMI standard?", a: "China's Working Group on Obesity (WGOC) classes 18.5 to 23.9 as normal, 24 to 27.9 as overweight and 28 or more as obese." },
       { q: "Can children use this BMI tool?", a: "No. This page uses adult cut-offs. Children and teens need age- and sex-specific BMI percentile charts." },
       { q: "What is a healthy BMI?", a: "For most adults a BMI between 18.5 and 24.9 is considered healthy. Your doctor may use a different target based on age, ethnicity, and body composition." },
       { q: "Is BMI accurate for muscular people?", a: "Not very. BMI only uses height and weight, so muscular people can read as overweight. Waist size or body-fat estimates add useful context." },

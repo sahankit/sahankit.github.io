@@ -131,17 +131,19 @@ document.getElementById('go').onclick=function(){
       file: "uk-stamp-duty-calculator.html",
       category: "calculators",
       title: "UK Stamp Duty Calculator — SDLT (England & NI)",
-      desc: "Estimate Stamp Duty Land Tax on UK residential property purchases in England and Northern Ireland.",
+      desc: "Stamp Duty Land Tax on a home in England or Northern Ireland at the rates from 1 April 2025, with first-time buyer relief and second-home surcharge.",
       card: "UK stamp duty (SDLT)",
       cardDesc: "SDLT on property price.",
       body: `<h1>UK stamp duty calculator (SDLT)</h1>${ad}
 <div class="tool-panel">
 <label for="price">Property price (£)</label><input id="price" type="number" min="0" value="425000" />
-<label><input type="checkbox" id="ftb" /> First-time buyer</label>
-<label><input type="checkbox" id="add" /> Additional property (+3% surcharge)</label>
+<label><input type="checkbox" id="ftb" /> First-time buyer (relief up to £500,000)</label>
+<label><input type="checkbox" id="add" /> Additional property or buy-to-let (+5% surcharge)</label>
+<label><input type="checkbox" id="nonres" /> Non-UK resident (+2% surcharge)</label>
 <button type="button" class="primary" id="go">Calculate SDLT</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">England &amp; NI residential bands. Scotland/Land and Buildings Transaction Tax and Wales LTT use different rules.</p>
+<div id="bands"></div>
+<p class="tool-hint">Residential rates in England &amp; Northern Ireland from 1 April 2025. Scotland (LBTT) and Wales (LTT) use different rules. Not tax advice.</p>
 </div>
 <script>
 function sliceTax(amount,bands){
@@ -154,27 +156,36 @@ function sliceTax(amount,bands){
   }
   return tax;
 }
-function sdlt(price,ftb,add){
-  let tax=0;
-  if(ftb){
-    if(price<=425000) tax=0;
-    else if(price<=625000) tax=(price-425000)*0.05;
-    else{
-      tax=(625000-425000)*0.05;
-      const rem=price-625000;
-      tax+=sliceTax(rem,[[300000,0.05],[575000,0.10],[1e12,0.12]]);
-    }
-  }else{
-    tax=sliceTax(price,[[250000,0],[675000,0.05],[575000,0.10],[1e12,0.12]]);
-  }
-  if(add) tax+=price*0.03;
-  return tax;
+// Band widths from 1 April 2025: £125k at 0%, £125k at 2%, £675k at 5%, £575k at 10%, then 12%.
+const STANDARD=[[125000,0],[125000,0.02],[675000,0.05],[575000,0.10],[1e12,0.12]];
+// First-time buyer relief applies only when the price is £500,000 or less.
+const FIRST_TIME=[[300000,0],[200000,0.05]];
+function sdlt(price,ftb,add,nonres){
+  // Relief is not available on an additional property.
+  const relief=ftb&&!add&&price<=500000;
+  // Surcharges add percentage points to every band; the 5% one is not charged below £40,000.
+  const extra=(add&&price>=40000?0.05:0)+(nonres?0.02:0);
+  const bands=(relief?FIRST_TIME:STANDARD).map(([w,r])=>[w,r+extra]);
+  return { tax:sliceTax(price,bands), relief, bands };
 }
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
 document.getElementById('go').onclick=function(){
-  const p=Number(document.getElementById('price').value)||0;
-  const t=sdlt(p,document.getElementById('ftb').checked,document.getElementById('add').checked);
-  const eff=p?((t/p)*100).toFixed(2):0;
-  document.getElementById('out').textContent='SDLT about £'+t.toFixed(0)+' ('+eff+'% of price) on £'+p.toLocaleString('en-GB');
+  const p=Math.max(0,Number(document.getElementById('price').value)||0);
+  const ftb=document.getElementById('ftb').checked, add=document.getElementById('add').checked;
+  const r=sdlt(p,ftb,add,document.getElementById('nonres').checked);
+  const eff=p?((r.tax/p)*100).toFixed(2):'0.00';
+  let note='';
+  if(ftb&&add) note=' First-time buyer relief does not apply to an additional property.';
+  else if(ftb&&!r.relief) note=' First-time buyer relief does not apply above £500,000, so standard rates are used.';
+  document.getElementById('out').textContent='Stamp duty: '+gbp(r.tax)+' ('+eff+'% of the price) on '+gbp(p)+'.'+note;
+  let from=0, rem=p, rows='';
+  for(const [w,rate] of r.bands){
+    if(rem<=0) break;
+    const slice=Math.min(rem,w);
+    rows+='<tr><td>'+gbp(from)+' – '+(w>=1e12?'above':gbp(from+w))+'</td><td>'+(rate*100).toFixed(0)+'%</td><td>'+gbp(slice*rate)+'</td></tr>';
+    from+=w; rem-=slice;
+  }
+  document.getElementById('bands').innerHTML=p?'<table><thead><tr><th>Band</th><th>Rate</th><th>Tax</th></tr></thead><tbody>'+rows+'</tbody></table>':'';
   ${done}
 };
 </script>`,
@@ -183,7 +194,7 @@ document.getElementById('go').onclick=function(){
       path: "/uk-income-tax-calculator.html",
       file: "uk-income-tax-calculator.html",
       category: "calculators",
-      title: "UK Income Tax Calculator — 2024/25 Estimate",
+      title: "UK Income Tax Calculator — 2026/27 Estimate",
       desc: "Estimate UK income tax on annual earnings for England, Wales, and Northern Ireland.",
       card: "UK income tax",
       cardDesc: "Tax on salary (England/Wales/NI).",
@@ -243,7 +254,9 @@ function ukNI(inc){
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('inc').value)||0;
   const ni=ukNI(inc);
-  document.getElementById('out').textContent='Employee NI about £'+ni.toFixed(0)+'/year · £'+(ni/12).toFixed(0)+'/month on £'+inc.toLocaleString('en-GB');
+  // Employer Class 1 NI from 6 April 2025: 15% above the £5,000 secondary threshold.
+  const er=Math.max(0,inc-5000)*0.15;
+  document.getElementById('out').textContent='Employee NI about £'+ni.toFixed(0)+'/year · £'+(ni/12).toFixed(0)+'/month on £'+inc.toLocaleString('en-GB')+'. Your employer pays about £'+er.toFixed(0)+'/year on top (15% above £5,000).';
   ${done}
 };
 </script>`,

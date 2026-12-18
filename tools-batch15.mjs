@@ -167,12 +167,14 @@ document.getElementById('rs-clear').onclick=()=>{
   render();
   document.getElementById('rs-status').textContent='Draft cleared.';
 };
+const loadLib=(src,name)=>window[name]?Promise.resolve(window[name]):new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window[name]?res(window[name]):rej(new Error('Could not load '+name+'.'));s.onerror=()=>rej(new Error('Could not load '+name+'. Check your connection and try again.'));document.head.appendChild(s);});
 document.getElementById('rs-pdf').onclick=async()=>{
   const status=document.getElementById('rs-status');
   status.className='tool-feedback';
   status.textContent='Preparing PDF…';
   try{
-    const html2pdf=(await import('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/+esm')).default;
+    // html2pdf.js's +esm build breaks its jsPDF plugin (getPageSize); use the browser bundle.
+    const html2pdf=await loadLib('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/dist/html2pdf.bundle.min.js','html2pdf');
     const el=document.getElementById('rs-preview');
     const name=(field('rs-name').value||'resume').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-|-$/g,'')||'resume';
     await html2pdf().set({

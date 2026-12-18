@@ -370,9 +370,52 @@
     }
   }
 
+  /* ---------- Header menu ---------- */
+
+  const navMenu = document.querySelector(".nav-menu");
+  if (navMenu) {
+    document.addEventListener("click", (e) => {
+      if (navMenu.open && !navMenu.contains(e.target)) navMenu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navMenu.open) {
+        navMenu.open = false;
+        navMenu.querySelector("summary")?.focus();
+      }
+    });
+  }
+
   /* ---------- Tool page helpers ---------- */
 
   if (!panel) return;
+
+  /* After a tap on the main button, bring the answer into view on small screens
+     and give the result tiles a brief highlight so the change is noticed. */
+  document.querySelectorAll("main .tool-panel").forEach((p) => {
+    p.addEventListener("click", (e) => {
+      const btn = e.target.closest("button.primary");
+      if (!btn || !e.isTrusted || btn !== primaryActionFor(p)) return;
+      setTimeout(() => {
+        const out = p.querySelector(".stats:not(:empty), p#out:not(:empty), .result:not(:empty), p.ok:not(:empty)");
+        if (!out) return;
+        if (out.classList.contains("stats")) {
+          out.classList.remove("is-fresh");
+          void out.offsetWidth;
+          out.classList.add("is-fresh");
+        }
+        const r = out.getBoundingClientRect();
+        if (window.innerWidth < 900 && (r.top > window.innerHeight - 60 || r.bottom < 70)) {
+          out.scrollIntoView({ block: "center" });
+        }
+      }, 60);
+    });
+  });
+
+  function primaryActionFor(scope) {
+    return [...scope.querySelectorAll("button.primary")].find(
+      (b) => !b.disabled && !b.hasAttribute("data-copy") && !/^\s*(copy|reset|clear|download|print)\b/i.test(b.textContent),
+    );
+  }
 
   const SKIP_ACTION = /^\s*(copy|reset|clear|download|print)\b/i;
   const BAD_VALUE = /(^|[^A-Za-z])(NaN|-?Infinity)([^A-Za-z]|$)/;

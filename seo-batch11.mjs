@@ -121,6 +121,7 @@ export const batch11PageSeo = {
       },
     ],
     related: [
+      { href: "/labour-code-salary-calculator/", label: "New labour code salary calculator" },
       { href: "/hra-calculator/", label: "HRA exemption calculator" },
       { href: "/old-vs-new-tax-regime-calculator/", label: "Old vs new tax regime" },
       { href: "/salary-breakup-calculator/", label: "Salary breakup (CTC)" },

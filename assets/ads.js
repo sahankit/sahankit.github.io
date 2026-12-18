@@ -12,6 +12,13 @@
     // Never serve ads on pages we ask search engines not to index (thin, translated, utility pages).
     const robots = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
     if (/noindex/i.test(robots)) return false;
+    // No ads when the page is framed by another site (embed boxes, ?embed=1): AdSense must not
+    // serve inside third-party iframes.
+    try {
+      if (window.top !== window.self || /[?&]embed=1\b/.test(location.search)) return false;
+    } catch {
+      return false;
+    }
     try {
       if (document.cookie.includes("cookieyes-advertisement=no")) return false;
     } catch {
@@ -62,8 +69,11 @@
     ins.style.display = "block";
     ins.setAttribute("data-ad-client", client);
     ins.setAttribute("data-ad-slot", slot);
-    ins.setAttribute("data-ad-format", "auto");
-    ins.setAttribute("data-full-width-responsive", "true");
+    // Above the tool, a short banner keeps the calculator in view and stops
+    // the page jumping when the ad loads; elsewhere AdSense picks the size.
+    const banner = host.classList.contains("ad-slot--top");
+    ins.setAttribute("data-ad-format", banner ? "horizontal" : "auto");
+    ins.setAttribute("data-full-width-responsive", banner ? "false" : "true");
     host.replaceChildren(label, ins);
     host.hidden = false;
     try {

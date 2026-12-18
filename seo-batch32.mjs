@@ -20,6 +20,7 @@ export const batch32PageSeo = {
     directAnswer:
       "CTC minus employee PF, professional tax, and estimated income tax gives a rough monthly in-hand figure—exact Form 16 numbers will differ.",
     related: [
+      { href: "/labour-code-salary-calculator/", label: "New labour code salary calculator" },
       { href: "/salary-breakup-calculator/", label: "Salary breakup (CTC split)" },
       { href: "/income-tax-calculator/", label: "Income tax" },
       { href: "/epf-calculator/", label: "EPF calculator" },

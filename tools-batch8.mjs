@@ -173,23 +173,60 @@ document.getElementById('go').click();
       path: "/acronym-generator.html",
       file: "acronym-generator.html",
       category: "writing",
-      title: "Acronym Generator from Phrase",
-      desc: "Create an acronym from the first letters of each word.",
+      title: "Acronym Generator — Make an Acronym from a Phrase",
+      desc: "Turn a phrase into acronyms: first letters of every word, with small words like of/the/and skipped, and a pronounceable version for names.",
       card: "Acronym generator",
-      cardDesc: "First letters acronym.",
+      cardDesc: "Acronyms from a phrase, several variants.",
       body: `
 <h1>Acronym generator</h1>${ad}
 <div class="tool-panel">
+  <label for="text">Phrase</label>
   <input id="text" value="Portable Document Format" />
+  <label><input type="checkbox" id="dots" /> Add full stops (P.D.F.)</label>
   <button type="button" class="primary" id="go">Generate</button>
-  <p id="out" class="ok" style="font-size:1.5rem"></p>
+  <div id="out"></div>
 </div>
 <script>
-document.getElementById('go').onclick=()=>{
-  const a=document.getElementById('text').value.match(/\\b\\w/g)||[];
-  document.getElementById('out').textContent=a.join('').toUpperCase();
+(function(){
+// Words usually left out of acronyms (NASA skips "and", "of" is often dropped).
+const SMALL=new Set(['a','an','and','as','at','by','for','from','in','into','of','on','or','the','to','with','&']);
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function words(text){ return (text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?|&/gu)||[]); }
+function variants(text){
+  const all=words(text).filter(w=>w!=='&');
+  if(!all.length) return [];
+  const key=all.filter(w=>!SMALL.has(w.toLowerCase()));
+  const main=key.length?key:all;
+  const out=[];
+  const add=(label,value,note)=>{ if(value&&!out.some(o=>o.value===value)) out.push({label,value,note}); };
+  add('Main words',main.map(w=>w[0]).join('').toUpperCase(),'Small words such as of, the and and are skipped.');
+  add('Every word',all.map(w=>w[0]).join('').toUpperCase(),'One letter from each word.');
+  // Two letters from each main word reads better when the result has no vowel.
+  add('Two letters per word',main.map(w=>w.slice(0,2)).join('').replace(/^./,c=>c.toUpperCase()),'Useful for project or product names.');
+  // Pronounceable: first letter of each word, plus the following vowel when the plain acronym has none.
+  const plain=main.map(w=>w[0]).join('');
+  if(!/[aeiouy]/i.test(plain)&&main.length>1){
+    const p=main.map(w=>{ const m=w.match(/^[^aeiouy]*[aeiouy]/i); return m&&m[0].length<=3?m[0]:w[0]; }).join('');
+    add('Pronounceable',p.charAt(0).toUpperCase()+p.slice(1).toLowerCase(),'Adds vowels so it can be said as a word.');
+  }
+  add('Lowercase',main.map(w=>w[0]).join('').toLowerCase(),'For handles, domains and file names.');
+  return out;
+}
+$('go').onclick=()=>{
+  const list=variants($('text').value);
+  const dots=$('dots').checked;
+  if(!list.length){ $('out').innerHTML='<p class="tool-feedback">Type a phrase of two or more words.</p>'; return; }
+  $('out').innerHTML=list.map(v=>{
+    const val=dots&&/^[A-Z]+$/.test(v.value)?v.value.split('').join('.')+'.':v.value;
+    return '<div class="stat"><strong style="font-size:1.4rem;letter-spacing:.04em">'+esc(val)+'</strong>'+esc(v.label)+' — '+esc(v.note)+'</div>';
+  }).join('');
+  document.dispatchEvent(new CustomEvent('tool:complete'));
 };
-document.getElementById('go').click();
+$('text').addEventListener('input',()=>$('go').click());
+$('dots').addEventListener('change',()=>$('go').click());
+$('go').click();
+})();
 </script>`,
     },
     {
@@ -290,9 +327,14 @@ document.getElementById('go').onclick=()=>{
 </div>
 <script>
 document.getElementById('go').onclick=async()=>{
-  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('key').value),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(document.getElementById('msg').value));
-  document.getElementById('out').value=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const out=document.getElementById('out'), secret=document.getElementById('key').value;
+  // Web Crypto rejects an empty HMAC key; say so instead of failing silently.
+  if(!secret){ out.value='Enter a secret key first.'; return; }
+  try{
+    const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(document.getElementById('msg').value));
+    out.value=[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){ out.value='Could not compute HMAC: '+e.message; }
 };
 </script>`,
     },

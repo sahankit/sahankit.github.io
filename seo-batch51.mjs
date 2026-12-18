@@ -16,8 +16,8 @@ export const batch51PageSeo = {
     ],
     faqs: [
       {
-        q: "Is the wage base always $176,100?",
-        a: "No. Edit the wage base field when the IRS publishes a new Social Security maximum. Medicare has no wage base.",
+        q: "What is the Social Security wage base for 2026 and 2027?",
+        a: "$184,500 for 2026 and $192,300 for 2027, as announced by the Social Security Administration. Social Security tax stops once your wages for the year pass the base; Medicare has no wage base.",
       },
       {
         q: "Does this include employer FICA?",

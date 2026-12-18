@@ -7,6 +7,8 @@
     "test": "node verify-site.mjs",
     "test:static": "SKIP_BROWSER=1 SKIP_VISUAL=1 node verify-site.mjs",
     "test:browser": "node smoke-browser.mjs",
+    "test:tools": "node smoke-tools.mjs",
+    "test:uploads": "FILES=1 node smoke-tools.mjs",
     "test:visual": "node visual-test.mjs",
     "test:visual:update": "UPDATE_VISUAL=1 node visual-test.mjs"
   },

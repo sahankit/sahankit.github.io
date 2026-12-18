@@ -41,6 +41,8 @@ jobs:
             --exclude='test/' \
             --exclude='i18n/' \
             --exclude='content/' \
+            --exclude='docs/' \
+            --exclude='content-dates.json' \
             --exclude='*.mjs' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
@@ -52,3 +54,9 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify IndexNow (Bing, Yandex, Naver, Seznam)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          sleep 60
+          node indexnow-submit.mjs _site

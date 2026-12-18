@@ -363,10 +363,11 @@ document.getElementById('go').click();
 <label for="years">Years until retirement</label><input id="years" type="number" min="1" max="45" value="25" />
 <label for="hike">Expected yearly salary increase (%)</label><input id="hike" type="number" step="0.5" min="0" value="5" />
 <label for="int">EPF interest rate (% a year)</label><input id="int" type="number" step="0.05" min="0" value="8.25" />
+<label><input type="checkbox" id="noeps" /> Not an EPS (pension) member: the employer's full 12% goes to EPF</label>
 <button type="button" class="primary" id="go">Calculate</button>
 <div class="stats" id="stats"></div>
 <p id="corpus" class="ok"></p>
-<p class="prose" style="font-size:0.85rem">Employer pays 12% of basic: 8.33% of up to ₹15,000 (max ₹1,250) goes to the pension scheme (EPS), the rest to your EPF. Interest compounded monthly as an approximation; EPFO credits it once a year. Not payroll advice.</p>
+<p class="prose" style="font-size:0.85rem">Employer pays 12% of basic: 8.33% of wages up to the ₹25,000 ceiling (about ₹2,083 a month) goes to the pension scheme (EPS), the rest to your EPF. The ceiling rose from ₹15,000 to ₹25,000 on 17 September 2026. Interest compounded monthly as an approximation; EPFO credits it once a year. Not payroll advice.</p>
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
@@ -374,7 +375,9 @@ document.getElementById('go').onclick=()=>{
   const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
   let basic=val('basic');
   const r=val('rate')/100, years=Math.min(45,Math.max(1,Math.round(val('years')))), hike=val('hike')/100, i=val('int')/100/12;
-  const split=b=>{ const emp=b*r, erTotal=b*0.12, eps=Math.round(Math.min(erTotal, Math.min(b,15000)*0.0833)); return {emp:emp, eps:eps, erEpf:erTotal-eps}; };
+  // EPF wage ceiling: ₹25,000 a month from 17 September 2026 (was ₹15,000).
+  const CEILING=25000, noEps=document.getElementById('noeps').checked;
+  const split=b=>{ const emp=b*r, erTotal=b*0.12, eps=noEps?0:Math.round(Math.min(erTotal, Math.min(b,CEILING)*0.0833)); return {emp:emp, eps:eps, erEpf:erTotal-eps}; };
   const now=split(basic);
   document.getElementById('stats').innerHTML=
     '<div class="stat"><strong>'+fmt(now.emp)+'</strong>Your share / month</div>'

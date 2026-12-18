@@ -78,11 +78,13 @@ ${ad}
 <select id="hra"><option value="30">X city 30%</option><option value="20" selected>Y city 20%</option><option value="10">Z city 10%</option><option value="0">0% (optional)</option></select>
 <label for="fit">Fitment factor (scenario)</label>
 <select id="fit">
-<option value="2.46">2.46× conservative</option>
-<option value="2.57" selected>2.57× (7th CPC reference)</option>
-<option value="2.86">2.86× mid</option>
-<option value="3.00">3.00× optimistic</option>
-<option value="3.50">3.50× high demand</option>
+<option value="1.83" selected>1.83× (bank research base case, Dec 2026)</option>
+<option value="2.00">2.00×</option>
+<option value="2.28">2.28×</option>
+<option value="2.57">2.57× (7th CPC, for reference)</option>
+<option value="2.86">2.86×</option>
+<option value="3.00">3.00×</option>
+<option value="3.83">3.83× (staff side demand)</option>
 </select>
 <label for="newDa">DA after revision (%)</label><input id="newDa" type="number" step="0.1" min="0" value="0" />
 <label for="newHra">HRA after revision (%)</label>

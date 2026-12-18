@@ -119,13 +119,69 @@ export const batch42PageSeo = {
     ],
   },
   "federal-income-tax-calculator.html": {
-    metaTitle: "Federal Income Tax Calculator — US Single Filer",
-    metaDescription: "Estimate US federal income tax for single filers with 2024 brackets and standard deduction.",
-    keywords: "federal income tax calculator, us tax calculator, income tax estimator usa, tax bracket calculator",
-    sitemapPriority: "0.9",
+    metaTitle: "Federal Income Tax Calculator 2026 & 2027 — Tax Brackets",
+    metaDescription: "Estimate US federal income tax for 2026 (filed in 2027) or 2027: single, joint or head of household, with the official brackets and standard deductions.",
+    keywords: "federal income tax calculator, 2026 tax brackets, 2027 tax brackets, tax bracket calculator, us income tax calculator, standard deduction 2026",
+    sitemapPriority: "0.92",
+    directAnswer:
+      "For tax year 2026 (returns filed in 2027) the standard deduction is $16,100 for single filers and $32,200 for married couples filing jointly, and rates run from 10% to 37%. A single filer earning $85,000 owes about $9,870 in federal income tax.",
+    sections: [
+      {
+        h2: "2026 federal tax brackets (returns filed in 2027)",
+        paragraphs: [
+          "Each rate applies only to the part of taxable income inside its bracket. Taxable income is income minus pre-tax deductions such as a traditional 401(k) and minus the standard deduction (or itemized deductions if larger).",
+        ],
+        table: {
+          headers: ["Rate", "Single", "Married filing jointly"],
+          rows: [
+            ["10%", "$0 – $12,400", "$0 – $24,800"],
+            ["12%", "$12,401 – $50,400", "$24,801 – $100,800"],
+            ["22%", "$50,401 – $105,700", "$100,801 – $211,400"],
+            ["24%", "$105,701 – $201,775", "$211,401 – $403,550"],
+            ["32%", "$201,776 – $256,225", "$403,551 – $512,450"],
+            ["35%", "$256,226 – $640,600", "$512,451 – $768,700"],
+            ["37%", "Over $640,600", "Over $768,700"],
+          ],
+        },
+      },
+      {
+        h2: "2027 federal tax brackets",
+        paragraphs: [
+          "The IRS announced the 2027 inflation adjustments in November 2026. The standard deduction rises to $16,600 for single filers and $33,200 for joint filers; the rates are unchanged.",
+        ],
+        table: {
+          headers: ["Rate", "Single", "Married filing jointly"],
+          rows: [
+            ["10%", "$0 – $12,800", "$0 – $25,600"],
+            ["12%", "$12,801 – $52,025", "$25,601 – $104,050"],
+            ["22%", "$52,026 – $109,125", "$104,051 – $218,250"],
+            ["24%", "$109,126 – $208,325", "$218,251 – $416,650"],
+            ["32%", "$208,326 – $264,550", "$416,651 – $529,100"],
+            ["35%", "$264,551 – $661,375", "$529,101 – $793,650"],
+            ["37%", "Over $661,375", "Over $793,650"],
+          ],
+        },
+      },
+      {
+        h2: "Worked example",
+        paragraphs: [
+          "A single filer with $85,000 of wages and no pre-tax deductions in 2026 has $68,900 of taxable income after the $16,100 standard deduction. Tax is 10% of $12,400 ($1,240), plus 12% of the next $38,000 ($4,560), plus 22% of the remaining $18,500 ($4,070): <strong>$9,870</strong>, an effective rate of 11.6% of wages. The marginal rate is 22%, so each extra $1,000 earned adds about $220 of federal tax.",
+          "Putting $10,000 into a traditional 401(k) cuts taxable income to $58,900 and the tax to $7,670, a saving of $2,200.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which tax year do I file in 2027?", a: "Tax year 2026. Returns filed between January and April 2027 use the 2026 brackets and the $16,100 / $32,200 standard deduction." },
+      { q: "What is a marginal tax rate?", a: "The rate on your last dollar of taxable income. Moving into a higher bracket only taxes the income above the bracket line at the higher rate; the rest is taxed as before." },
+      { q: "Does this include the no tax on tips or overtime deductions?", a: "No. Those 2025–2028 deductions are claimed on Schedule 1-A; use the dedicated tips, overtime and senior deduction calculators, then subtract the deduction from taxable income here." },
+      { q: "Does this include Social Security and Medicare?", a: "No. FICA is 7.65% of wages up to the Social Security wage base (6.2% + 1.45%), separate from income tax. Use the FICA or paycheck calculator for take-home pay." },
+    ],
     related: [
+      { href: "/no-tax-on-tips-calculator/", label: "No tax on tips calculator" },
+      { href: "/no-tax-on-overtime-calculator/", label: "No tax on overtime calculator" },
+      { href: "/senior-deduction-calculator/", label: "Senior $6,000 deduction" },
       { href: "/paycheck-calculator/", label: "Paycheck calculator" },
-      { href: "/eitc-calculator/", label: "EITC calculator" },
+      { href: "/fica-tax-calculator/", label: "FICA tax calculator" },
       { href: "/child-tax-credit-calculator/", label: "Child tax credit" },
     ],
   },

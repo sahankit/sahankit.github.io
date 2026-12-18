@@ -166,7 +166,7 @@ document.getElementById('go').onclick=function(){
       cardDesc: "Tax-free retirement savings growth.",
       body: `<h1>Roth IRA calculator</h1>${ad}
 <div class="tool-panel">
-<label for="annual">Annual contribution ($)</label><input id="annual" type="number" min="0" value="7000" />
+<label for="annual">Annual contribution ($): IRA limit $7,500 in 2026 and 2027 ($8,600 if 50 or older)</label><input id="annual" type="number" min="0" value="7500" />
 <label for="years">Years</label><input id="years" type="number" min="1" max="50" value="30" />
 <label for="ret">Expected annual return (%)</label><input id="ret" type="number" min="0" max="20" step="0.1" value="7" />
 <label for="start">Current balance ($)</label><input id="start" type="number" min="0" value="0" />

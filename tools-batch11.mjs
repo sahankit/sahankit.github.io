@@ -50,8 +50,9 @@ ${ad}
   <p id="hint" class="prose" style="font-size:0.85rem;margin-top:12px">Presets: <a href="/income-tax-on-12-75-lpa-fy-2026-27/">₹12.75 LPA</a> · <a href="/income-tax-on-15-lpa-fy-2026-27/">₹15 LPA</a> · <a href="/guides/india-87a-marginal-relief/">87A rebate</a> · <a href="/hra-calculator/">HRA exemption</a>.</p>
 </div>
 <details class="embed-cite prose"><summary>Embed this calculator</summary>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/income-tax-calculator/?embed=1" title="Income tax calculator" width="100%" height="560" loading="lazy" style="border:0;max-width:720px"&gt;&lt;/iframe&gt;
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/embed/income-tax-calculator/" title="Income tax calculator" width="100%" height="450" loading="lazy" style="border:0;max-width:600px"&gt;&lt;/iframe&gt;
 &lt;p&gt;Calculator by &lt;a href="https://thetoolhq.com/income-tax-calculator/"&gt;ToolHQ&lt;/a&gt;&lt;/p&gt;</textarea>
+<p style="font-size:0.85rem">Free and ad-free. More widgets: <a href="/embed/">calculator widgets for your site</a>.</p>
 </details>
 <script src="/assets/india-tax.js"></script>
 <script>

@@ -90,6 +90,7 @@ ${ad}
 <div id="render-host" class="tool-panel" hidden aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:210mm;padding:16mm;background:#fff;color:#000;font-family:Georgia,serif;font-size:11pt;line-height:1.5"></div>
 <script type="module">
 const inp=document.getElementById('docx'), btn=document.getElementById('go'), status=document.getElementById('status'), host=document.getElementById('render-host');
+const loadLib=(src,name)=>window[name]?Promise.resolve(window[name]):new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window[name]?res(window[name]):rej(new Error('Could not load '+name+'.'));s.onerror=()=>rej(new Error('Could not load '+name+'. Check your connection and try again.'));document.head.appendChild(s);});
 inp.onchange=()=>{ btn.disabled=!inp.files.length; status.textContent=''; };
 btn.onclick=async()=>{
   const f=inp.files[0];
@@ -98,8 +99,9 @@ btn.onclick=async()=>{
   status.className='tool-feedback';
   status.textContent='Reading DOCX…';
   try{
-    const mammoth=await import('https://cdn.jsdelivr.net/npm/mammoth@1.9.0/+esm');
-    const html2pdf=(await import('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/+esm')).default;
+    // The +esm builds of mammoth and html2pdf.js fail to load; use their browser bundles.
+    const mammoth=await loadLib('https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js','mammoth');
+    const html2pdf=await loadLib('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.3/dist/html2pdf.bundle.min.js','html2pdf');
     const buf=await f.arrayBuffer();
     const result=await mammoth.convertToHtml({ arrayBuffer: buf });
     host.hidden=false;

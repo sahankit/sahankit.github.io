@@ -51,16 +51,16 @@ ${ad}
 
 <section id="email" class="tool-panel" style="margin-top:20px">
   <h2>Email (public breach index)</h2>
-  <label for="email">Email address</label>
-  <input id="email" type="email" placeholder="you@example.com" autocapitalize="none" />
+  <label for="emailIn">Email address</label>
+  <input id="emailIn" type="email" placeholder="you@example.com" autocapitalize="none" />
   <button type="button" class="primary" id="emailLinks">Build links</button>
   <ul id="emailOut" class="prose" style="list-style:none;padding:0"></ul>
 </section>
 
 <section id="ip" class="tool-panel" style="margin-top:20px">
   <h2>IP address</h2>
-  <label for="ip">IPv4 or IPv6</label>
-  <input id="ip" placeholder="8.8.8.8" spellcheck="false" />
+  <label for="ipIn">IPv4 or IPv6</label>
+  <input id="ipIn" placeholder="8.8.8.8" spellcheck="false" />
   <button type="button" class="primary" id="ipLinks">Build links</button>
   <ul id="ipOut" class="prose" style="list-style:none;padding:0"></ul>
 </section>
@@ -148,7 +148,7 @@ document.getElementById('domLinks').onclick=()=>{
 };
 
 document.getElementById('emailLinks').onclick=()=>{
-  const m=document.getElementById('email').value.trim();
+  const m=document.getElementById('emailIn').value.trim();
   if(!m||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)) {
     document.getElementById('emailOut').replaceChildren();
     const p=document.createElement('p');
@@ -165,7 +165,7 @@ document.getElementById('emailLinks').onclick=()=>{
 };
 
 document.getElementById('ipLinks').onclick=()=>{
-  const ip=document.getElementById('ip').value.trim();
+  const ip=document.getElementById('ipIn').value.trim();
   if(!ip) return;
   const e=esc(ip);
   fillList(document.getElementById('ipOut'), [

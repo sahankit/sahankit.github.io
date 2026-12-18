@@ -411,41 +411,60 @@ document.getElementById('go').onclick=function(){
       path: "/federal-income-tax-calculator.html",
       file: "federal-income-tax-calculator.html",
       category: "calculators",
-      title: "Federal Income Tax Calculator — US Single Filer",
-      desc: "Estimate US federal income tax for a single filer using 2024 brackets and standard deduction. Simplified — not a full 1040.",
+      title: "Federal Income Tax Calculator 2026 & 2027 — US Brackets",
+      desc: "Estimate US federal income tax for tax year 2026 (filed in 2027) or 2027: single, married filing jointly or head of household, with 401(k).",
       card: "Federal income tax calculator",
-      cardDesc: "US federal tax estimate.",
-      body: `<h1>Federal income tax calculator (single)</h1>${ad}
-<div class="tool-panel">
-<label for="wage">Taxable wages ($ / year)</label><input id="wage" type="number" value="85000" />
-<label for="std">Standard deduction ($)</label><input id="std" type="number" value="14600" />
-<label for="pre">Pre-tax 401(k) ($)</label><input id="pre" type="number" value="0" />
+      cardDesc: "US federal tax, 2026 and 2027.",
+      body: `<h1>Federal income tax calculator (2026 and 2027)</h1>${ad}
+<div class="tool-panel" data-share-calc>
+<label for="year">Tax year</label>
+<select id="year"><option value="2026" selected>2026 (return filed in 2027)</option><option value="2027">2027 (return filed in 2028)</option></select>
+<label for="status">Filing status</label>
+<select id="status"><option value="single" selected>Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select>
+<label for="wage">Wages and other income ($ / year)</label><input id="wage" type="number" min="0" value="85000" />
+<label for="pre">Pre-tax 401(k) and other pre-tax deductions ($)</label><input id="pre" type="number" min="0" value="0" />
+<label for="std">Standard deduction ($)</label><input id="std" type="number" min="0" value="16100" />
 <button type="button" class="primary" id="go">Estimate tax</button>
+<div class="stats" id="stats"></div>
 <p id="out" class="tool-feedback" role="status"></p>
+<p class="tool-hint">Ordinary income only: no credits, capital gains rates or the new tips, overtime and senior deductions. 2026: IRS Rev. Proc. 2025-32; 2027: inflation adjustments announced November 2026.</p>
 </div>
 <script>
-function fedTax(t){
-  var b=[[11600,0.1],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[609350,0.35],[Infinity,0.37]];
-  var tax=0, prev=0;
-  for(var i=0;i<b.length;i++){
-    var lim=b[i][0], rate=b[i][1];
-    if(t<=prev) break;
-    var band=Math.min(t,lim)-prev;
-    if(band>0) tax+=band*rate;
-    prev=lim;
-  }
-  return tax;
-}
-document.getElementById('go').onclick=function(){
-  const wage=Number(document.getElementById('wage').value);
-  const std=Number(document.getElementById('std').value);
-  const pre=Number(document.getElementById('pre').value)||0;
+(function(){
+// Upper limit of each bracket (taxable income) and the standard deduction.
+const T={
+  2026:{ std:{single:16100, mfj:32200, hoh:24150},
+    hoh:[[17700,0.10],[67450,0.12],[105700,0.22],[201750,0.24],[256200,0.32],[640600,0.35],[Infinity,0.37]],
+    single:[[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],
+    mfj:[[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[Infinity,0.37]] },
+  2027:{ std:{single:16600, mfj:33200, hoh:24925},
+    hoh:[[18250,0.10],[69650,0.12],[109100,0.22],[208300,0.24],[264550,0.32],[661350,0.35],[Infinity,0.37]],
+    single:[[12800,0.10],[52025,0.12],[109125,0.22],[208325,0.24],[264550,0.32],[661375,0.35],[Infinity,0.37]],
+    mfj:[[25600,0.10],[104050,0.12],[218250,0.22],[416650,0.24],[529100,0.32],[793650,0.35],[Infinity,0.37]] },
+};
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function fedTax(t,b){ let tax=0, prev=0, rate=0.10; for(const [lim,r] of b){ if(t<=prev) break; tax+=(Math.min(t,lim)-prev)*r; rate=r; prev=lim; } return {tax, rate}; }
+let lastAuto=null;
+function syncStd(){ const auto=T[$('year').value].std[$('status').value]; if(lastAuto===null||+$('std').value===lastAuto) $('std').value=auto; lastAuto=auto; }
+$('year').addEventListener('change',()=>{ syncStd(); $('go').click(); });
+$('status').addEventListener('change',()=>{ syncStd(); $('go').click(); });
+$('go').onclick=function(){
+  const y=T[$('year').value], b=y[$('status').value];
+  const wage=Math.max(0,+$('wage').value||0), pre=Math.max(0,+$('pre').value||0), std=Math.max(0,+$('std').value||0);
   const taxable=Math.max(0,wage-pre-std);
-  const tax=fedTax(taxable);
-  const eff=wage>0?tax/wage*100:0;
-  document.getElementById('out').textContent='Federal tax about $'+tax.toFixed(0)+' · taxable $'+taxable.toLocaleString('en-US')+' · effective '+eff.toFixed(1)+'% on wages';
+  const r=fedTax(taxable,b);
+  const eff=wage>0?r.tax/wage*100:0;
+  $('stats').innerHTML='<div class="stat"><strong>'+usd(r.tax)+'</strong>Federal income tax</div>'
+    +'<div class="stat"><strong>'+usd(taxable)+'</strong>Taxable income</div>'
+    +'<div class="stat"><strong>'+(taxable>0?Math.round(r.rate*100):0)+'%</strong>Marginal rate</div>'
+    +'<div class="stat"><strong>'+eff.toFixed(1)+'%</strong>Effective rate on income</div>';
+  $('out').textContent='About '+usd(r.tax/12)+' a month. Social Security and Medicare (FICA) and state tax are extra.';
   ${done}
 };
+syncStd();
+$('go').click();
+})();
 </script>`,
     },
     {

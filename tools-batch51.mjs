@@ -18,7 +18,7 @@ export function batch51Tools(ad) {
 ${ad}
 <div class="tool-panel" data-share-calc data-copy-summary>
 <label for="wages">Annual wages subject to FICA ($)</label><input id="wages" type="number" min="0" value="85000" />
-<label for="base">Social Security wage base ($)</label><input id="base" type="number" min="0" value="176100" />
+<label for="base">Social Security wage base ($): $184,500 for 2026, $192,300 for 2027</label><input id="base" type="number" min="0" value="184500" />
 <label for="status">Filing status (Additional Medicare threshold)</label>
 <select id="status">
 <option value="200000" selected>Single / HoH — $200,000</option>
@@ -69,7 +69,7 @@ document.getElementById('go').click();
 ${ad}
 <div class="tool-panel" data-share-calc data-copy-summary>
 <label for="net">Net earnings from self-employment ($)</label><input id="net" type="number" min="0" value="60000" />
-<label for="base">Social Security wage base ($)</label><input id="base" type="number" min="0" value="176100" />
+<label for="base">Social Security wage base ($): $184,500 for 2026, $192,300 for 2027</label><input id="base" type="number" min="0" value="184500" />
 <button type="button" class="primary" id="go">Estimate SE tax</button>
 <div class="stats" style="margin-top:12px">
 <div class="stat"><strong id="baseAmt">—</strong>SE tax base (92.35%)</div>

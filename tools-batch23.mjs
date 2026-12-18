@@ -220,21 +220,25 @@ mi.oninput(); mi.dispatchEvent(new Event('input'));
       path: "/liter-to-gallon-converter.html",
       file: "liter-to-gallon-converter.html",
       category: "calculators",
-      title: "Liter to Gallon Converter — US Gallons Calculator",
-      desc: "Convert liters to US gallons and gallons to liters. Free volume converter for fuel, cooking, and science.",
+      title: "Liter to Gallon Converter — US & UK Gallons Calculator",
+      desc: "Convert liters to US or UK (imperial) gallons and back. Free volume converter for fuel, cooking and science.",
       card: "Liter to gallon",
-      cardDesc: "Liters ↔ US gallons.",
-      body: `<h1>Liter to gallon converter (US)</h1>${ad}
+      cardDesc: "Liters ↔ US and UK gallons.",
+      body: `<h1>Liter to gallon converter (US &amp; UK)</h1>${ad}
 <div class="tool-panel">
 <label for="L">Liters</label><input id="L" type="number" step="0.01" value="3.785" />
 <label for="gal">US gallons</label><input id="gal" type="number" step="0.01" />
-<p class="prose" style="font-size:0.85rem">1 US gal = 3.785411784 L</p>
+<label for="ukgal">UK (imperial) gallons</label><input id="ukgal" type="number" step="0.01" />
+<p class="prose" style="font-size:0.85rem">1 US gal = 3.785411784 L · 1 UK gal = 4.54609 L</p>
 </div>
 <script>
-const L=document.getElementById('L'), gal=document.getElementById('gal'); let lock=false;
-L.oninput=()=>{ if(lock)return; lock=true; gal.value=L.value!==''?(L.value/3.785411784).toFixed(4):''; lock=false; };
-gal.oninput=()=>{ if(lock)return; lock=true; L.value=gal.value!==''?(gal.value*3.785411784).toFixed(4):''; lock=false; };
-L.oninput(); L.dispatchEvent(new Event('input'));
+const L=document.getElementById('L'), gal=document.getElementById('gal'), uk=document.getElementById('ukgal'); let lock=false;
+const US=3.785411784, UK=4.54609, f=n=>(+n.toFixed(4)).toString();
+function fromLitres(l, skip){ if(skip!==gal) gal.value=l===''?'':f(l/US); if(skip!==uk) uk.value=l===''?'':f(l/UK); if(skip!==L) L.value=l===''?'':f(l); }
+L.oninput=()=>{ if(lock)return; lock=true; fromLitres(L.value===''?'':+L.value, L); lock=false; };
+gal.oninput=()=>{ if(lock)return; lock=true; fromLitres(gal.value===''?'':gal.value*US, gal); lock=false; };
+uk.oninput=()=>{ if(lock)return; lock=true; fromLitres(uk.value===''?'':uk.value*UK, uk); lock=false; };
+L.oninput();
 </script>`,
     },
     {

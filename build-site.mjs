@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from "fs";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import path from "path";
 import {
   renderSeoHtml,
@@ -12,6 +14,8 @@ import {
 import { extraPageSeo } from "./seo-extra.mjs";
 import { finalizeSeo } from "./seo-finalize.mjs";
 import { moneyPageDepth, withMoneyDepth } from "./seo-money-depth.mjs";
+import { growthPageDepth } from "./seo-growth-depth.mjs";
+import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
 import { referencePageSeo } from "./seo-reference.mjs";
 import { INDIA_INCOME_TAX_FY, indiaTaxEngineJs } from "./india-tax-fy.mjs";
@@ -118,6 +122,16 @@ import { batch53Tools } from "./tools-batch53.mjs";
 import { batch53PageSeo } from "./seo-batch53.mjs";
 import { batch54Tools } from "./tools-batch54.mjs";
 import { batch54PageSeo } from "./seo-batch54.mjs";
+import { batch55Tools } from "./tools-batch55.mjs";
+import { batch55PageSeo } from "./seo-batch55.mjs";
+import { batch56Tools } from "./tools-batch56.mjs";
+import { batch56PageSeo } from "./seo-batch56.mjs";
+import { batch57Tools } from "./tools-batch57.mjs";
+import { batch57PageSeo } from "./seo-batch57.mjs";
+import { batch58Tools } from "./tools-batch58.mjs";
+import { batch58PageSeo } from "./seo-batch58.mjs";
+import { batch59Tools } from "./tools-batch59.mjs";
+import { batch59PageSeo } from "./seo-batch59.mjs";
 import { EXAM_PORTAL_PRESETS, examPortalPageSeo } from "./exam-portal-presets.mjs";
 import { BANK_EMI_PRESETS, CREDIT_NOCOST_PRESET, emiPresetPageSeo } from "./seo-emi-presets.mjs";
 import { buildLlmsTxt } from "./llms-txt.mjs";
@@ -236,6 +250,11 @@ const pageSeo = {
   ...batch52PageSeo,
   ...batch53PageSeo,
   ...batch54PageSeo,
+  ...batch55PageSeo,
+  ...batch56PageSeo,
+  ...batch57PageSeo,
+  ...batch58PageSeo,
+  ...batch59PageSeo,
   ...sitePageSeo,
   ...referencePageSeo,
 };
@@ -244,11 +263,92 @@ const pageSeo = {
 for (const [file, depth] of Object.entries(moneyPageDepth)) {
   pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
+// Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
+for (const [file, depth] of Object.entries(growthPageDepth)) {
+  pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
+}
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const BASE = "https://thetoolhq.com";
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const STABLE_LASTMOD = "2026-11-04";
+
+/* ---------- Honest "last updated" dates ----------
+ * Each tool page keeps a fingerprint of its tool and guide content in content-dates.json.
+ * The date moves only when that content really changes, so the visible "Updated" line,
+ * dateModified and sitemap <lastmod> stay truthful (Google ignores lastmod on sites that
+ * bump it on every build). First sighting: the git date of the file that defines the tool. */
+const CONTENT_DATES_FILE = path.join(ROOT, "content-dates.json");
+const contentDates = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(CONTENT_DATES_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+})();
+const contentDateByPath = new Map();
+const toolSourceText = new Map();
+function toolSourceFile(file) {
+  const needle = `file: "${file}"`;
+  for (const f of fs.readdirSync(ROOT).filter((x) => /^tools-batch\d+\.mjs$/.test(x) || x === "build-site.mjs")) {
+    if (!toolSourceText.has(f)) toolSourceText.set(f, fs.readFileSync(path.join(ROOT, f), "utf8"));
+    if (toolSourceText.get(f).includes(needle)) return f;
+  }
+  return "";
+}
+const gitDateCache = new Map();
+function gitDate(rel) {
+  if (!rel) return BUILD_DATE;
+  if (!gitDateCache.has(rel)) {
+    let d = "";
+    try {
+      d = execFileSync("git", ["log", "-1", "--format=%cs", "--", rel], { cwd: ROOT, encoding: "utf8" }).trim();
+    } catch {
+      /* not a git checkout */
+    }
+    gitDateCache.set(rel, /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : BUILD_DATE);
+  }
+  return gitDateCache.get(rel);
+}
+/** build-site.mjs changes in almost every commit, so for tools defined there use the last
+ *  commit that added or moved that tool's definition instead of the file's latest commit. */
+function gitDateForTool(file) {
+  const src = toolSourceFile(file);
+  if (src !== "build-site.mjs") return gitDate(src);
+  try {
+    const d = execFileSync("git", ["log", "-1", "--format=%cs", "-S", `file: "${file}"`, "--", src], { cwd: ROOT, encoding: "utf8" }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch {
+    /* fall through */
+  }
+  return STABLE_LASTMOD;
+}
+function contentDateFor(file, canonical, parts) {
+  const fp = createHash("sha1").update(JSON.stringify(parts)).digest("hex").slice(0, 16);
+  const prev = contentDates[file];
+  let date;
+  if (prev && prev.fp === fp) date = prev.date;
+  else if (prev) date = BUILD_DATE;
+  else date = gitDateForTool(file);
+  if (date > BUILD_DATE) date = BUILD_DATE;
+  contentDates[file] = { fp, date };
+  contentDateByPath.set(canonical, date);
+  return date;
+}
+const UPDATED_LABEL = {
+  en: "Updated", es: "Actualizado", hi: "अपडेट किया गया", zh: "更新于", ar: "آخر تحديث", fr: "Mis à jour",
+  pt: "Atualizado", ru: "Обновлено", bn: "হালনাগাদ", ja: "更新日", de: "Aktualisiert", ko: "업데이트",
+  id: "Diperbarui", tr: "Güncellendi", vi: "Cập nhật",
+};
+function updatedLineHtml(date, lang) {
+  let label = date;
+  try {
+    label = new Intl.DateTimeFormat(localeMeta(lang).hreflang || "en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+  } catch {
+    /* keep ISO */
+  }
+  return `<p class="page-updated">${UPDATED_LABEL[lang] || UPDATED_LABEL.en} <time datetime="${date}">${label}</time></p>`;
+}
 /** CookieYes consent banner — load before analytics/ads (configure tags in CookieYes dashboard). */
 const COOKIEYES_SCRIPT = "https://cdn-cookieyes.com/client_data/dc1fa4cdfcacd6155e83e1e8/script.js";
 const ANALYTICS_CONFIG_PATH = path.join(ROOT, "assets/analytics.json");
@@ -295,12 +395,24 @@ function navHtml(isHome = false, locale = DEFAULT_LOCALE, pagePath = "/") {
       <a href="${lp("/finance/")}">${t(locale, "finance")}</a>
       <a href="${lp("/india/")}">${t(locale, "india")}</a>
       <a href="${lp("/dev/")}">${t(locale, "developer")}</a>
-      <a href="${lp("/design/")}">${t(locale, "design")}</a>
-      <a href="${lp("/guides/")}">${t(locale, "guides")}</a>
-      <a href="/blog/">Blog</a>
+      <a class="nav-extra" href="${lp("/design/")}">${t(locale, "design")}</a>
+      <a class="nav-extra" href="${lp("/guides/")}">${t(locale, "guides")}</a>
+      <a class="nav-extra" href="/blog/">Blog</a>
     </nav>
     ${languageSwitcherHtml(locale, pagePath)}
     ${isHome ? "" : headerSearchHtml(locale)}
+    <details class="nav-menu">
+      <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="nav-menu-panel" aria-label="Menu">
+        <a href="${hubsHash}">${t(locale, "hubs")}</a>
+        <a href="${lp("/finance/")}">${t(locale, "finance")}</a>
+        <a href="${lp("/india/")}">${t(locale, "india")}</a>
+        <a href="${lp("/dev/")}">${t(locale, "developer")}</a>
+        <a href="${lp("/design/")}">${t(locale, "design")}</a>
+        <a href="${lp("/guides/")}">${t(locale, "guides")}</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </details>
   </div>
 </header>`;
 }
@@ -338,6 +450,7 @@ function footerHtml(locale = DEFAULT_LOCALE) {
     <nav class="footer-col" aria-label="Site"><h2>${t(locale, "site")}</h2><ul>${list([
       ["/guides/writing-tools/", t(locale, "guides")],
       ["/blog/", "Blog"],
+      ["/embed/", "Free widgets for your site"],
       ["/about/", t(locale, "about")],
       ["/terms/", t(locale, "terms")],
       ["/privacy/", t(locale, "privacy")],
@@ -372,14 +485,14 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <meta name="google-adsense-account" content="ca-pub-5596933121293455" />${adHead}
   <meta name="robots" content="${robots}" />
   <meta name="author" content="${escapeMeta(SITE_PUBLISHER.founder)}" />
-  <meta name="theme-color" content="#14b8a6" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="color-scheme" content="light" />
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://cdn-cookieyes.com" />
   <link rel="preload" href="/assets/site.css" as="style" />
   <link rel="stylesheet" href="/assets/site.css" />
   <title>${safeTitle}</title>
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -410,7 +523,8 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <script src="/assets/tool-busy.js" defer></script>
   <script src="/assets/site-ui.js" defer></script>
   <script src="/assets/printable.js" defer></script>
-  <script src="/assets/ga-events.js" defer></script>`;
+  <script src="/assets/ga-events.js" defer></script>
+  <script src="/assets/share-result.js" defer></script>`;
 };
 
 function buildJsonLd(title, desc, canonicalPath, opts = {}) {
@@ -433,7 +547,9 @@ function buildJsonLd(title, desc, canonicalPath, opts = {}) {
       })),
     });
   }
-  graph.push(webPageNode(title, desc, canonicalPath, BASE, inLanguage));
+  const webPage = webPageNode(title, desc, canonicalPath, BASE, inLanguage);
+  if (opts.dateModified) webPage.dateModified = opts.dateModified;
+  graph.push(webPage);
   const bc = breadcrumbLd(opts.breadcrumbs, BASE, canonicalPath);
   if (bc) graph.push(bc);
   const faq = faqLd(opts.faqs);
@@ -495,7 +611,7 @@ ${buildJsonLd(title, desc, canonicalPath, opts)}
 ${navHtml(opts.isHome, lang, pagePath)}
 <main class="wrap" id="main">
 ${breadcrumb}
-${mainHtml}
+${opts.dateModified ? mainHtml.replace(/(<p class="page-lead">[\s\S]*?<\/p>)(<\/header>)/, (m, a, b) => a + updatedLineHtml(opts.dateModified, lang) + b) : mainHtml}
 </main>
 ${footerHtml(lang)}
 </body>
@@ -532,7 +648,7 @@ function ensureToolAds(body, allowAds = true) {
   let html = body;
   if (!html.includes("ad-slot")) {
     const hero = html.match(/<header class="page-hero"[\s\S]*?<\/header>/);
-    if (hero) html = html.replace(hero[0], `${hero[0]}\n${ad}`);
+    if (hero) html = html.replace(hero[0], () => `${hero[0]}\n${ad}`);
     else html = html.replace(/(<h1>[\s\S]*?<\/h1>)/, `$1\n${ad}`);
   }
   if (!html.includes("ad-slot--below")) html = `${html.trimEnd()}\n${adBelow}\n`;
@@ -577,6 +693,13 @@ const POPULAR_TOOL_FILES = [
   "word-counter.html",
   "character-counter.html",
   "income-tax-calculator.html",
+  // Searched heavily right now (Dec 2026): keep these near the top of the home page.
+  "federal-income-tax-calculator.html",
+  "eighth-pay-commission-calculator.html",
+  "labour-code-salary-calculator.html",
+  "gold-jewellery-price-calculator.html",
+  "no-tax-on-tips-calculator.html",
+  "uk-stamp-duty-calculator.html",
   "personal-loan-calculator.html",
   "ltcg-tax-calculator.html",
   "home-loan-calculator.html",
@@ -604,17 +727,23 @@ const POPULAR_TOOL_FILES = [
   "grammar-checker.html",
 ];
 
+function stripLeadTags(text) {
+  return String(text ?? "").replace(/<[^>]+>/g, "");
+}
+
 function normalizeToolBody(body, t, leadOverride) {
   const hub = CATEGORY_HUB[t.category];
   const icon = CATEGORY_ICON[t.category];
   const eyebrow = hub
     ? `<a class="eyebrow tone-${icon?.[1] || "violet"}" href="${hub.href}">${iconSvg(icon?.[0])}${hub.label}</a>`
     : "";
-  const lead = escapeMeta(leadOverride || t.desc || t.cardDesc);
+  // The intro is plain text: drop any <strong>/<em> the guide's direct answer uses.
+  const lead = escapeMeta(stripLeadTags(leadOverride || t.desc || t.cardDesc));
   if (!/<h1>/.test(body)) return body;
+  // Function replacement: a lead like "$16,100" must not be read as a $1 back-reference.
   return body.replace(
     /<h1>([^<]*)<\/h1>/,
-    `<header class="page-hero">${eyebrow}<h1>$1</h1><p class="page-lead">${lead}</p></header>`,
+    (m, h1) => `<header class="page-hero">${eyebrow}<h1>${h1}</h1><p class="page-lead">${lead}</p></header>`,
   );
 }
 
@@ -1080,7 +1209,7 @@ document.getElementById('now').onclick=()=>{ document.getElementById('ts').value
     file: "bmi-calculator.html",
     category: "calculators",
     title: "BMI Calculator — Body Mass Index Online",
-    desc: "Calculate BMI from height and weight. Free BMI calculator with metric units.",
+    desc: "Calculate your BMI from height and weight in cm/kg or ft/lb, with WHO, Asian (India) and Chinese cut-offs and your healthy weight range.",
     card: "BMI calculator",
     cardDesc: "Body mass index from height & weight.",
     body: `
@@ -1099,17 +1228,38 @@ document.getElementById('now').onclick=()=>{ document.getElementById('ts').value
     <div class="input-group"><input id="ft" type="number" min="1" max="8" step="1" inputmode="numeric" value="5" aria-label="Feet" /><span class="input-suffix">ft</span><input id="in" type="number" min="0" max="11.9" step="0.1" inputmode="decimal" value="7" aria-label="Inches" /><span class="input-suffix">in</span></div>
     <label for="lb">Weight (lb)</label><input id="lb" type="number" min="20" max="800" step="0.1" inputmode="decimal" value="154" />
   </div>
+  <label for="std">BMI cut-offs</label>
+  <select id="std">
+    <option value="who">WHO (international)</option>
+    <option value="asia">Asian / Indian (overweight from 23)</option>
+    <option value="china">China (overweight from 24)</option>
+  </select>
   <button type="button" class="primary" id="go">Calculate BMI</button>
   <p id="out" role="status" aria-live="polite"></p>
   <div class="bmi-scale" id="scale" hidden aria-hidden="true"><span class="bmi-marker" id="marker"></span></div>
-  <p class="bmi-scale-labels" id="scaleLabels" hidden aria-hidden="true"><span>Under 18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span></p>
+  <p class="bmi-scale-labels" id="scaleLabels" hidden aria-hidden="true"><span id="sl0"></span><span id="sl1"></span><span id="sl2"></span><span id="sl3"></span></p>
   <p id="range" class="tool-feedback"></p>
 </div>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
 const unit=()=>document.querySelector('input[name=units]:checked').value;
+// [overweight from, obese from, healthy upper bound, source]
+const STD={
+  who:[25,30,24.9,'WHO adult cut-offs'],
+  asia:[23,25,22.9,'Asian cut-offs used in India (WHO expert consultation, Indian consensus guidelines)'],
+  china:[24,28,23.9,'Chinese cut-offs (WGOC)'],
+};
+// Default the standard from the page language; a value already in the select (e.g. restored from a link) wins.
+const lang=(document.documentElement.lang||'').slice(0,2);
+if(!location.search.includes('std=')){
+  if(lang==='zh') $('std').value='china';
+  else if(['hi','bn','ja','ko','vi','id'].includes(lang)) $('std').value='asia';
+}
+$('std').addEventListener('change',()=>$('go').click());
 function calc(){
+  const [ow,ob,hiB,src]=STD[$('std').value]||STD.who;
+  $('sl0').textContent='Under 18.5'; $('sl1').textContent='18.5–'+hiB; $('sl2').textContent=ow+'–'+(ob-0.1).toFixed(1); $('sl3').textContent=ob+'+';
   const imp=unit()==='imperial';
   const hm=imp?((+$('ft').value||0)*12+(+$('in').value||0))*0.0254:(+$('h').value)/100;
   const kg=imp?(+$('lb').value)*0.45359237:+$('w').value;
@@ -1119,15 +1269,15 @@ function calc(){
     $('scale').hidden=$('scaleLabels').hidden=true; $('range').textContent=''; return;
   }
   const bmi=kg/(hm*hm);
-  const cat=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obese';
+  const cat=bmi<18.5?'Underweight':bmi<ow?'Healthy weight':bmi<ob?'Overweight':'Obese';
   out.className='';
   out.textContent='BMI '+bmi.toFixed(1)+' — '+cat;
   const pos=Math.min(100,Math.max(0,(bmi-12)/(40-12)*100));
   $('marker').style.left=pos+'%';
   $('scale').hidden=$('scaleLabels').hidden=false;
-  const lo=18.5*hm*hm, hi=24.9*hm*hm;
+  const lo=18.5*hm*hm, hi=hiB*hm*hm;
   const fmt=x=>imp?(x/0.45359237).toFixed(0)+' lb':x.toFixed(1)+' kg';
-  $('range').textContent='Healthy weight range for your height: '+fmt(lo)+' – '+fmt(hi)+'. Adult cut-offs (WHO); not medical advice.';
+  $('range').textContent='Healthy weight range for your height: '+fmt(lo)+' – '+fmt(hi)+'. '+src+'; not medical advice.';
 }
 document.querySelectorAll('input[name=units]').forEach(r=>r.addEventListener('change',()=>{
   const imp=unit()==='imperial';
@@ -1227,8 +1377,9 @@ calc();
 </div>
 <p class="prose" style="font-size:0.88rem">Need every month? Use the <a href="/amortization-schedule.html">amortization schedule</a> or compare offers with the <a href="/loan-comparison.html">loan comparison</a> tool.</p>
 <details class="embed-cite prose"><summary>Embed this calculator</summary>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/emi-calculator/?embed=1" title="EMI calculator" width="100%" height="480" loading="lazy" style="border:0;max-width:720px"&gt;&lt;/iframe&gt;
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/embed/emi-calculator/" title="EMI calculator" width="100%" height="480" loading="lazy" style="border:0;max-width:600px"&gt;&lt;/iframe&gt;
 &lt;p&gt;Calculator by &lt;a href="https://thetoolhq.com/emi-calculator/"&gt;ToolHQ&lt;/a&gt;&lt;/p&gt;</textarea>
+<p style="font-size:0.85rem">Free and ad-free. More widgets: <a href="/embed/">calculator widgets for your site</a>.</p>
 </details>
 <script>
 (function(){
@@ -1517,8 +1668,9 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('go').click();
 </script>
 <details class="embed-cite prose"><summary>Embed this calculator</summary>
-<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/sip-calculator/?embed=1" title="SIP calculator" width="100%" height="420" loading="lazy" style="border:0;max-width:720px"&gt;&lt;/iframe&gt;
+<textarea readonly rows="4" onclick="this.select()">&lt;iframe src="https://thetoolhq.com/embed/sip-calculator/" title="SIP calculator" width="100%" height="545" loading="lazy" style="border:0;max-width:600px"&gt;&lt;/iframe&gt;
 &lt;p&gt;Calculator by &lt;a href="https://thetoolhq.com/sip-calculator/"&gt;ToolHQ&lt;/a&gt;&lt;/p&gt;</textarea>
+<p style="font-size:0.85rem">Free and ad-free. More widgets: <a href="/embed/">calculator widgets for your site</a>.</p>
 </details>`,
   },
   {
@@ -1790,6 +1942,11 @@ document.getElementById('go').click();
   ...batch52Tools(ad),
   ...batch53Tools(ad),
   ...batch54Tools(ad),
+  ...batch55Tools(ad),
+  ...batch56Tools(ad),
+  ...batch57Tools(ad),
+  ...batch58Tools(ad),
+  ...batch59Tools(ad),
 ]);
 
 const guides = [
@@ -1935,11 +2092,33 @@ function redirectPage(targetPath) {
 /** Every HTML file this build wrote, for the final consistency pass (seo-finalize.mjs). */
 const writtenHtml = new Set();
 
+/** Content hash per shared asset, so each deploy gives changed CSS, JS and icons a
+ *  new URL and browsers (and the service worker) never pair new HTML with old files. */
+const assetVersionCache = new Map();
+function assetVersion(rel) {
+  if (!assetVersionCache.has(rel)) {
+    let v = "";
+    try {
+      v = createHash("sha1").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 10);
+    } catch {
+      /* missing asset: leave the URL alone */
+    }
+    assetVersionCache.set(rel, v);
+  }
+  return assetVersionCache.get(rel);
+}
+function versionAssets(html) {
+  return html.replace(/((?:src|href)=")\/(assets\/[\w.-]+\.(?:css|js|svg|png))"/g, (m, attr, rel) => {
+    const v = assetVersion(rel);
+    return v ? `${attr}/${rel}?v=${v}"` : m;
+  });
+}
+
 function write(rel, content) {
   if (rel.endsWith(".html")) writtenHtml.add(rel);
   const full = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
-  fs.writeFileSync(full, rel.endsWith(".html") ? canonicalizeLinks(content) : content);
+  fs.writeFileSync(full, rel.endsWith(".html") ? versionAssets(canonicalizeLinks(content)) : content);
 }
 
 function titleKey(title) {
@@ -1951,9 +2130,9 @@ function withLeadFallback(main, opts, dict) {
   if (!en || dict.get(en)) return main;
   const fb = opts.leadFallback && dict.get(opts.leadFallback);
   if (!fb) return main;
-  const from = `<p class="page-lead">${escapeMeta(en)}</p>`;
+  const from = `<p class="page-lead">${escapeMeta(stripLeadTags(en))}</p>`;
   if (!main.includes(from)) return main;
-  return main.replace(from, `<p class="page-lead">${escapeMeta(fb)}</p>`);
+  return main.replace(from, () => `<p class="page-lead">${escapeMeta(fb)}</p>`);
 }
 
 function localizeFaqPair(dict, locale, f) {
@@ -2306,6 +2485,7 @@ for (const t of tools) {
   ];
   const bc = breadcrumbHtml(crumbs);
   const main = fullMain(t.file, t);
+  const dateModified = contentDateFor(t.file, canonical, [t.body, seo || null, title, desc]);
   const allowAds = adsAllowedForTool(t);
   const indexable = shouldIndexEnglishTool(t);
   // Thin pages stay indexed but ad-free (AdSense low-value-content protection).
@@ -2320,6 +2500,7 @@ for (const t of tools) {
     pagePath: canonical,
     noAds: !adsOk,
     noindex: !indexable,
+    dateModified,
   };
   write(t.file, redirectPage(canonical));
   write(`${t.file.replace(/\.html$/, "")}/index.html`, page(canonical, title, desc, main, bc, opts));
@@ -2808,6 +2989,27 @@ for (const p of infoPages) {
   writeLocaleCopies(urlPath, p.title, p.desc, p.body, bc, opts);
 }
 
+// Ad-free calculator widgets other sites can embed (noindex; canonical to the full tool), plus
+// an English-only /embed/ page with the embed codes.
+for (const f of buildEmbedPages({ BASE })) write(f.file, f.html);
+{
+  const embedLanding = buildEmbedLanding({ BASE });
+  const urlPath = "/embed/";
+  const bc = breadcrumbHtml([{ name: "Home", url: "/" }, { name: embedLanding.name }]);
+  write(
+    "embed/index.html",
+    page(urlPath, embedLanding.title, embedLanding.desc, embedLanding.body, bc, {
+      canonical: urlPath,
+      softwareApp: false,
+      pagePath: urlPath,
+      breadcrumbs: [
+        { name: "Home", url: "/" },
+        { name: embedLanding.name, url: urlPath },
+      ],
+    }),
+  );
+}
+
 const notFound = page(
   "/404.html",
   "Page not found — Tools",
@@ -2859,6 +3061,7 @@ const FRESH_LASTMOD = new Set([
 
 function lastmodFor(loc) {
   const path = stripLocalePrefix(loc).split("?")[0] || "/";
+  if (contentDateByPath.has(path)) return contentDateByPath.get(path);
   if (
     FRESH_LASTMOD.has(path) ||
     path.startsWith("/guides/") ||
@@ -2906,6 +3109,7 @@ const sitemapEntries = [
     })),
   ...guides.map((g) => ({ loc: canonicalFromFile(g.file), bucket: "guides" })),
   ...infoPages.map((p) => ({ loc: `/${p.slug}/`, bucket: "hubs" })),
+  { loc: "/embed/", bucket: "hubs", category: "embed" },
   ...IMAGE_KB_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),
   ...LPA_TAX_PRESETS.map((p) => ({ loc: p.path, bucket: "india" })),
   ...EXAM_PORTAL_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),
@@ -3144,6 +3348,11 @@ Sitemap: ${BASE}/sitemap.xml
 `,
 );
 write(".nojekyll", "");
+// Keep the content fingerprints so the next build (local or CI) keeps the same dates.
+fs.writeFileSync(
+  CONTENT_DATES_FILE,
+  JSON.stringify(Object.fromEntries(Object.entries(contentDates).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n",
+);
 write("CNAME", "thetoolhq.com\n");
 /** Stable IndexNow key so Bing can be notified when URLs change. https://www.indexnow.org/documentation */
 const INDEXNOW_KEY = "7f3c1a9e4b28d650c1e8a4f27b9d03c6";
@@ -3160,11 +3369,13 @@ write(
       scope: "/",
       display: "standalone",
       background_color: "#ffffff",
-      theme_color: "#14b8a6",
-      description: "585+ client-side calculators and utilities. Works offline for installed PWA.",
+      theme_color: "#0f766e",
+      description: "Free calculators and everyday tools that run in your browser. No signup.",
       icons: [
-        { src: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
-        { src: "/assets/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" },
+        { src: "/assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        { src: "/assets/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        { src: "/assets/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       ],
     },
     null,
@@ -3174,16 +3385,26 @@ write(
 
 write(
   "sw.js",
-  `const CACHE="toolhq-shell-v1";
+  `// Pages: network first, cached copy only when offline.
+// Assets (css, js, icons): served from cache for speed, refreshed in the
+// background every time, so a deploy reaches returning visitors on their next view.
+const CACHE="toolhq-shell-v2";
 const PRECACHE=["/","/assets/site.css","/assets/site-ui.js","/assets/india-tax.js","/income-tax-calculator/","/emi-calculator/","/gst-calculator/"];
 self.addEventListener("install",(e)=>{ e.waitUntil(caches.open(CACHE).then((c)=>c.addAll(PRECACHE)).then(()=>self.skipWaiting())); });
-self.addEventListener("activate",(e)=>{ e.waitUntil(self.clients.claim()); });
+self.addEventListener("activate",(e)=>{ e.waitUntil(caches.keys().then((keys)=>Promise.all(keys.filter((k)=>k!==CACHE).map((k)=>caches.delete(k)))).then(()=>self.clients.claim())); });
+const store=(req,res)=>{ if(res&&res.ok&&res.type==="basic"){ const copy=res.clone(); caches.open(CACHE).then((c)=>c.put(req,copy)); } return res; };
 self.addEventListener("fetch",(e)=>{
   if(e.request.method!=="GET") return;
   const url=new URL(e.request.url);
   if(url.origin!==location.origin) return;
-  if(!/\\.(css|js|webmanifest|svg|png|ico)$/.test(url.pathname) && !PRECACHE.includes(url.pathname)) return;
-  e.respondWith(caches.match(e.request).then((hit)=>hit||fetch(e.request).then((res)=>{ const copy=res.clone(); caches.open(CACHE).then((c)=>c.put(e.request,copy)); return res; })));
+  const asset=/\\.(css|js|webmanifest|svg|png|ico)$/.test(url.pathname);
+  if(asset){
+    e.respondWith(caches.match(e.request).then((hit)=>{ const net=fetch(e.request).then((res)=>store(e.request,res)); if(hit){ e.waitUntil(net.catch(()=>{})); return hit; } return net; }));
+    return;
+  }
+  if(e.request.mode==="navigate"&&PRECACHE.includes(url.pathname)){
+    e.respondWith(fetch(e.request).then((res)=>store(e.request,res)).catch(()=>caches.match(e.request)));
+  }
 });
 `,
 );

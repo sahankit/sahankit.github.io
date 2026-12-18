@@ -45,8 +45,9 @@ async function getFfmpeg(){
   if(ffmpeg) return ffmpeg;
   if(loading) return loading;
   loading=(async()=>{
-    const { FFmpeg }=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/+esm');
-    const { fetchFile, toBlobURL }=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/+esm');
+    const V='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/';
+    const { FFmpeg }=await import(V+'index.js');
+    const { fetchFile, toBlobURL }=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
     const ff=new FFmpeg();
     ff.on('log',({ message })=>{ if(message) console.log('[ffmpeg]', message); });
     ff.on('progress',({ progress })=>{
@@ -55,11 +56,15 @@ async function getFfmpeg(){
         if(window.ToolBusy) ToolBusy.setMessage(status,m); else status.textContent=m;
       }
     });
-    const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.12.10/dist/umd';
+    // Browsers refuse a Worker script from another origin, so start ffmpeg's worker from a
+    // same-origin blob that imports it. A module worker needs the ESM build of the core.
+    const classWorkerURL=URL.createObjectURL(new Blob(['import "'+V+'worker.js";'],{type:'text/javascript'}));
+    const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
     status.className='tool-feedback';
     const loadMsg='Loading encoder (first time may take a minute)…';
     if(window.ToolBusy) ToolBusy.setMessage(status,loadMsg); else status.textContent=loadMsg;
     await ff.load({
+      classWorkerURL,
       coreURL: await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
       wasmURL: await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm'),
     });

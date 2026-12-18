@@ -51,7 +51,7 @@ export const batch43PageSeo = {
     related: ukFinance,
   },
   "uk-stamp-duty-calculator.html": {
-    metaTitle: "UK Stamp Duty Calculator — SDLT 2024",
+    metaTitle: "UK Stamp Duty Calculator — SDLT Rates from April 2025",
     metaDescription:
       "Estimate Stamp Duty Land Tax on UK home purchases. First-time buyer relief and additional property surcharge.",
     keywords: "stamp duty calculator uk, sdlt calculator, stamp duty land tax calculator",
@@ -63,7 +63,7 @@ export const batch43PageSeo = {
     ],
   },
   "uk-income-tax-calculator.html": {
-    metaTitle: "UK Income Tax Calculator — 2024/25",
+    metaTitle: "UK Income Tax Calculator 2026/27 — Salary After Tax",
     metaDescription: "Estimate UK income tax on annual salary. England, Wales, and Northern Ireland bands.",
     keywords: "uk income tax calculator, income tax calculator uk, salary tax calculator uk",
     sitemapPriority: "0.9",

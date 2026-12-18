@@ -22,29 +22,31 @@ export const moneyPageDepth = {
       metaDescription:
         "Free EPF calculator: monthly employee and employer PF, the EPS pension share, and your EPF corpus at retirement with salary hikes and 8.25% interest.",
       directAnswer:
-        "Each month 12% of your basic pay plus DA goes to EPF from your salary, and your employer adds another 12%: 8.33% of up to ₹15,000 (at most ₹1,250) goes to the Employee Pension Scheme and the rest to your EPF account.",
+        "Each month 12% of your basic pay plus DA goes to EPF from your salary, and your employer adds another 12%: 8.33% of wages up to ₹25,000 (about ₹2,083) goes to the Employee Pension Scheme and the rest to your EPF account.",
     },
     sections: [
       {
         h2: "How your EPF contribution is split",
         paragraphs: [
-          "Both you and your employer contribute 12% of your <strong>basic wages</strong> (basic pay plus dearness allowance). Your 12% goes entirely to your EPF account. Your employer's 12% is split: 8.33% of wages up to the ₹15,000 ceiling goes to the Employee Pension Scheme (EPS), capped at ₹1,250 a month, and the remainder goes to your EPF account. That is why the employer's EPF credit on your passbook is smaller than yours.",
+          "Both you and your employer contribute 12% of your <strong>basic wages</strong> (basic pay plus dearness allowance). Your 12% goes entirely to your EPF account. Your employer's 12% is split: 8.33% of wages up to the ₹25,000 ceiling goes to the Employee Pension Scheme (EPS), about ₹2,083 a month at most, and the remainder goes to your EPF account. That is why the employer's EPF credit on your passbook is smaller than yours.",
+          "<strong>New ceiling:</strong> the EPF wage ceiling rose from ₹15,000 to ₹25,000 a month with effect from 17 September 2026. Before that date the EPS share was capped at ₹1,250, so passbook entries for earlier months show the old split. If you joined EPF after 1 September 2014 with wages above the ceiling, you may not be an EPS member; then your employer's full 12% goes to EPF (tick that option in the calculator).",
           "Employers also pay 0.5% for EDLI life cover and 0.5% administration charges. Those are not credited to you.",
         ],
         table: {
           headers: ["Monthly basic + DA", "Your 12%", "Employer to EPS", "Employer to EPF", "Total into your EPF"],
           rows: [
             ["₹15,000", "₹1,800", "₹1,250", "₹550", "₹2,350"],
-            ["₹30,000", "₹3,600", "₹1,250", "₹2,350", "₹5,950"],
-            ["₹50,000", "₹6,000", "₹1,250", "₹4,750", "₹10,750"],
+            ["₹25,000", "₹3,000", "₹2,083", "₹917", "₹3,917"],
+            ["₹30,000", "₹3,600", "₹2,083", "₹1,517", "₹5,117"],
+            ["₹50,000", "₹6,000", "₹2,083", "₹3,917", "₹9,917"],
           ],
         },
       },
       {
         h2: "EPF corpus example",
         paragraphs: [
-          "With basic pay of ₹30,000 and no salary increases, ₹5,950 a month goes into your EPF. At 8.25% a year that grows to about <strong>₹11.1 lakh in 10 years</strong>, <strong>₹36.4 lakh in 20 years</strong> and <strong>₹59.4 lakh in 25 years</strong>, of which only ₹17.9 lakh is contributions. Add yearly salary increases in the calculator above and the corpus grows much faster, because each raise lifts every later contribution.",
-          "Some employers calculate both shares on the ₹15,000 wage ceiling instead of your full basic, which gives ₹1,800 each. Your payslip shows which rule your employer follows; enter ₹15,000 as basic to model it.",
+          "With basic pay of ₹30,000 and no salary increases, ₹5,117 a month goes into your EPF. At 8.25% a year that grows to about <strong>₹9.6 lakh in 10 years</strong>, <strong>₹31.3 lakh in 20 years</strong> and <strong>₹51.0 lakh in 25 years</strong>, of which only ₹15.4 lakh is contributions. Add yearly salary increases in the calculator above and the corpus grows much faster, because each raise lifts every later contribution.",
+          "Some employers calculate both shares on the wage ceiling instead of your full basic, which now gives ₹3,000 each on the ₹25,000 ceiling. Your payslip shows which rule your employer follows; enter ₹25,000 as basic to model it.",
         ],
       },
       {
@@ -67,7 +69,8 @@ export const moneyPageDepth = {
     ],
     faqs: [
       { q: "Is EPF calculated on basic or gross salary?", a: "On basic wages: basic pay plus dearness allowance. Allowances paid uniformly to all employees can also count as basic wages. HRA, overtime and bonuses do not." },
-      { q: "Why is my employer's EPF share less than mine?", a: "Because 8.33% of the employer's 12% (up to ₹1,250 a month) goes to the Employee Pension Scheme, not to your EPF account." },
+      { q: "Why is my employer's EPF share less than mine?", a: "Because 8.33% of the employer's 12% (up to about ₹2,083 a month on the ₹25,000 wage ceiling) goes to the Employee Pension Scheme, not to your EPF account." },
+      { q: "What is the new EPF wage ceiling?", a: "₹25,000 a month from 17 September 2026, up from ₹15,000. Employees earning up to ₹25,000 must now be covered by EPF, and the EPS share is calculated on wages up to ₹25,000." },
       { q: "Can I contribute more than 12%?", a: "Yes, through the Voluntary Provident Fund (VPF), up to 100% of basic plus DA. It earns the same interest. Your employer does not have to match it, and the ₹2.5 lakh taxable-interest limit includes VPF." },
       { q: "What is the EPF interest rate for FY 2026–27?", a: "EPFO announces each year's rate during or after that year. The latest declared rate is used as the default here; change it in the calculator when a new rate is notified." },
     ],
@@ -322,7 +325,7 @@ export const moneyPageDepth = {
         h2: "Ways to raise your take-home pay",
         list: [
           "<strong>Employer NPS:</strong> employer contributions up to 14% of basic are deductible in the new regime and cut your tax. Ask HR if a salary restructure is possible.",
-          "<strong>PF on the wage ceiling:</strong> some employers allow PF on ₹15,000 instead of full basic, which raises cash pay but lowers your retirement savings.",
+          "<strong>PF on the wage ceiling:</strong> some employers allow PF on the ₹25,000 wage ceiling instead of full basic, which raises cash pay but lowers your retirement savings.",
           '<strong>Old regime:</strong> if you pay high rent and use the full 80C limit, the old regime may still save tax. Compare with the <a href="/old-vs-new-tax-regime-calculator/">old vs new regime calculator</a>.',
           "<strong>Reimbursements:</strong> phone, internet and fuel reimbursements against bills are not taxed as salary when your employer's policy allows them.",
         ],

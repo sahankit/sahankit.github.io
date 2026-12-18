@@ -54,7 +54,7 @@ export const batch50PageSeo = {
   "eighth-pay-commission-calculator.html": {
     metaTitle: "8th Pay Commission Salary Calculator — Fitment Factor Estimate",
     metaDescription:
-      "Estimate 8th CPC revised basic and gross from current basic, DA, HRA and a fitment scenario (2.46×–3.5×). Illustration only—fitment not officially announced.",
+      "Estimate your 8th Pay Commission basic and gross pay at fitment factors from 1.83× to 3.83×, with DA and HRA. Scenarios only: no factor is announced yet.",
     keywords:
       "8th pay commission calculator, 8th cpc salary calculator, fitment factor calculator, da calculator central government, eighth pay commission salary",
     sitemapPriority: "0.93",
@@ -68,15 +68,16 @@ export const batch50PageSeo = {
           "Cabinet DA updates for 7th CPC pay (for example 63% from July 2026) are inputs you can edit—they are not 8th CPC outcomes.",
         ],
         list: [
-          "2.57× echoes the 7th CPC fitment reference.",
-          "2.46×–2.86× are common planning bands in public discussion.",
-          "3.0×+ tracks optimistic union asks—not government proposals.",
+          "<strong>1.83×:</strong> the base case in bank research published in December 2026 (Axis Bank and JPMorgan estimates), about a 14% real pay rise once DA is merged.",
+          "<strong>2.00×–2.28×:</strong> higher scenarios modelled in the same research.",
+          "<strong>2.57×:</strong> the 7th CPC's factor, shown for reference.",
+          "<strong>3.83×:</strong> the staff side's demand, with ₹69,000 minimum basic pay. It is a demand, not a proposal.",
         ],
       },
       {
         h2: "Status reminder",
         paragraphs: [
-          "As of late 2026 the 8th Central Pay Commission had not submitted final recommendations. Implementation date, arrears, and allowances remain unconfirmed. Always verify against DoE / Finance Ministry notifications.",
+          "As of December 2026 the 8th Central Pay Commission had not submitted its recommendations; it has 18 months from its constitution, so the report is expected around mid-2027. The fitment factor, implementation date, arrears and allowances are all unconfirmed. Check Department of Expenditure and Finance Ministry notifications.",
         ],
       },
     ],
