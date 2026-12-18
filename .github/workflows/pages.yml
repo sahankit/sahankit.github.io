@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Rebuild a few times a day so the news brief refreshes without bot commits.
-    - cron: "17 */3 * * *"
+    # Rebuild every 6 hours (00:17, 06:17, 12:17, 18:17 UTC) so the news brief
+    # snapshot refreshes without bot commits, while keeping deploy volume low.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
