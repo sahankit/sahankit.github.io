@@ -155,6 +155,8 @@ import {
   enrichContentSeo,
   buildMetaDescription,
   formatDocumentTitle,
+  fitDocumentTitle,
+  fitMetaDescription,
 } from "./seo-build.mjs";
 import {
   DEFAULT_LOCALE,
@@ -345,8 +347,8 @@ function footerHtml(locale = DEFAULT_LOCALE) {
 }
 
 const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
-  const safeTitle = escapeMeta(title);
-  const d = escapeMeta(desc);
+  const safeTitle = escapeMeta(fitDocumentTitle(title));
+  const d = escapeMeta(fitMetaDescription(desc));
   const k = keywords ? escapeMeta(keywords) : "";
   const canonical = `${BASE}${canonicalPath}`;
   const ogImage = `${BASE}${OG_IMAGE}`;
@@ -2020,16 +2022,18 @@ function writeLocaleCopies(englishPath, title, desc, main, breadcrumb, opts = {}
     const untranslated = !titleHit || titleHit === titleKey(title) || titleHit === title;
     const locDesc = localizedMetaDescription(dict, desc, opts);
     const locMain = withLeadFallback(main, opts, dict);
+    const baseNoindex = typeof opts.noindexFor === "function" ? opts.noindexFor(code) : opts.noindex;
     const html = localizeHtml(
       page(urlPath, locTitle, locDesc, locMain, breadcrumb, {
         ...localizePageOpts({ ...opts, jsonDesc: locDesc }, dict, code),
         lang: code,
         dir: meta.dir,
-        canonical: urlPath,
+        // Follow the English canonical (e.g. a duplicate tool folded into its twin) in this locale.
+        canonical: localePath(code, opts.canonical || englishPath),
         ogLocale: meta.ogLocale,
         hreflangPath: englishPath,
         pagePath: englishPath,
-        noindex: opts.noindex || untranslated,
+        noindex: baseNoindex || untranslated,
         appName: opts.seoLabel ? trDict(dict, opts.seoLabel) : undefined,
         keywords: "",
       }),
@@ -2304,8 +2308,8 @@ for (const t of tools) {
     ...pageOpts(t.file, t),
     canonical,
     breadcrumbs: crumbs,
-    // Translated tool pages are noindex, so do not advertise them as hreflang alternates.
-    hreflang: shouldIndexLocaleToolPage(),
+    // Only indexable translations (Hindi) stay in the cluster; seo-finalize.mjs drops noindex alternates.
+    hreflang: PREFIX_LOCALES.some((code) => shouldIndexLocaleToolPage(code)),
     hreflangPath: canonical,
     pagePath: canonical,
     noAds: !adsOk,
@@ -2319,7 +2323,8 @@ for (const t of tools) {
     leadEnglish: t.desc,
     leadFallback: t.cardDesc,
     metaRaw: buildMetaDescription(seo?.metaDescription || t.desc, t.card),
-    noindex: !shouldIndexLocaleToolPage(),
+    noindex: true,
+    noindexFor: (code) => !indexable || !shouldIndexLocaleToolPage(code),
     noAds: true,
   });
 }
@@ -2868,6 +2873,9 @@ const localeSitemap = PREFIX_LOCALES.flatMap((code) => {
     ...infoPages.map((p) => `/${p.slug}/`),
     "/languages/",
     "/guides/",
+    ...(shouldIndexLocaleToolPage(code)
+      ? tools.filter((t) => shouldIndexEnglishTool(t)).map((t) => canonicalFromFile(t.file))
+      : []),
   ].map((loc) => ({ loc: localePath(code, loc) }));
   return [home, ...rest];
 });

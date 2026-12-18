@@ -49,6 +49,41 @@ export function formatDocumentTitle(raw) {
   return `${t} | ${SITE_NAME}`;
 }
 
+/** Longest <title> kept whole; Google cuts titles off at roughly 600px (~60-65 characters). */
+export const TITLE_MAX = 65;
+const TITLE_CUTS = [" — ", " – ", " - ", ": ", " (", ", ", " · "];
+
+/**
+ * The document title as shown in search results: drop the brand suffix first, then trailing
+ * clauses (", Mortgage", " — Annual Pay"), so the keyword-bearing start survives intact.
+ */
+export function fitDocumentTitle(title, max = TITLE_MAX) {
+  const t = String(title ?? "").trim();
+  if (t.length <= max) return t;
+  const suffix = ` | ${SITE_NAME}`;
+  let core = t.endsWith(suffix) ? t.slice(0, -suffix.length).trim() : t;
+  while (core.length > max) {
+    const idx = Math.max(...TITLE_CUTS.map((sep) => core.lastIndexOf(sep)));
+    if (idx < 15) break;
+    core = core.slice(0, idx).replace(/[\s,;:—–-]+$/, "").trim();
+  }
+  if (core.length > max) core = `${core.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+  return core.length + suffix.length <= max ? `${core}${suffix}` : core;
+}
+
+/** Longest meta description kept whole; Google shows roughly 155-160 characters. */
+export const DESC_MAX = 160;
+
+/** Trim a meta description to DESC_MAX, preferring a full sentence (., ।, 。, !, ?) over a cut word. */
+export function fitMetaDescription(desc, max = DESC_MAX) {
+  const d = String(desc ?? "").replace(/\s+/g, " ").trim();
+  if (d.length <= max) return d;
+  const head = d.slice(0, max);
+  const sentenceEnd = Math.max(...[". ", "। ", "。", "! ", "? "].map((p) => head.lastIndexOf(p)));
+  if (sentenceEnd >= 70) return head.slice(0, sentenceEnd + 1).trim();
+  return `${head.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,;:—–-]+$/, "")}…`;
+}
+
 export function webSiteLd(base, { homePath = "/", description } = {}) {
   const home = homePath.endsWith("/") ? homePath : `${homePath}/`;
   return {

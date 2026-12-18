@@ -95,6 +95,8 @@ console.log("→ node quiz-hourly.test.mjs");
 execSync("node quiz-hourly.test.mjs", { cwd: ROOT, stdio: "inherit" });
 console.log("→ node i18n-path.test.mjs");
 execSync("node i18n-path.test.mjs", { cwd: ROOT, stdio: "inherit" });
+console.log("→ node seo-build-fit.test.mjs");
+execSync("node seo-build-fit.test.mjs", { cwd: ROOT, stdio: "inherit" });
 console.log("→ node seo-finalize.test.mjs");
 execSync("node seo-finalize.test.mjs", { cwd: ROOT, stdio: "inherit" });
 
@@ -228,9 +230,14 @@ const loveHtml = pageHtml("love-calculator/index.html");
 if (loveHtml && !loveHtml.includes("noindex")) {
   errors.push("love-calculator/index.html: must be noindex");
 }
-const localeSalary = pageHtml("hi/salary-calculator/index.html");
+// Hindi tool pages are indexed (seo-index-policy INDEXED_TOOL_LOCALES); other locales stay noindex.
+const hiSalary = pageHtml("hi/salary-calculator/index.html");
+if (hiSalary && !/<meta name="robots" content="index,/.test(hiSalary)) {
+  errors.push("hi/salary-calculator/index.html: Hindi tool must be indexable");
+}
+const localeSalary = pageHtml("de/salary-calculator/index.html");
 if (localeSalary && !localeSalary.includes("noindex")) {
-  errors.push("hi/salary-calculator/index.html: locale tool must be noindex");
+  errors.push("de/salary-calculator/index.html: locale tool must be noindex");
 }
 try {
   const brief = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/brief-feeds.json"), "utf8"));

@@ -31,7 +31,9 @@ assert(!toolHasEnoughContentForAds(thinConverter, 160), "thin converter must be 
 assert(toolHasEnoughContentForAds(thinConverter, MIN_AD_WORDS), "converter with enough copy may carry ads");
 assert(toolHasEnoughContentForAds({ file: "income-tax-calculator.html" }, 10), "premium tools ignore word gate");
 assert(visibleWordCount("<p>one two</p><script>x y z</script><style>a b</style> three &amp; four") === 4, "visibleWordCount strips scripts, styles, tags, entities");
-assert(!shouldIndexLocaleToolPage(), "locale tool pages must be noindex");
+assert(shouldIndexLocaleToolPage("hi"), "Hindi tool pages may be indexed");
+assert(!shouldIndexLocaleToolPage("de"), "other locale tool pages must be noindex");
+assert(!shouldIndexLocaleToolPage(), "no locale means no translated copy to index");
 assert(shouldIndexMicrosite({ slug: "finance" }), "finance hub stays indexed");
 assert(!shouldIndexMicrosite({ slug: "chat" }), "chat hub must be noindex");
 assert(!shouldIndexMicrosite({ slug: "games" }), "games hub must be noindex");

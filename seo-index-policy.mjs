@@ -154,9 +154,15 @@ export function shouldIndexEnglishTool(tool, wordCount) {
   return INDEX_CATEGORIES.has(tool.category);
 }
 
-/** Machine-translated tool pages stay noindex until they have unique copy. */
-export function shouldIndexLocaleToolPage() {
-  return false;
+/**
+ * Translated tool pages that may be indexed. Hindi serves the India audience most tools target;
+ * other machine-translated copies stay noindex until they have unique copy. A Hindi copy is still
+ * noindex when its English tool is noindex or its title was never translated (build-site.mjs).
+ */
+export const INDEXED_TOOL_LOCALES = new Set(["hi"]);
+
+export function shouldIndexLocaleToolPage(locale) {
+  return INDEXED_TOOL_LOCALES.has(locale);
 }
 
 export function allowGenericSeoBoilerplate(tool) {
