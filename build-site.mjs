@@ -132,7 +132,7 @@ import { batch58Tools } from "./tools-batch58.mjs";
 import { batch58PageSeo } from "./seo-batch58.mjs";
 import { batch59Tools } from "./tools-batch59.mjs";
 import { batch59PageSeo } from "./seo-batch59.mjs";
-import { dataGuides, dataGuidesPageSeo } from "./data-pages.mjs";
+import { dataCsvFiles, dataGuides, dataGuidesPageSeo } from "./data-pages.mjs";
 import { EXAM_PORTAL_PRESETS, examPortalPageSeo } from "./exam-portal-presets.mjs";
 import { BANK_EMI_PRESETS, CREDIT_NOCOST_PRESET, emiPresetPageSeo } from "./seo-emi-presets.mjs";
 import { buildLlmsTxt } from "./llms-txt.mjs";
@@ -3351,6 +3351,7 @@ Sitemap: ${BASE}/sitemap.xml
 `,
 );
 write(".nojekyll", "");
+for (const [rel, csv] of dataCsvFiles()) write(rel, csv);
 // Keep the content fingerprints so the next build (local or CI) keeps the same dates.
 fs.writeFileSync(
   CONTENT_DATES_FILE,

@@ -87,8 +87,8 @@ Only logged-in editors see this message; visitors see nothing. Check the `type` 
 
 == Screenshots ==
 
-1. An EMI calculator embedded in a blog post on the front end, with loan amount, interest rate and tenure fields and the monthly EMI, total interest and total payment results.
-2. The ToolHQ Calculator block in the block editor, with the calculator picker and the optional height field.
+1. An EMI calculator embedded in a blog post, with the optional credit line.
+2. The settings page with the optional credit link and the list of calculator types.
 
 == Changelog ==
 

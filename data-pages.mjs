@@ -60,9 +60,15 @@ function table(caption, headers, rows) {
     .join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
+const TIP_LEVELS = [5000, 10000, 15000, 25000];
+const TIP_INCOMES = {
+  single: [30000, 40000, 50000, 60000, 75000, 100000, 150000, 175000, 200000],
+  mfj: [50000, 75000, 100000, 150000, 200000, 300000, 350000],
+};
+
 function tipsTable(status) {
-  const incomes = status === "single" ? [30000, 40000, 50000, 60000, 75000, 100000, 150000, 175000, 200000] : [50000, 75000, 100000, 150000, 200000, 300000, 350000];
-  const tipLevels = [5000, 10000, 15000, 25000];
+  const incomes = TIP_INCOMES[status];
+  const tipLevels = TIP_LEVELS;
   const rows = incomes.map((inc) => [
     usd(inc),
     ...tipLevels.map((tips) => {
@@ -103,9 +109,52 @@ ${tipsTable("mfj")}
 <p>Tips must be voluntary, paid in a job the IRS lists as customarily tipped, and reported on a W-2 (box 12, code TP), a 1099 or Form 4137. Married couples must file jointly, and you need a Social Security number valid for work. The deduction runs for tax years 2025 to 2028 and is claimed on Schedule 1-A whether or not you itemize. Check the <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="noopener">2026 Schedule 1-A</a> for the full rules.</p>
 <h2>Related calculators</h2>
 <p><a href="/no-tax-on-overtime-calculator/">No tax on overtime</a> · <a href="/senior-deduction-calculator/">Senior $6,000 deduction</a> · <a href="/federal-income-tax-calculator/">Federal income tax 2026 and 2027</a> · <a href="/paycheck-calculator/">Paycheck calculator</a></p>
-<p class="tool-hint">Figures are estimates of federal income tax only, before credits, for tax year 2026. State tax rules differ. You may quote these tables with a link to this page.</p>
+${citeBox("/guides/no-tax-on-tips-savings-2026/", "No tax on tips savings tables 2026 (ToolHQ)", "/data/no-tax-on-tips-savings-2026.csv")}
+<p class="tool-hint">Figures are estimates of federal income tax only, before credits, for tax year 2026. State tax rules differ. </p>
 </section>`,
   };
+}
+
+
+const SITE = "https://thetoolhq.com";
+
+function citeBox(pagePath, linkText, csvPath) {
+  const url = `${SITE}${pagePath}`;
+  const snippet = `<a href="${url}">${linkText}</a>`;
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `<h2>Use this data</h2>
+<p>You are free to quote, chart or republish these tables in articles, newsletters, course notes and videos under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. The only condition is a credit with a link to this page. <a href="${csvPath}" download>Download the tables as CSV</a>.</p>
+<p>Copy this credit link:</p>
+<pre class="cite-snippet" style="white-space:pre-wrap;word-break:break-all;background:var(--surface-2,#f4f7f7);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:0.85rem"><code>${esc(snippet)}</code></pre>`;
+}
+
+function csvLine(cells) {
+  return cells.map((c) => (/[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : String(c))).join(",");
+}
+
+/** CSV downloads for the data pages: [path relative to site root, content]. */
+export function dataCsvFiles() {
+  const tips = [csvLine(["filing_status", "total_income_usd", "tips_usd", "deduction_usd", "federal_tax_saved_usd"])];
+  for (const status of ["single", "mfj"]) {
+    for (const inc of TIP_INCOMES[status]) {
+      for (const t of TIP_LEVELS) {
+        if (t > inc) continue;
+        const { ded, saved } = tipsSaving(t, inc, status);
+        tips.push(csvLine([status === "single" ? "single" : "married_filing_jointly", inc, t, ded, Math.round(saved)]));
+      }
+    }
+  }
+  const india = [csvLine(["gross_salary_inr", "new_regime_tax_inr", "old_regime_tax_inr", "lower_tax_regime", "monthly_pay_after_tax_new_inr"])];
+  for (const g of SALARIES) {
+    const n = Math.round(calcRegime(g, "new").total);
+    const o = Math.round(calcRegime(g, "old", METRO_SALARY_DEDUCTIONS).total);
+    india.push(csvLine([g, n, o, n < o ? "new" : n > o ? "old" : "same", Math.round(g / 12 - n / 12)]));
+  }
+  const note = (src) => `# Source: ${src} (CC BY 4.0, credit with a link)\n`;
+  return [
+    ["data/no-tax-on-tips-savings-2026.csv", note(`${SITE}/guides/no-tax-on-tips-savings-2026/`) + tips.join("\n") + "\n"],
+    ["data/india-income-tax-by-salary-fy-2026-27.csv", note(`${SITE}/guides/budget-2027-income-tax/`) + india.join("\n") + "\n"],
+  ];
 }
 
 /* ---------- India: Budget 2027 tracker ---------- */
@@ -155,7 +204,8 @@ ${indiaTable()}
 </ul>
 <h2>Check your own tax</h2>
 <p>Use the <a href="/income-tax-calculator/">income tax calculator</a>, compare regimes with the <a href="/old-vs-new-tax-regime-calculator/">old vs new regime calculator</a>, or work out take-home pay with the <a href="/ctc-to-in-hand-calculator/">CTC to in-hand calculator</a>. Full slab details: <a href="${INDIA_INCOME_TAX_FY.slabsGuidePath}">FY ${INDIA_INCOME_TAX_FY.fyLabel} income tax slabs</a>.</p>
-<p class="tool-hint">Estimates for resident individuals below 60 with salary income. Not tax advice. You may quote the table with a link to this page.</p>
+${citeBox("/guides/budget-2027-income-tax/", "Income tax at every salary, FY 2026-27 (ToolHQ)", "/data/india-income-tax-by-salary-fy-2026-27.csv")}
+<p class="tool-hint">Estimates for resident individuals below 60 with salary income. Not tax advice. </p>
 </section>`,
   };
 }

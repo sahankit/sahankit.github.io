@@ -10,3 +10,6 @@ _site/
 !/y-chat/*.html
 !/y-chat/sitemap.xml
 !/*/guides/india-income-tax-slabs-fy-2025-26/index.html
+
+# Generated CSV downloads for data pages
+/data/

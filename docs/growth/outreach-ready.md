@@ -211,3 +211,53 @@ Suggest at https://curlie.org/ under Science > Math > Measurement > Unit Convers
 - Title: `ToolHQ Unit Converter`
 - URL: `https://thetoolhq.com/unit-converter/`
 - Description: `Free online unit converter for length, weight, volume, temperature and more, running in the browser.`
+
+---
+
+## H. Data pitches (new pages, 19 Dec 2026)
+
+Both pages have a "Use this data" box: a CSV download, a CC BY 4.0 licence (free to reuse with a credit link) and a ready-to-paste credit link. Point people at that box.
+
+- https://thetoolhq.com/guides/no-tax-on-tips-savings-2026/ (US, CSV: /data/no-tax-on-tips-savings-2026.csv)
+- https://thetoolhq.com/guides/budget-2027-income-tax/ (India, CSV: /data/india-income-tax-by-salary-fy-2026-27.csv)
+
+### H1. US: no tax on tips (send January to April, tax season)
+
+Who: personal-finance reporters at local TV and newspaper sites, restaurant and hospitality trade blogs, and creators writing for servers, bartenders and stylists. Find them through the bylines on recent "no tax on tips" articles (Google News, last 30 days). Use the address on their author page; don't guess emails.
+
+Subject: How much "no tax on tips" saves at each income (free table)
+
+> Hi {first name},
+>
+> I saw your piece on {article}. Readers keep asking how much the tips deduction is actually worth to them, so we worked it out for 2026 at each income and tip level, for single and joint filers, including the phase-out above $150,000.
+>
+> One example: a single server earning $45,000 including $15,000 of tips saves about $1,800 in federal income tax.
+>
+> Tables and a CSV: https://thetoolhq.com/guides/no-tax-on-tips-savings-2026/
+>
+> It's free to quote or chart with a link. I'm happy to run any other scenario for you.
+>
+> {your name}, ToolHQ
+
+### H2. India: Budget 2027 (send 20 to 30 January, then again on 1 February)
+
+Who: personal-finance writers at Moneycontrol, Economic Times Wealth, Mint, Business Standard and Financial Express, plus finance YouTubers and newsletter writers who make Budget explainers.
+
+Subject: Tax at every salary under the current slabs, ready for your Budget explainer
+
+> Hi {first name},
+>
+> For your Budget 2027 coverage: we've computed FY 2026–27 income tax at every salary from ₹7 lakh to ₹50 lakh in both regimes, with monthly take-home pay. It's free to use with a credit link, and there's a CSV.
+>
+> https://thetoolhq.com/guides/budget-2027-income-tax/
+>
+> On 1 February we'll update it within hours with the new slabs, and the calculator will show "before vs after" for any salary. Happy to send you the updated figures first.
+>
+> {your name}, ToolHQ
+
+### H3. Budget day plan (1 February 2027)
+
+1. Ask me to update `india-tax-fy.mjs` and the Budget page as soon as the speech confirms the slabs, then push once.
+2. Within an hour, reply to every H2 thread: "Updated: {one-line headline number}".
+3. Answer journalist-platform queries about the Budget (Qwoted, Featured; see section F) with the page link.
+4. Post the headline table once on your own social accounts (LinkedIn, X), linking to the page.
