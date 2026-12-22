@@ -28,7 +28,7 @@ ${ad}
 <label for="gratIn">Is gratuity part of your CTC?</label>
 <select id="gratIn"><option value="yes" selected>Yes, CTC includes gratuity</option><option value="no">No, paid on top of CTC</option></select>
 <label for="pt">State professional tax</label>
-<select id="pt"><option value="2500" selected>Yes: ₹2,500 a year (e.g. Maharashtra)</option><option value="2400">Yes: ₹2,400 a year (e.g. Karnataka)</option><option value="0">No professional tax in my state</option></select>
+<select id="pt"><option value="2500" selected>Yes: ₹2,500 a year (e.g. Maharashtra, Karnataka)</option><option value="2400">Yes: ₹2,400 a year (e.g. Telangana)</option><option value="0">No professional tax in my state</option></select>
 <button type="button" class="primary" id="go">Compare my salary</button>
 <div class="stats" style="margin-top:12px">
 <div class="stat"><strong id="inNow">—</strong>In-hand now / month</div>

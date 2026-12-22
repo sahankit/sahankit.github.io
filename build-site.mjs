@@ -14,6 +14,7 @@ import {
 import { extraPageSeo } from "./seo-extra.mjs";
 import { finalizeSeo } from "./seo-finalize.mjs";
 import { moneyPageDepth, withMoneyDepth } from "./seo-money-depth.mjs";
+import { indiaPageDepth } from "./seo-india-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
@@ -263,6 +264,10 @@ const pageSeo = {
 
 // In-depth guides on the main India money pages (seo-money-depth.mjs).
 for (const [file, depth] of Object.entries(moneyPageDepth)) {
+  pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
+}
+// India tax, salary and loan pages that used to be a short tool plus template text (seo-india-depth.mjs).
+for (const [file, depth] of Object.entries(indiaPageDepth)) {
   pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).

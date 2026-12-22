@@ -155,26 +155,29 @@ document.getElementById('go').click();
       file: "professional-tax-calculator.html",
       category: "india",
       title: "Professional Tax Calculator India — State Slab Illustration",
-      desc: "Illustrative monthly professional tax from gross salary using simplified Karnataka-style slabs. Not official for all states.",
+      desc: "Monthly and yearly professional tax on salary for Karnataka, Maharashtra, Telangana and Andhra Pradesh.",
       card: "Professional tax",
-      cardDesc: "Monthly PT estimate.",
-      body: `<h1>Professional tax (illustration)</h1>
-<p class="prose" style="font-size:0.9rem">States set different slabs—this uses a simplified Karnataka-style monthly table for planning only.</p>${ad}
+      cardDesc: "Monthly and yearly PT by state.",
+      body: `<h1>Professional tax calculator</h1>
+<p class="prose" style="font-size:0.9rem">Choose your state and enter your gross monthly salary. States change these slabs by notification, so confirm with your payroll team.</p>${ad}
 <div class="tool-panel">
-<label for="g">Gross monthly salary (₹)</label><input id="g" type="number" value="75000" />
-<button type="button" class="primary" id="go">Estimate PT</button>
+<label for="st">State</label>
+<select id="st"><option value="ka" selected>Karnataka</option><option value="mhm">Maharashtra (men)</option><option value="mhw">Maharashtra (women)</option><option value="tg">Telangana</option><option value="ap">Andhra Pradesh</option></select>
+<label for="g">Gross monthly salary (₹)</label><input id="g" type="number" min="0" value="75000" />
+<button type="button" class="primary" id="go">Calculate</button>
 <p id="out" class="ok"></p>
 </div>
 <script>
-function pt(g){
-  if(g<=15000) return 0;
-  if(g<=25000) return 150;
-  if(g<=50000) return 200;
-  return 250;
+function pt(st,g){
+  if(st==='ka') return g<25000?[0,0]:[200,300];
+  if(st==='mhm') return g<=7500?[0,0]:g<=10000?[175,175]:[200,300];
+  if(st==='mhw') return g<=25000?[0,0]:[200,300];
+  return g<=15000?[0,0]:g<=20000?[150,150]:[200,200];
 }
 document.getElementById('go').onclick=()=>{
-  const g=+document.getElementById('g').value;
-  document.getElementById('out').textContent='Illustrative monthly professional tax: ₹'+pt(g)+'. Verify your state’s official slab.';
+  const [m,feb]=pt(document.getElementById('st').value,+document.getElementById('g').value);
+  const year=m*11+feb;
+  document.getElementById('out').textContent=m===0?'No professional tax at this salary.':'Professional tax: ₹'+m+' a month'+(feb!==m?' (₹'+feb+' in February)':'')+' · ₹'+year.toLocaleString('en-IN')+' a year.';
 };
 document.getElementById('go').click();
 </script>`,

@@ -92,7 +92,7 @@ export const PREMIUM_SEO_TOOLS = new Set([
   "llms-txt-generator.html",
 ]);
 
-const NOINDEX_CATEGORIES = new Set(["games", "chat", "tests"]);
+const NOINDEX_CATEGORIES = new Set(["games", "chat"]);
 
 const INDEX_CATEGORIES = new Set([
   "india",
@@ -103,6 +103,8 @@ const INDEX_CATEGORIES = new Set([
   "seo",
   "productivity",
   "design",
+  "student",
+  "tests",
 ]);
 
 const NOINDEX_TOOL_FILES = new Set([

@@ -23,7 +23,8 @@ assert(shouldIndexEnglishTool({ file: "word-counter.html", category: "writing" }
 assert(!shouldIndexEnglishTool({ file: "love-calculator.html", category: "calculators" }), "love calculator must be noindex");
 assert(!shouldIndexEnglishTool({ file: "free-online-chat.html", category: "chat" }), "chat landings must be noindex");
 assert(!shouldIndexEnglishTool({ file: "2048-game.html", category: "games" }), "games must be noindex");
-assert(!shouldIndexEnglishTool({ file: "webcam-test.html", category: "tests" }), "device tests must be noindex");
+assert(shouldIndexEnglishTool({ file: "webcam-test.html", category: "tests" }), "device tests should be indexed");
+assert(shouldIndexEnglishTool({ file: "gpa-calculator.html", category: "student" }), "grade calculators should be indexed");
 // Thin pages stay indexed; only ads are gated by word count (premium tools always qualify).
 const thinConverter = { file: "kph-to-mph-converter.html", category: "calculators" };
 assert(shouldIndexEnglishTool(thinConverter), "thin converter stays indexed");

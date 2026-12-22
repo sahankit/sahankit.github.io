@@ -41,7 +41,7 @@ export const batch30PageSeo = {
   },
   "professional-tax-calculator.html": {
     metaTitle: "Professional Tax Calculator India — Monthly PT Estimate",
-    metaDescription: "Illustrative monthly professional tax from gross salary. Free PT calculator for planning—not official slabs.",
+    metaDescription: "Monthly and yearly professional tax for Karnataka, Maharashtra, Telangana and Andhra Pradesh, with current slabs, February rules and examples.",
     keywords: "professional tax calculator india, pt calculator salary, professional tax slab",
     related: [{ href: "/income-tax-calculator/", label: "Income tax" }, { href: "/india/", label: "India hub" }],
   },
