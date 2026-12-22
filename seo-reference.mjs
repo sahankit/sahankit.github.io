@@ -75,19 +75,19 @@ export const referencePageSeo = {
   "guides/india-gst-rates-reference.html": {
     metaTitle: "India GST Rates Reference — Common Goods & Services",
     metaDescription:
-      "Quick reference for common GST rates in India: 0%, 5%, 12%, 18%, 28% and special rates. Confirm on GST portal or CBIC notifications before invoicing.",
+      "Quick reference for common GST rates in India: 0%, 5%, 18%, 40% and special rates. Confirm on GST portal or CBIC notifications before invoicing.",
     keywords: "GST rates India, GST rate list, 5 percent GST, 18 percent GST, GST on food, GST reference",
     directAnswer:
-      "Most everyday goods fall under 5%, 12%, or 18% GST; luxury and sin goods can attract 28% or compensation cess. Exports and specified essentials may be nil-rated or exempt—always match HSN/SAC on the invoice.",
+      "Since 22 September 2025 most goods and services in India are taxed at 5% or 18% GST, and luxury and harmful goods at 40%. Some essentials are exempt. Always match the HSN or SAC code on the invoice.",
     sections: [
       {
         h2: "Standard rate bands (indicative)",
         list: [
-          "<strong>0% / exempt:</strong> unbranded atta, unbranded rice, fresh milk, books (specified), healthcare services (rules vary)",
-          "<strong>5%:</strong> packaged food staples, economy transport, some medicines",
-          "<strong>12%:</strong> processed foods, business-class air travel (examples)",
-          "<strong>18%:</strong> most services, electronics, soaps, IT services (SAC)",
-          "<strong>28% + cess:</strong> luxury cars, aerated drinks, tobacco (compensation cess may apply)",
+          "<strong>0% / exempt:</strong> loose atta and rice, fresh and UHT milk, bread, printed books, individual life and health insurance",
+          "<strong>5%:</strong> packaged food staples, most medicines, soap, shampoo, clothes and footwear up to ₹2,500, economy air travel",
+          "<strong>3%:</strong> gold, silver and jewellery",
+          "<strong>18%:</strong> most services, electronics, cement, small cars, business-class air travel, IT services (SAC)",
+          "<strong>40%:</strong> larger cars and SUVs, aerated drinks, pan masala, tobacco products such as cigarettes",
         ],
       },
       {

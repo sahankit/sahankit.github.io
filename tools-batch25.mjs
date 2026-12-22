@@ -31,7 +31,7 @@ document.getElementById('text').oninput=upd; upd();
       file: "pinterest-description-counter.html",
       category: "seo",
       title: "Pinterest Description Character Counter — Pin Text Limit",
-      desc: "Count Pinterest pin description characters. Free counter with ~500 character guidance for pin SEO.",
+      desc: "Count Pinterest pin description characters. Free counter with the 800-character Pinterest limit.",
       card: "Pinterest counter",
       cardDesc: "Pin description length.",
       body: `<h1>Pinterest description counter</h1>${ad}
@@ -40,10 +40,10 @@ document.getElementById('text').oninput=upd; upd();
 <div class="stats" id="stats"></div>
 </div>
 <script>
-const GUIDE=500;
+const LIMIT=800;
 function upd(){
   const n=document.getElementById('text').value.length;
-  document.getElementById('stats').innerHTML='<div class="stat"><strong>'+n+'</strong>Chars</div><div class="stat"><strong>'+(GUIDE-n)+'</strong>Left of ~500 guide</div>';
+  document.getElementById('stats').innerHTML='<div class="stat"><strong>'+n+'</strong>Chars</div><div class="stat"><strong>'+(LIMIT-n)+'</strong>Left of 800</div>';
 }
 document.getElementById('text').oninput=upd; upd();
 </script>`,
@@ -59,7 +59,7 @@ document.getElementById('text').oninput=upd; upd();
       body: `<h1>Sitemap XML generator</h1>${ad}
 <div class="tool-panel">
 <label for="base">Site base URL</label><input id="base" type="url" placeholder="https://example.com" />
-<label for="urls">Page paths or full URLs (one per line)</label><textarea id="urls" rows="10" placeholder="/\\n/about/\\n/contact/"></textarea>
+<label for="urls">Page paths or full URLs (one per line)</label><textarea id="urls" rows="10" placeholder="/&#10;/about/&#10;/contact/"></textarea>
 <button type="button" class="primary" id="go">Generate sitemap.xml</button>
 <textarea id="out" rows="14" readonly style="font-family:monospace;font-size:0.82rem"></textarea>
 <button type="button" class="primary rs-secondary" id="copy">Copy XML</button>
@@ -142,7 +142,9 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('go').onclick=()=>{
   const v=document.getElementById('lmp').value; if(!v) return;
   const lmp=new Date(v+'T12:00:00');
-  const days=Math.floor((Date.now()-lmp)/86400000);
+  const today=new Date(); today.setHours(12,0,0,0);
+  const days=Math.round((today-lmp)/86400000);
+  if(days<0){ document.getElementById('out').textContent='Choose a date that is not in the future.'; return; }
   const w=Math.floor(days/7), d=days%7;
   document.getElementById('out').textContent='About '+w+' weeks '+d+' days pregnant (gestational age from LMP). Confirm with prenatal care.';
 };
@@ -167,10 +169,10 @@ document.getElementById('go').onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const x=+document.getElementById('x').value, mu=+document.getElementById('mu').value, sd=+document.getElementById('sd').value;
-  if(!sd){ document.getElementById('out').className='error'; document.getElementById('out').textContent='σ must be > 0'; return; }
+  if(!(sd>0)){ document.getElementById('out').className='error'; document.getElementById('out').textContent='σ must be > 0'; return; }
   document.getElementById('out').className='ok';
   const z=(x-mu)/sd;
-  document.getElementById('out').textContent='z = '+z.toFixed(4)+' (x is '+(z>=0?'above':'below')+' the mean).';
+  document.getElementById('out').textContent='z = '+z.toFixed(4)+' (x is '+(z>0?'above':z<0?'below':'equal to')+' the mean).';
 };
 document.getElementById('go').click();
 </script>`,
@@ -224,6 +226,7 @@ document.getElementById('go').onclick=()=>{
   const pmt=+document.getElementById('inc').value*(+document.getElementById('pct').value/100);
   const r=+document.getElementById('rate').value/100/12;
   const n=+document.getElementById('years').value*12;
+  if(!(n>0)){ document.getElementById('out').textContent='Enter a loan term in years.'; return; }
   const loan=r? pmt*((Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n))): pmt*n;
   const price=loan+(+document.getElementById('down').value);
   document.getElementById('out').textContent='Rough max home price ~ $'+Math.round(price).toLocaleString()+' (payment ~ $'+Math.round(pmt)+'/mo). Taxes/insurance not included.';
@@ -303,7 +306,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const cuft=+document.getElementById('L').value*+document.getElementById('W').value*(+document.getElementById('D').value/12);
   const cuyd=cuft/27;
-  const tons=cuft*0.005; // ~100 lb/ft³ rule of thumb
+  const tons=cuft*0.05; // ~100 lb/ft³ rule of thumb
   document.getElementById('stats').innerHTML=
     '<div class="stat"><strong>'+cuyd.toFixed(2)+'</strong>Cubic yards</div>'
     +'<div class="stat"><strong>'+tons.toFixed(2)+'</strong>Tons (approx)</div>';
@@ -333,7 +336,8 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const area=+document.getElementById('rl').value*+document.getElementById('rw').value*144;
   const tile=+document.getElementById('tl').value*+document.getElementById('tw').value;
-  const n=Math.ceil((area/tile)*(1+(+document.getElementById('w').value/100)));
+  if(!(area>0&&tile>0)){ document.getElementById('out').textContent='Enter room and tile sizes above 0.'; return; }
+  const n=Math.ceil((area/tile)*(1+(+document.getElementById('w').value/100))-1e-9);
   document.getElementById('out').textContent='Order about '+n+' tiles (includes waste).';
 };
 document.getElementById('go').click();
@@ -384,7 +388,7 @@ document.getElementById('go').click();
 function countSyl(word){
   word=word.toLowerCase().replace(/[^a-z]/g,'');
   if(word.length<=3) return 1;
-  word=word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  word=word.replace(/(?:[^laeiouycghsxz]es|(?<![dt])ed|[^laeiouy]e)$/, '').replace(/^y/, '');
   const m=word.match(/[aeiouy]{1,2}/g);
   return m?m.length:1;
 }
@@ -412,7 +416,7 @@ document.getElementById('go').onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const t=document.getElementById('text').value.trim();
-  const sentences=t? (t.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).filter(s=>s.trim()).length : 0;
+  const sentences=t? t.split(/[.!?…]+["'”’)\\]]*(?:\\s+|$)|[。！？।]+/).filter(s=>s.trim()).length : 0;
   const words=(t.match(/\\S+/g)||[]).length;
   document.getElementById('stats').innerHTML=
     '<div class="stat"><strong>'+sentences+'</strong>Sentences</div>'
@@ -440,7 +444,7 @@ document.getElementById('text').oninput=()=>document.getElementById('go').click(
 <script>
 const ABC='-_0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 document.getElementById('go').onclick=()=>{
-  const n=+document.getElementById('len').value||21;
+  const n=Math.min(1024,Math.max(1,Math.floor(+document.getElementById('len').value)||21));
   const arr=new Uint8Array(n); crypto.getRandomValues(arr);
   let id=''; for(let i=0;i<n;i++) id+=ABC[arr[i]&63];
   document.getElementById('out').textContent=id;

@@ -46,7 +46,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const b=+document.getElementById('b').value, e=+document.getElementById('e').value, y=+document.getElementById('y').value;
-  const c=b>0&&y>0?(Math.pow(e/b,1/y)-1)*100:0;
+  if(!(b>0&&y>0&&e>=0)){ document.getElementById('out').textContent='Enter a beginning value and years above 0, and an ending value of 0 or more.'; return; }
+  const c=(Math.pow(e/b,1/y)-1)*100;
   document.getElementById('out').textContent='CAGR: '+c.toFixed(2)+'%';
 };
 document.getElementById('go').click();
@@ -98,7 +99,10 @@ document.getElementById('go').onclick=()=>{
   let n1=+document.getElementById('a1').value,d1=+document.getElementById('a2').value;
   let n2=+document.getElementById('b1').value,d2=+document.getElementById('b2').value;
   const op=document.getElementById('op').value;
-  if(!d1||!d2) return;
+  if(!d1||!d2){ document.getElementById('out').textContent='A denominator cannot be 0'; return; }
+  if(op==='/'&&!n2){ document.getElementById('out').textContent='Cannot divide by 0'; return; }
+  const k=10**Math.max(...[n1,d1,n2,d2].map(x=>(String(x).split('.')[1]||'').length));
+  n1=Math.round(n1*k); d1=Math.round(d1*k); n2=Math.round(n2*k); d2=Math.round(d2*k);
   let n,d;
   if(op==='+'){ n=n1*d2+n2*d1; d=d1*d2; }
   else if(op==='-'){ n=n1*d2-n2*d1; d=d1*d2; }
@@ -131,6 +135,8 @@ document.getElementById('go').click();
 const gcd=(x,y)=>{ while(y){ const t=y; y=x%y; x=t; } return Math.abs(x)||1; };
 document.getElementById('go').onclick=()=>{
   let a=+document.getElementById('a').value,b=+document.getElementById('b').value;
+  const k=10**Math.max(...[a,b].map(x=>(String(x).split('.')[1]||'').length));
+  a=Math.round(a*k); b=Math.round(b*k);
   const g=gcd(a,b); document.getElementById('out').textContent=(a/g)+':'+(b/g);
 };
 document.getElementById('go').click();
@@ -178,16 +184,17 @@ document.getElementById('go').click();
 </div>
 <script>
 function toDec(s){
-  const p=s.trim().split('.').map(Number);
-  if(p.length!==4||p.some(x=>x<0||x>255)) throw new Error('bad ip');
+  const p=s.trim().split('.').map(x=>/^\\d+$/.test(x)?Number(x):NaN);
+  if(p.length!==4||p.some(x=>!(x<=255))) throw new Error('bad ip');
   return ((p[0]<<24)>>>0)+((p[1]<<16)>>>0)+((p[2]<<8)>>>0)+p[3];
 }
 function toIp(n){
+  if(!/^\\s*\\d+\\s*$/.test(n)||Number(n)>4294967295) throw new Error('Enter a whole number from 0 to 4294967295');
   n=Number(n)>>>0;
   return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
 }
 document.getElementById('toDec').onclick=()=>{ try{ document.getElementById('dec').value=toDec(document.getElementById('ip').value); }catch(e){ alert(e.message); } };
-document.getElementById('toIp').onclick=()=>{ document.getElementById('ip').value=toIp(document.getElementById('dec').value); };
+document.getElementById('toIp').onclick=()=>{ try{ document.getElementById('ip').value=toIp(document.getElementById('dec').value); }catch(e){ alert(e.message); } };
 document.getElementById('toDec').click();
 </script>`,
     },
@@ -247,7 +254,7 @@ function encBytes(bytes){
   return out;
 }
 function decStr(s){
-  s=s.toUpperCase().replace(/=+$/,'').replace(/\\s/g,'');
+  s=s.toUpperCase().replace(/\\s/g,'').replace(/=+$/,'');
   let bits=0,val=0,out=[];
   for(const c of s){
     const i=alphabet.indexOf(c); if(i<0) throw new Error('invalid char');
@@ -286,7 +293,8 @@ document.getElementById('dec').onclick=()=>{
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const max=+document.getElementById('max').value, k=+document.getElementById('pick').value;
+  const max=Math.floor(+document.getElementById('max').value), k=Math.floor(+document.getElementById('pick').value);
+  if(max<1||k<1){ document.getElementById('out').textContent='Enter whole numbers of 1 or more'; return; }
   const set=new Set();
   while(set.size<Math.min(k,max)){ set.add(1+Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*max)); }
   document.getElementById('out').textContent=[...set].sort((a,b)=>a-b).join(', ');
@@ -312,7 +320,7 @@ four</textarea>
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const a=document.getElementById('text').value.split(/\\n/);
+  const a=document.getElementById('text').value.split(/\\n/).filter(l=>l.trim());
   for(let i=a.length-1;i>0;i--){
     const j=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*(i+1));
     [a[i],a[j]]=[a[j],a[i]];
@@ -454,7 +462,7 @@ function isbn10(s){
   return (sum+c)%11===0;
 }
 function isbn13(s){
-  if(s.length!==13) return false;
+  if(!/^97[89]\\d{10}$/.test(s)) return false;
   let sum=0;
   for(let i=0;i<12;i++) sum+=+s[i]*(i%2?3:1);
   const check=(10-(sum%10))%10;

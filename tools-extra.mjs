@@ -77,13 +77,12 @@ function reset(){
   document.getElementById('wpm').textContent='0';
   document.getElementById('acc').textContent='100';
 }
+function typedWords(){ return document.getElementById('input').value.trim().split(/\\s+/).filter(Boolean); }
 function score(){
-  const typed=document.getElementById('input').value;
-  const tw=typed.trim().split(/\\s+/).filter(Boolean).length;
-  const elapsed=(60-left)||1;
-  const wpm=Math.round(tw/(elapsed/60));
+  const ty=typedWords();
+  const elapsed=Math.min(60,Math.max(1,(Date.now()-started)/1000));
+  const wpm=Math.round(ty.length/(elapsed/60));
   const ref=target.split(' ');
-  const ty=typed.trim().split(/\\s+/);
   let ok=0; for(let i=0;i<ty.length;i++) if(ty[i]===ref[i]) ok++;
   const acc=ty.length?Math.round(100*ok/ty.length):100;
   document.getElementById('wpm').textContent=String(wpm);
@@ -95,6 +94,8 @@ document.getElementById('input').oninput=()=>{
     if(left<=0){ clearInterval(timer); document.getElementById('input').disabled=true; score(); }
   },1000); }
   score();
+  const ref=target.split(' '), ty=typedWords(), k=ref.length-1;
+  if(ty.length>k&&ty[k].length>=ref[k].length){ clearInterval(timer); document.getElementById('input').disabled=true; }
 };
 document.getElementById('again').onclick=reset; reset();
 </script>`,
@@ -264,9 +265,10 @@ btn.onclick=async()=>{
 const zones=['America/New_York','America/Los_Angeles','Europe/London','Europe/Paris','Asia/Kolkata','Asia/Singapore','Asia/Tokyo','Australia/Sydney','UTC'];
 const sel=document.getElementById('tz');
 zones.forEach(z=>{ const o=document.createElement('option'); o.value=z; o.textContent=z; sel.appendChild(o); });
-const now=new Date(); document.getElementById('when').value=now.toISOString().slice(0,16);
+const now=new Date(); document.getElementById('when').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
 document.getElementById('go').onclick=()=>{
   const local=new Date(document.getElementById('when').value);
+  if(isNaN(local)){ document.getElementById('out').textContent='Pick a date and time.'; return; }
   const tz=sel.value;
   const fmt=new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeStyle:'short',timeZone:tz});
   document.getElementById('out').textContent='In '+tz+': '+fmt.format(local);
@@ -296,7 +298,7 @@ document.getElementById('go').click();
 <script type="module">
 import parser from 'https://cdn.jsdelivr.net/npm/cron-parser@4.9.0/+esm';
 function fmt(d, tz){
-  return new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:tz,timeZoneName:'short'}).format(d);
+  return new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:tz}).format(d);
 }
 function run(){
   const c=document.getElementById('cron').value.trim();
@@ -336,7 +338,7 @@ run();
   <label>Buyer<input id="buyer" value="Customer name" /></label>
   <label>Description<input id="desc" value="Services / goods" /></label>
   <label>Amount (₹, ex-GST)<input id="amt" type="number" value="1000" /></label>
-  <label>GST %<select id="rate"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></label>
+  <label>GST %<select id="rate"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option><option>40</option></select></label>
   <label>Invoice #<input id="inv" value="INV-001" /></label>
   <button type="button" class="primary" id="fill">Update preview</button>
   <button type="button" class="primary" id="print">Print / Save PDF</button>
@@ -375,18 +377,22 @@ fill();
 const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
 const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
 function two(n){ if(n<20) return ones[n]; return tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:''); }
-function section(n,label){ if(!n) return ''; return two(n)+' '+label+' '; }
-function inrWords(x){
-  if(!Number.isFinite(x)) return '';
-  if(x===0) return 'Zero Rupees Only';
-  const ru=Math.floor(x), pa=Math.round((x-ru)*100);
-  let n=ru, str='';
+function section(n,label){ if(!n) return ''; return below(n)+' '+label+' '; }
+function below(n){
+  let str='';
   str+=section(Math.floor(n/10000000),'Crore'); n%=10000000;
   str+=section(Math.floor(n/100000),'Lakh'); n%=100000;
   str+=section(Math.floor(n/1000),'Thousand'); n%=1000;
   str+=section(Math.floor(n/100),'Hundred'); n%=100;
-  if(ru%100) str+=two(n)+' ';
-  str=str.trim()+' Rupees';
+  return (str+two(n)).trim();
+}
+function inrWords(x){
+  if(!Number.isFinite(x)) return '';
+  if(x<0) return 'Minus '+inrWords(-x);
+  const total=Math.round(x*100);
+  if(!Number.isSafeInteger(total)) return 'Amount is too large.';
+  const ru=Math.floor(total/100), pa=total%100;
+  let str=(ru?below(ru):'Zero')+(ru===1?' Rupee':' Rupees');
   if(pa) str+=' and '+two(pa)+' Paise';
   return str+' Only';
 }
@@ -472,8 +478,10 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const P=Number(document.getElementById('p').value), m=Number(document.getElementById('m').value);
-  const i=Number(document.getElementById('r').value)/100/12;
-  const fv=i===0?P*m:P*((Math.pow(1+i,m)-1)/i)*(1+i);
+  const q=Number(document.getElementById('r').value)/400;
+  if(!(P>0)||!(q>=0)||!Number.isInteger(m)||m<1||m>600){ document.getElementById('out').textContent='Enter a deposit, a rate and a whole number of months (1 to 600).'; return; }
+  let fv=0;
+  for(let k=1;k<=m;k++) fv+=P*Math.pow(1+q,k/3);
   document.getElementById('out').textContent='Maturity ≈ ₹'+Math.round(fv).toLocaleString('en-IN')+' (deposited ₹'+(P*m).toLocaleString('en-IN')+')';
 };
 document.getElementById('go').click();
@@ -502,6 +510,7 @@ document.getElementById('go').click();
 document.getElementById('mult').onchange=()=>{
   const c=document.getElementById('mult').value==='custom';
   document.getElementById('custom').hidden=!c;
+  document.querySelector('label[for="custom"]').hidden=!c;
 };
 document.getElementById('go').onclick=()=>{
   const g=Number(document.getElementById('cgpa').value);
@@ -534,6 +543,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const km=Number(document.getElementById('km').value), mil=Number(document.getElementById('mil').value);
   const price=Number(document.getElementById('price').value);
+  if(!(mil>0)){ document.getElementById('out').textContent='Enter a mileage above 0.'; return; }
   const litres=km/mil, cost=litres*price;
   document.getElementById('out').textContent=litres.toFixed(1)+' L · about ₹'+Math.round(cost).toLocaleString('en-IN');
 };
@@ -683,8 +693,8 @@ document.getElementById('dec').onclick=()=>{ try{ t.value=decodeURIComponent(t.v
 </div>
 <script>
 const t=document.getElementById('text');
-function enc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-function dec(s){ const d=document.createElement('div'); d.innerHTML=s; return d.textContent; }
+function enc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function dec(s){ const d=document.createElement('textarea'); d.innerHTML=s.replace(/</g,'&lt;'); return d.value; }
 document.getElementById('enc').onclick=()=>{ t.value=enc(t.value); };
 document.getElementById('dec').onclick=()=>{ t.value=dec(t.value); };
 </script>`,

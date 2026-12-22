@@ -24,7 +24,8 @@ document.getElementById('go').onclick=()=>{
   const lmp=new Date(v+'T12:00:00');
   const due=new Date(lmp); due.setDate(due.getDate()+280);
   const today=new Date(); today.setHours(12,0,0,0);
-  const daysP=Math.floor((today-lmp)/86400000);
+  const daysP=Math.round((today-lmp)/86400000);
+  if(daysP<0||daysP>315){ document.getElementById('out').textContent=daysP<0?'This date is in the future. Enter the first day of your last period.':'This date is more than 45 weeks ago. Check the year.'; document.getElementById('weeks').textContent=''; return; }
   const weeks=Math.floor(daysP/7), days=daysP%7;
   document.getElementById('out').textContent='Estimated due date: '+due.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   document.getElementById('weeks').textContent='About '+weeks+' weeks '+days+' days since LMP (estimate).';
@@ -73,9 +74,19 @@ function cmToFtIn(cm){
   const totalIn=cm/2.54; const ft=Math.floor(totalIn/12); const inch=Math.round(totalIn-ft*12);
   return { ft, inch: inch===12?0:inch, ftAdj: inch===12?ft+1:ft };
 }
+const cmEl=document.getElementById('cm'), ftEl=document.getElementById('ftin'); let from='cm';
+function fromFeet(){
+  const m=(ftEl.value.match(/\\d+(\\.\\d+)?/g)||[]).map(Number), out=document.getElementById('out');
+  if(!m.length){ out.textContent='Enter feet and inches, for example 5 7.'; return; }
+  const cm=(m[0]*12+(m[1]||0))*2.54; cmEl.value=cm.toFixed(1);
+  out.textContent=m[0]+' feet '+(m[1]||0)+' inches = '+cm.toFixed(1)+' cm';
+}
+cmEl.addEventListener('input',()=>{ from='cm'; });
+ftEl.addEventListener('input',()=>{ from='ft'; fromFeet(); });
 document.getElementById('go').onclick=()=>{
-  const cm=+document.getElementById('cm').value;
-  if(!cm) return;
+  if(from==='ft') return fromFeet();
+  const cm=+cmEl.value;
+  if(!(cm>0)) return;
   const r=cmToFtIn(cm);
   document.getElementById('ftin').value=r.ftAdj+"' "+r.inch+'"';
   document.getElementById('out').textContent=cm+' cm ≈ '+r.ftAdj+' feet '+r.inch+' inches';
@@ -152,7 +163,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const raw=document.getElementById('text').value.toLowerCase();
-  const words=(raw.match(/[a-z0-9']{2,}/g)||[]);
+  const words=(raw.replace(/’/g,"'").match(/[\\p{L}\\p{M}\\p{N}']{2,}/gu)||[]);
   const n=words.length;
   const map=new Map();
   for(const w of words){ map.set(w,(map.get(w)||0)+1); }
@@ -303,6 +314,7 @@ document.getElementById('go').onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const cm=+document.getElementById('cm').value;
+  if(!(cm>0)){ document.getElementById('out').textContent='Enter your height in cm.'; return; }
   const male=document.getElementById('sex').value==='m';
   const inch=cm/2.54;
   const over=Math.max(0, inch-60);
@@ -332,12 +344,14 @@ document.getElementById('go').click();
 const f=document.getElementById('file'), btn=document.getElementById('go');
 f.onchange=()=>{ btn.disabled=!f.files.length; };
 btn.onclick=async()=>{
+  const msg=document.getElementById('msg');
+  try{
   const { PDFDocument }=await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
   const bytes=await f.files[0].arrayBuffer();
   const src=await PDFDocument.load(bytes);
   const total=src.getPageCount();
-  let a=Math.max(1,+document.getElementById('from').value);
-  let b=Math.min(total,+document.getElementById('to').value);
+  const page=id=>Math.min(total,Math.max(1,Math.floor(+document.getElementById(id).value)||1));
+  let a=page('from'), b=page('to');
   if(a>b) [a,b]=[b,a];
   const out=await PDFDocument.create();
   const idx=[...Array(b-a+1)].map((_,i)=>a-1+i);
@@ -348,8 +362,9 @@ btn.onclick=async()=>{
   dl.href=URL.createObjectURL(new Blob([saved],{type:'application/pdf'}));
   dl.download='split-pages-'+a+'-'+b+'.pdf';
   dl.click();
-  document.getElementById('msg').className='ok';
-  document.getElementById('msg').textContent='Saved pages '+a+'–'+b+' of '+total+'.';
+  msg.className='ok';
+  msg.textContent='Saved pages '+a+'–'+b+' of '+total+'.';
+  }catch(e){ msg.className='error'; msg.textContent=/encrypted/i.test(e.message)?'This PDF is password-protected. Remove the password first.':'Could not split this PDF.'; }
 };
 </script>`,
     },

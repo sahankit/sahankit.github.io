@@ -155,7 +155,7 @@ export const extraPageSeo = {
   "rd-calculator.html": toolSeo(
     "RD calculator India, recurring deposit calculator",
     "Recurring deposit estimate",
-    "Models equal monthly deposits with monthly compounding at the stated annual rate.",
+    "Adds equal monthly deposits with interest compounded every quarter, the usual method of Indian banks.",
     [],
     [{ href: "/fd-calculator.html", label: "FD calculator" }, { href: "/sip-calculator.html", label: "SIP calculator" }],
   ),

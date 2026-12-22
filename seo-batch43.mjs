@@ -179,7 +179,7 @@ export const batch43PageSeo = {
   },
   "spain-income-tax-calculator.html": {
     metaTitle: "Spain Income Tax Calculator — IRPF Estimate",
-    metaDescription: "Estimate Spanish state income tax (IRPF) on annual taxable income.",
+    metaDescription: "Estimate Spanish income tax (IRPF) on annual taxable income, using the general scale and personal minimum.",
     keywords: "spain income tax calculator, irpf calculator, spanish tax calculator",
     sitemapPriority: "0.88",
     related: [

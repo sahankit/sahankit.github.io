@@ -45,7 +45,7 @@ Formula: `base = inclusive ÷ (1 + rate/100)`.
 
 ## Common rates you’ll type
 
-Typical slabs include 0%, 5%, 12%, 18%, and 28% (plus cess on some goods). Confirm the HSN/SAC rate for your product—don’t guess from memory on compliance work.
+The main rates since 22 September 2025 are 0%, 5%, 18%, and 40%. The older 12% and 28% rates ended for most items on that date. Confirm the HSN/SAC rate for your product—don’t guess from memory on compliance work.
 
 ## Related free tools
 

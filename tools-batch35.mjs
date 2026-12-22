@@ -293,7 +293,7 @@ document.getElementById('go').onclick=function(){
       body: `<h1>Title and meta description length</h1>${ad}
 <div class="tool-panel">
 <label for="title">Title</label><input id="title" type="text" value="GST Calculator India — Add or Remove GST" />
-<label for="desc">Meta description</label><textarea id="desc" rows="4">Add or remove GST at 5%, 12%, 18% or 28%. See the base price and the tax. Free, in the browser.</textarea>
+<label for="desc">Meta description</label><textarea id="desc" rows="4">Add or remove GST at 5%, 18% or 40%. See the base price and the tax. Free, in the browser.</textarea>
 <button type="button" class="primary" id="go">Check length</button>
 <p id="out" class="tool-feedback" role="status"></p>
 <p class="tool-hint">Google often shows about 50–60 characters of a title and about 120–160 of a description. Longer text can be cut off. These are display limits, not ranking scores.</p>

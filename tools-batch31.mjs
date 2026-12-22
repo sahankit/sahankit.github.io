@@ -45,6 +45,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const P=+document.getElementById('p').value, r=+document.getElementById('r').value/100/12, n=+document.getElementById('n').value;
+  if(!(n>0)){ document.getElementById('out').textContent='Enter a tenure of at least 1 month.'; return; }
   const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   document.getElementById('out').textContent='EMI ₹'+emi.toFixed(0)+' · Total ₹'+(emi*n).toFixed(0);
 };
@@ -72,6 +73,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const P=Math.max(0,+document.getElementById('price').value-+document.getElementById('down').value);
   const r=+document.getElementById('r').value/100/12, n=+document.getElementById('n').value;
+  if(!(n>0)){ document.getElementById('out').textContent='Enter a tenure of at least 1 month.'; return; }
   const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   document.getElementById('out').textContent='Loan ₹'+P.toLocaleString('en-IN')+' · EMI ₹'+emi.toFixed(0);
 };
@@ -97,6 +99,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const P=+document.getElementById('p').value, r=+document.getElementById('r').value/100/12, n=+document.getElementById('n').value;
+  if(!(n>0)){ document.getElementById('out').textContent='Enter a tenure of at least 1 month.'; return; }
   const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   document.getElementById('out').textContent='EMI ₹'+emi.toFixed(0);
 };
@@ -343,6 +346,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('h').value>0)){ document.getElementById('out').textContent='Enter a hip measurement above 0.'; return; }
   const whr=+document.getElementById('w').value/+document.getElementById('h').value;
   const m=document.getElementById('sex').value==='m';
   let cat='Moderate';
@@ -371,8 +375,9 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const s=+document.getElementById('sys').value, d=+document.getElementById('dia').value;
+  if(!(s>0&&d>0)){ document.getElementById('out').textContent='Enter both readings.'; return; }
   let cat='Normal';
-  if(s>=180||d>=120) cat='Crisis — seek care';
+  if(s>180||d>120) cat='Crisis — seek care';
   else if(s>=140||d>=90) cat='High (Stage 2)';
   else if(s>=130||d>=80) cat='High (Stage 1)';
   else if(s>=120&&d<80) cat='Elevated';
@@ -398,8 +403,9 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('km').value>0)){ document.getElementById('out').textContent='Enter a distance above 0.'; return; }
   const pace=+document.getElementById('min').value/+document.getElementById('km').value;
-  const m=Math.floor(pace), s=Math.round((pace-m)*60);
+  const sec=Math.round(pace*60), m=Math.floor(sec/60), s=sec%60;
   document.getElementById('out').textContent=m+' min '+s+' sec per km ('+pace.toFixed(2)+' min/km)';
 };
 document.getElementById('go').click();
@@ -423,7 +429,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const km=(+document.getElementById('steps').value)*0.000762;
-  const kcal=km*(+document.getElementById('kg').value)*0.9;
+  const kcal=km*(+document.getElementById('kg').value)*0.74; // 3.5 MET at 3.1 mph, same as the walking calorie page
   document.getElementById('out').textContent='≈ '+kcal.toFixed(0)+' kcal (rough estimate for flat walking)';
 };
 document.getElementById('go').click();
@@ -474,8 +480,9 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const from=document.getElementById('from').value.replace(/^\\//,'');
   const to=document.getElementById('to').value;
+  const q=s=>/\\s/.test(s)?'"'+s+'"':s;
   const c=document.getElementById('code').value;
-  document.getElementById('out').textContent='Redirect '+c+' /'+from+' '+to;
+  document.getElementById('out').textContent='Redirect '+c+' '+q('/'+from)+' '+q(to);
 };
 document.getElementById('go').click();
 </script>`,

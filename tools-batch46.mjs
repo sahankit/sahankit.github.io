@@ -23,9 +23,9 @@ export function batch46Tools(ad) {
 document.getElementById('go').onclick=function(){
   const s=document.getElementById('hsn').value.trim().replace(/\\s/g,'');
   const out=document.getElementById('out');
-  if(!/^\\d{2,8}$/.test(s)){ out.textContent='HSN must be 2–8 digits (often 4, 6, or 8 on invoices).'; return; }
+  if(!/^\\d+$/.test(s)||![2,4,6,8].includes(s.length)){ out.textContent='HSN must have 2, 4, 6, or 8 digits (4, 6, or 8 on invoices).'; return; }
   const len=s.length;
-  const tier=len<=4? 'chapter/heading level' : len===6? 'sub-heading (common on B2B)' : 'tariff item (8-digit)';
+  const tier=len===2? 'chapter' : len===4? 'heading' : len===6? 'sub-heading (common on B2B)' : 'tariff item (8-digit)';
   out.textContent='Valid numeric HSN ('+len+' digits) · '+tier+'. Cross-check GST rate separately.';
   ${done}
 };
@@ -50,7 +50,7 @@ document.getElementById('go').onclick=function(){
 document.getElementById('go').onclick=function(){
   const s=document.getElementById('sac').value.trim().replace(/\\s/g,'');
   const out=document.getElementById('out');
-  if(!/^\\d{6}$/.test(s)){ out.textContent='SAC must be exactly 6 digits for services.'; return; }
+  if(!/^99\\d{4}$/.test(s)){ out.textContent='SAC must be exactly 6 digits and start with 99, for example 998314.'; return; }
   out.textContent='Format OK · 6-digit SAC. Match description and GST rate to your invoice.';
   ${done}
 };
@@ -73,21 +73,21 @@ document.getElementById('go').onclick=function(){
 </div>
 <script>
 const ROWS=[
-  {h:'1006',n:'Rice (non-basmati)',g:0},{h:'100630',n:'Basmati rice',g:0},{h:'1701',n:'Sugar',g:5},
-  {h:'1905',n:'Bread, biscuits',g:5},{h:'2202',n:'Soft drinks',g:40},{h:'3004',n:'Medicaments',g:12},
-  {h:'3304',n:'Beauty / skincare',g:18},{h:'3401',n:'Soap',g:18},{h:'3923',n:'Plastic articles',g:18},
-  {h:'4011',n:'Tyres',g:28},{h:'4901',n:'Printed books',g:0},{h:'6109',n:'T-shirts',g:5},
-  {h:'6203',n:'Men’s suits',g:12},{h:'6403',n:'Footwear',g:18},{h:'7013',n:'Glassware',g:18},
-  {h:'7214',n:'Steel bars',g:18},{h:'8415',n:'AC / refrigeration',g:28},{h:'8471',n:'Computers',g:18},
+  {h:'1006',n:'Rice, loose',g:0},{h:'1006',n:'Rice, pre-packed and labelled',g:5},{h:'1701',n:'Sugar',g:5},
+  {h:'1905',n:'Bread',g:0},{h:'1905',n:'Biscuits, cakes, pastry',g:5},{h:'2202',n:'Soft drinks',g:40},{h:'3004',n:'Medicines (medicaments)',g:5},
+  {h:'3304',n:'Beauty / skincare',g:18},{h:'3401',n:'Toilet soap bars',g:5},{h:'3923',n:'Plastic articles',g:18},
+  {h:'4011',n:'Tyres (car, bike, truck)',g:18},{h:'4901',n:'Printed books',g:0},{h:'6109',n:'T-shirts up to ₹2,500',g:5},{h:'6109',n:'T-shirts above ₹2,500',g:18},
+  {h:'6203',n:'Men’s suits, trousers up to ₹2,500',g:5},{h:'6203',n:'Men’s suits, trousers above ₹2,500',g:18},{h:'6403',n:'Footwear up to ₹2,500 a pair',g:5},{h:'6403',n:'Footwear above ₹2,500 a pair',g:18},{h:'7013',n:'Glassware',g:18},
+  {h:'7214',n:'Steel bars',g:18},{h:'8415',n:'Air conditioners (AC)',g:18},{h:'8471',n:'Computers',g:18},
   {h:'8504',n:'Transformers',g:18},{h:'8517',n:'Phones & parts',g:18},{h:'8528',n:'Monitors / TVs',g:18},
-  {h:'8703',n:'Motor cars',g:28},{h:'8708',n:'Auto parts',g:28},{h:'9403',n:'Furniture',g:18},
-  {h:'998311',n:'IT design (SAC)',g:18},{h:'998312',n:'IT support (SAC)',g:18},
+  {h:'8703',n:'Small cars (petrol to 1200cc, diesel to 1500cc, up to 4 m)',g:18},{h:'8703',n:'Larger cars and SUVs',g:40},{h:'870380',n:'Electric cars',g:5},{h:'8708',n:'Auto parts',g:18},{h:'9403',n:'Furniture',g:18},
+  {h:'998313',n:'IT consulting and support (SAC)',g:18},{h:'998314',n:'IT design and development (SAC)',g:18},
 ];
 function render(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   const list=document.getElementById('list');
   const hits=q? ROWS.filter(r=>r.h.includes(q)||r.n.toLowerCase().includes(q)):ROWS;
-  list.innerHTML=hits.slice(0,30).map(r=>'<p class="recent-chip" style="display:block;margin:6px 0"><strong>'+r.h+'</strong> · '+r.n+' · GST '+r.g+'%</p>').join('')||'<p>No match—try phone, rice, or 8517.</p>';
+  list.innerHTML=hits.slice(0,40).map(r=>'<p class="recent-chip" style="display:block;margin:6px 0"><strong>'+r.h+'</strong> · '+r.n+' · GST '+r.g+'%</p>').join('')||'<p>No match—try phone, rice, or 8517.</p>';
 }
 document.getElementById('q').oninput=render;
 render();
@@ -163,7 +163,7 @@ document.getElementById('go').onclick=async function(){
 function b64url(s){
   s=s.replace(/-/g,'+').replace(/_/g,'/');
   while(s.length%4) s+='=';
-  return JSON.parse(atob(s));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
 }
 document.getElementById('go').onclick=function(){
   const parts=document.getElementById('jwt').value.trim().split('.');
@@ -205,7 +205,7 @@ document.getElementById('go').onclick=function(){
 <script type="module">
 import parser from 'https://cdn.jsdelivr.net/npm/cron-parser@4.9.0/+esm';
 function fmt(d, tz){
-  return new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:tz,timeZoneName:'short'}).format(d);
+  return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:tz}).format(d);
 }
 document.getElementById('go').onclick=function(){
   const c=document.getElementById('cron').value.trim();
@@ -306,12 +306,14 @@ document.getElementById('file').onchange=async function(){
   const f=this.files?.[0];
   const out=document.getElementById('out');
   if(!f){ out.textContent=''; return; }
+  try{
   const { PDFDocument }=await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
   const bytes=await f.arrayBuffer();
   const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});
   const kb=Math.round(f.size/1024);
   out.textContent='Pages: '+doc.getPageCount()+' · Size: '+kb+' KB · Title: '+(doc.getTitle()||'—')+' · Author: '+(doc.getAuthor()||'—');
   ${done}
+  }catch(e){ out.textContent='Could not read this PDF. It may be damaged or encrypted.'; }
 };
 </script>`,
     },
@@ -347,6 +349,7 @@ document.getElementById('file').onchange=function(){
     URL.revokeObjectURL(url);
     ${done}
   };
+  img.onerror=function(){ out.textContent='This browser cannot open that image format.'; img.hidden=true; };
   img.src=url;
 };
 </script>`,
@@ -386,8 +389,9 @@ btn.onclick=function(){
     c.width=w*scale; c.height=h*scale;
     const ctx=c.getContext('2d');
     ctx.scale(scale,scale);
-    ctx.drawImage(img,0,0);
+    ctx.drawImage(img,0,0,w,h);
     c.toBlob(function(b){
+      if(!b){ document.getElementById('msg').textContent='The PNG is too large for this browser. Lower the scale.'; return; }
       const a=document.createElement('a');
       a.href=URL.createObjectURL(b);
       a.download='image.png';
@@ -436,6 +440,7 @@ btn.onclick=function(){
       ${done}
     },'image/png');
   };
+  img.onerror=function(){ document.getElementById('msg').textContent='Could not read this image.'; };
   img.src=URL.createObjectURL(f);
 };
 </script>`,

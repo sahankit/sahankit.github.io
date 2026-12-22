@@ -44,7 +44,7 @@ document.getElementById('go').onclick=async()=>{
     if(avail==='unavailable'){ status.className='error'; status.textContent=await ChromeAi.unavailableMessage('Proofreader'); return; }
     const proofreader=await ChromeAi.create('Proofreader',{expectedInputLanguages:['en']},p=>ChromeAi.setProgress(status,p));
     const result=await proofreader.proofread(text);
-    const corrected=result.correctedText||result.text||text;
+    const corrected=result.correctedInput||result.correctedText||result.text||text;
     if(corrected&&corrected!==text){
       const p=document.createElement('p');
       p.className='ok';
@@ -101,7 +101,9 @@ document.getElementById('go').onclick=()=>{
   const lang=document.getElementById('lang').value.trim()||'en';
   let lines=[];
   if(typeof Intl!=='undefined'&&Intl.Segmenter){
-    const seg=new Intl.Segmenter(lang,{granularity:'sentence'});
+    let seg;
+    try{ seg=new Intl.Segmenter(lang.replace(/_/g,'-'),{granularity:'sentence'}); }
+    catch{ seg=new Intl.Segmenter('en',{granularity:'sentence'}); }
     lines=[...seg.segment(text)].map(s=>s.segment.trim()).filter(Boolean);
   } else {
     lines=text.split(/(?<=[.!?…])\\s+/).map(s=>s.trim()).filter(Boolean);
@@ -250,6 +252,7 @@ document.getElementById('go').onclick=async()=>{
     status.textContent='Rewriter API not found. Enable chrome://flags/#rewriter-api in Chrome.';
     return;
   }
+  status.className='tool-feedback';
   status.textContent='Rewriting…';
   try{
     const opts={
@@ -309,6 +312,7 @@ document.getElementById('go').onclick=async()=>{
     status.textContent='Writer API not found. Enable chrome://flags/#writer-api in Chrome.';
     return;
   }
+  status.className='tool-feedback';
   status.textContent='Writing…';
   try{
     const opts={
@@ -362,6 +366,7 @@ document.getElementById('go').onclick=async()=>{
     status.textContent='LanguageDetector API not found. Use Chrome 138+ desktop.';
     return;
   }
+  status.className='tool-feedback';
   status.textContent='Detecting…';
   try{
     const avail=await ChromeAi.availability('LanguageDetector');

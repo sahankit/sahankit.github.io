@@ -25,7 +25,7 @@ document.getElementById('go').onclick=()=>{
   const a2=+document.getElementById('lat2').value, o2=+document.getElementById('lon2').value;
   const dLat=rad(a2-a1), dLon=rad(o2-o1);
   const x=Math.sin(dLat/2)**2+Math.cos(rad(a1))*Math.cos(rad(a2))*Math.sin(dLon/2)**2;
-  const km=2*R*Math.asin(Math.sqrt(x));
+  const km=2*R*Math.asin(Math.min(1,Math.sqrt(x)));
   document.getElementById('out').textContent=km.toFixed(2)+' km ('+(km*0.621371).toFixed(2)+' mi)';
 };
 document.getElementById('go').click();
@@ -51,7 +51,8 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const d=+document.getElementById('d').value, m=+document.getElementById('m').value, s=+document.getElementById('s').value;
   const h=+document.getElementById('hem').value;
-  const dec=h*(d+m/60+s/3600);
+  if(m<0||m>=60||s<0||s>=60){ document.getElementById('out').textContent='Minutes and seconds must be from 0 to below 60.'; return; }
+  const dec=(h<0||d<0?-1:1)*(Math.abs(d)+m/60+s/3600);
   document.getElementById('out').textContent=dec.toFixed(6)+'°';
 };
 document.getElementById('go').click();
@@ -258,7 +259,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   let n=Math.floor(+document.getElementById('n').value);
-  if(n<2){ document.getElementById('out').textContent='Enter n ≥ 2'; return; }
+  if(!(n>=2)){ document.getElementById('out').textContent='Enter n ≥ 2'; return; }
+  if(n>Number.MAX_SAFE_INTEGER){ document.getElementById('out').textContent='Enter a number up to 9007199254740991'; return; }
   const f=[]; let d=2;
   while(d*d<=n){
     while(n%d===0){ f.push(d); n/=d; }
@@ -281,7 +283,7 @@ document.getElementById('go').click();
       body: `
 <h1>Number to words</h1>${ad}
 <div class="tool-panel">
-  <label for="n">Number</label><input id="n" type="number" value="1234567" />
+  <label for="n">Number</label><input id="n" type="number" step="any" value="1234567" />
   <button type="button" class="primary" id="go">Convert</button>
   <p id="out" class="ok"></p>
 </div>
@@ -298,7 +300,7 @@ function words(n){
   if(n===0) return 'zero';
   if(n<0) return 'minus '+words(-n);
   const parts=[];
-  const b=[[' billion',1e9],[' million',1e6],[' thousand',1e3]];
+  const b=[[' trillion',1e12],[' billion',1e9],[' million',1e6],[' thousand',1e3]];
   for(const [name, div] of b){
     const q=Math.floor(n/div);
     if(q){ parts.push(chunk(q)+name); n%=div; }
@@ -307,8 +309,11 @@ function words(n){
   return parts.join(' ').replace(/\\s+/g,' ').trim();
 }
 document.getElementById('go').onclick=()=>{
-  const n=Math.floor(+document.getElementById('n').value);
-  document.getElementById('out').textContent=words(n);
+  const v=document.getElementById('n').value, n=Number(v), a=Math.abs(n), out=document.getElementById('out');
+  if(v===''||!Number.isFinite(n)){ out.textContent='Enter a number.'; return; }
+  if(a>=1e15){ out.textContent='Enter a number below 1,000 trillion.'; return; }
+  const dec=/e/i.test(v)?'':(v.split('.')[1]||'').replace(/0+$/,'');
+  out.textContent=(n<0?'minus ':'')+words(Math.floor(a))+(dec?' point '+[...dec].map(d=>ones[+d]||'zero').join(' '):'');
 };
 document.getElementById('go').click();
 </script>`,
@@ -388,7 +393,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const re=/(?:\\+?\\d{1,3}[\\s.-]?)?(?:\\(\\d{2,4}\\)|\\d{2,4})[\\s.-]?\\d{3,4}[\\s.-]?\\d{3,4}\\b/g;
+  const re=/(?:\\+?\\d{1,3}[ \\t.-]?)?(?:\\(\\d{2,4}\\)|\\d{2,4})[ \\t.-]?\\d{3,5}[ \\t.-]?\\d{3,5}\\b/g;
   const m=document.getElementById('text').value.match(re)||[];
   document.getElementById('out').value=[...new Set(m)].join('\\n');
 };
@@ -434,10 +439,24 @@ document.getElementById('go').click();
   <p id="out" class="ok"></p>
 </div>
 <script>
+// Pre-release order from the SemVer spec: none beats some, numbers rank below text
+function preCmp(x,y){
+  if(!x||!y) return (x?-1:0)+(y?1:0);
+  for(let i=0;i<Math.max(x.length,y.length);i++){
+    if(x[i]===undefined) return -1;
+    if(y[i]===undefined) return 1;
+    if(x[i]===y[i]) continue;
+    const nx=/^\\d+$/.test(x[i]), ny=/^\\d+$/.test(y[i]);
+    if(nx&&ny) return +x[i]-+y[i];
+    if(nx!==ny) return nx?-1:1;
+    return x[i]<y[i]?-1:1;
+  }
+  return 0;
+}
 function parse(v){
-  const m=v.trim().match(/^(\\d+)\\.(\\d+)\\.(\\d+)/);
+  const m=v.trim().match(/^v?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9a-z.-]+))?(?:\\+[0-9a-z.-]+)?$/i);
   if(!m) throw new Error('use major.minor.patch');
-  return m.slice(1,4).map(Number);
+  return m.slice(1,4).map(Number).concat([m[4]?m[4].split('.'):null]);
 }
 document.getElementById('go').onclick=()=>{
   try{
@@ -446,7 +465,8 @@ document.getElementById('go').onclick=()=>{
       if(a[i]>b[i]) return document.getElementById('out').textContent='A is greater';
       if(a[i]<b[i]) return document.getElementById('out').textContent='B is greater';
     }
-    document.getElementById('out').textContent='Versions are equal';
+    const p=preCmp(a[3],b[3]);
+    document.getElementById('out').textContent=p>0?'A is greater':p<0?'B is greater':'Versions are equal';
   }catch(e){ document.getElementById('out').textContent=e.message; }
 };
 document.getElementById('go').click();
@@ -469,7 +489,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const p=document.getElementById('mask').value.trim().split('.').map(Number);
+  const p=document.getElementById('mask').value.trim().split('.').map(x=>/^\\d{1,3}$/.test(x)?+x:-1);
   if(p.length!==4||p.some(x=>x<0||x>255)) { document.getElementById('out').textContent='Invalid mask'; return; }
   const bits=p.map(o=>(o>>>0).toString(2).padStart(8,'0')).join('');
   if(!/^1*0*$/.test(bits)) { document.getElementById('out').textContent='Not a valid netmask'; return; }
@@ -572,7 +592,8 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const u=document.getElementById('user').value.trim().replace(/^@/,'');
+  const u=document.getElementById('user').value.trim().replace(/^(?:https?:\\/\\/)?t\\.me\\//i,'').replace(/^@/,'');
+  if(!u){ document.getElementById('url').value=''; document.getElementById('url').placeholder='Enter a username first'; return; }
   const m=document.getElementById('msg').value.trim();
   let url='https://t.me/'+encodeURIComponent(u);
   if(m) url+='?text='+encodeURIComponent(m);

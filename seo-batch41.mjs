@@ -34,7 +34,7 @@ export const batch41PageSeo = {
   "reverse-gst-calculator.html": {
     metaTitle: "Reverse GST Calculator — Inclusive Price to Taxable Value",
     metaDescription:
-      "Split a GST-inclusive MRP into taxable value and GST for 5%, 12%, 18% or 28% rates.",
+      "Split a GST-inclusive MRP into taxable value and GST at 5%, 18% or 40%.",
     keywords: "reverse gst calculator, gst inclusive to exclusive, gst backwards calculator, remove gst from amount",
     directAnswer:
       "Enter an MRP that includes GST and pick the rate—the tool shows taxable value and tax portion (e.g. ₹1,180 @ 18% → ₹1,000 + ₹180 GST).",

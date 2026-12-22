@@ -59,8 +59,12 @@ export function lookup(locale, english) {
   return map[english] || english;
 }
 
+const dicts = new Map();
+
+/** Built once per locale: pages ask for it thousands of times. Cleared when new translations are filled. */
 export function dictFor(locale) {
-  return new Map(Object.entries(mergedMap(locale)));
+  if (!dicts.has(locale)) dicts.set(locale, new Map(Object.entries(mergedMap(locale))));
+  return dicts.get(locale);
 }
 
 const KEEP = /\b(GST|EMI|PDF|JSON|CSV|HTML|CSS|SEO|API|URL|FAQ|ToolHQ|Y-Chat)\b/g;
@@ -105,6 +109,7 @@ async function fillLocale(locale, strings) {
   const missing = strings.filter((s) => map[s] == null && phrases[s] == null);
   if (!missing.length) return 0;
   const chunkSize = 12;
+  dicts.delete(locale);
   let filled = 0;
   let rateLimited = 0;
   for (let i = 0; i < missing.length; i += chunkSize) {
@@ -132,7 +137,10 @@ async function fillLocale(locale, strings) {
       }
     }
     await new Promise((r) => setTimeout(r, 120));
-    if ((i / chunkSize) % 10 === 0 && i) process.stdout.write(`  ${locale} ${i}/${missing.length}\n`);
+    if ((i / chunkSize) % 10 === 0 && i) {
+      saveCache(locale); // keep progress if the run is interrupted
+      process.stdout.write(`  ${locale} ${i}/${missing.length}\n`);
+    }
   }
   saveCache(locale);
   return filled;
@@ -161,6 +169,11 @@ export async function ensureTranslations(strings) {
     const missing = unique.length - cached;
     if (!missing) {
       console.log(`i18n: ${locale} cache hit (100%)`);
+      continue;
+    }
+    // The deploy server only tops up small gaps; big batches are translated locally and committed.
+    if (process.env.CI && missing > 300) {
+      console.log(`i18n: ${locale} ${missing} missing, too many for the deploy build; untranslated guide text is left out`);
       continue;
     }
     console.log(`i18n: ${locale} filling ${missing} missing (${Math.round(coverage * 100)}% cached)`);

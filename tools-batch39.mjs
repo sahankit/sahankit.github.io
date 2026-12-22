@@ -151,7 +151,7 @@ document.getElementById('go').onclick=function(){
   const fvStart=start*Math.pow(1+r,n);
   const total=fvStart+fvContrib;
   const contributed=start+m*n+matchPct*m*n;
-  document.getElementById('out').textContent='About $'+total.toFixed(0).toLocaleString('en-US')+' in '+yrs+' years · you put in $'+(m*n).toFixed(0)+' · employer match about $'+(matchPct*m*n).toFixed(0);
+  document.getElementById('out').textContent='About $'+Math.round(total).toLocaleString('en-US')+' in '+yrs+' years · you put in $'+Math.round(m*n).toLocaleString('en-US')+' · employer match about $'+Math.round(matchPct*m*n).toLocaleString('en-US');
   ${done}
 };
 </script>`,
@@ -184,7 +184,7 @@ document.getElementById('go').onclick=function(){
   const fvStart=start*Math.pow(1+r,yrs);
   const fvAnn=r===0?annual*yrs:annual*((Math.pow(1+r,yrs)-1)/r);
   const total=fvStart+fvAnn;
-  document.getElementById('out').textContent='About $'+total.toFixed(0).toLocaleString('en-US')+' · contributions $'+(annual*yrs+start).toFixed(0)+' · growth $'+(total-annual*yrs-start).toFixed(0);
+  document.getElementById('out').textContent='About $'+Math.round(total).toLocaleString('en-US')+' · contributions $'+Math.round(annual*yrs+start).toLocaleString('en-US')+' · growth $'+Math.round(total-annual*yrs-start).toLocaleString('en-US');
   ${done}
 };
 </script>`,
@@ -223,10 +223,10 @@ document.getElementById('go').onclick=function(){
   for(let i=0;i<n;i++){ fv=fv*(1+r)+monthly; }
   const coastNow=assets*Math.pow(1+annualRet,yrs)>=target;
   const needCoast=target/Math.pow(1+annualRet,yrs);
-  let msg='FIRE number about $'+target.toFixed(0).toLocaleString('en-US')+'. ';
+  let msg='FIRE number about $'+Math.round(target).toLocaleString('en-US')+'. ';
   if(coastNow){ msg+='You are at or past Coast FIRE with today\\'s assets (no future savings needed for that number).'; }
-  else if(fv>=target){ msg+='With $'+monthly+'/mo for '+yrs+' years, projected $'+fv.toFixed(0).toLocaleString('en-US')+' reaches the target.'; }
-  else { msg+='Assets alone need about $'+needCoast.toFixed(0).toLocaleString('en-US')+' today to coast. Projected with savings: $'+fv.toFixed(0).toLocaleString('en-US')+'.'; }
+  else if(fv>=target){ msg+='With $'+monthly.toLocaleString('en-US')+'/mo for '+yrs+' years, projected $'+Math.round(fv).toLocaleString('en-US')+' reaches the target.'; }
+  else { msg+='Assets alone need about $'+Math.round(needCoast).toLocaleString('en-US')+' today to coast. Projected with savings: $'+Math.round(fv).toLocaleString('en-US')+'.'; }
   document.getElementById('out').textContent=msg;
   ${done}
 };
@@ -258,6 +258,7 @@ document.getElementById('go').onclick=function(){
   const newR=Number(document.getElementById('newRate').value);
   const yrs=Number(document.getElementById('years').value);
   const cost=Number(document.getElementById('cost').value)||0;
+  if(!(p>0)||!(yrs>0)){ document.getElementById('out').textContent='Enter a loan balance and years left.'; return; }
   const n=yrs*12;
   const oldPay=pmt(p,oldR,yrs);
   const newPay=pmt(p,newR,yrs);
@@ -293,6 +294,7 @@ document.getElementById('go').onclick=function(){
   const trade=Number(document.getElementById('trade').value)||0;
   const apr=Number(document.getElementById('rate').value);
   const yrs=Number(document.getElementById('years').value);
+  if(!(price>0)||!(yrs>0)){ document.getElementById('out').textContent='Enter a vehicle price and loan term.'; return; }
   const loan=Math.max(0,price-down-trade);
   const r=apr/100/12;
   const n=yrs*12;
@@ -366,6 +368,7 @@ document.getElementById('go').onclick=function(){
   const qB=Number(document.getElementById('qtyB').value);
   if(!(qA>0)||!(qB>0)){ document.getElementById('out').textContent='Enter quantities greater than zero.'; return; }
   const uA=pA/qA, uB=pB/qB;
+  if(uA===uB){ document.getElementById('out').textContent='A $'+uA.toFixed(4)+'/unit · B $'+uB.toFixed(4)+'/unit · same price per unit'; return; }
   const better=uA<uB?'A':'B';
   const pct=Math.abs(uA-uB)/Math.max(uA,uB)*100;
   document.getElementById('out').textContent='A $'+uA.toFixed(4)+'/unit · B $'+uB.toFixed(4)+'/unit · option '+better+' is cheaper by about '+pct.toFixed(1)+'% per unit';

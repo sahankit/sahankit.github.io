@@ -54,29 +54,17 @@ document.getElementById('go').onclick=function(){
 </div>
 <script>
 var APY={
-  1000:{18:42,25:76,30:116,35:183,40:291},
-  2000:{18:84,25:151,30:231,35:366,40:582},
-  3000:{18:126,25:226,30:347,35:539,40:846},
-  4000:{18:168,25:301,30:462,35:732,40:1164},
-  5000:{18:210,25:376,30:578,35:915,40:1455}
+ 1000:[42,46,50,54,59,64,70,76,82,90,97,106,116,126,138,151,165,181,198,218,240,264,291],
+ 2000:[84,92,100,108,117,127,139,151,164,178,194,212,231,252,276,302,330,362,396,436,480,528,582],
+ 3000:[126,138,150,162,177,192,208,226,246,268,292,318,347,379,414,453,495,543,594,654,720,792,873],
+ 4000:[168,183,198,215,234,254,277,301,327,356,388,423,462,504,551,602,659,722,792,870,957,1054,1164],
+ 5000:[210,228,248,269,292,318,346,376,409,446,485,529,577,630,689,752,824,902,990,1087,1196,1318,1454]
 };
-function interp(age,tab){
-  const ages=[18,25,30,35,40];
-  if(age<=ages[0]) return tab[ages[0]];
-  if(age>=ages[ages.length-1]) return tab[ages[ages.length-1]];
-  for(let i=0;i<ages.length-1;i++){
-    if(age>=ages[i]&&age<=ages[i+1]){
-      const t=(age-ages[i])/(ages[i+1]-ages[i]);
-      return tab[ages[i]]+(tab[ages[i+1]]-tab[ages[i]])*t;
-    }
-  }
-  return tab[30];
-}
 document.getElementById('go').onclick=function(){
   const age=Number(document.getElementById('age').value);
   const pen=Number(document.getElementById('pension').value);
-  if(age<18||age>40){ document.getElementById('out').textContent='APY can be joined between age 18 and 40.'; return; }
-  const monthly=Math.round(interp(age,APY[pen]));
+  if(!(age>=18&&age<41)){ document.getElementById('out').textContent='APY can be joined between age 18 and 40.'; return; }
+  const monthly=APY[pen][Math.floor(age)-18];
   document.getElementById('out').textContent='About ₹'+monthly.toLocaleString('en-IN')+'/month until age 60 for ₹'+pen.toLocaleString('en-IN')+' pension';
   ${done}
 };
@@ -87,14 +75,14 @@ document.getElementById('go').onclick=function(){
       file: "reverse-gst-calculator.html",
       category: "india",
       title: "Reverse GST Calculator — GST Inclusive to Taxable Value",
-      desc: "Split a GST-inclusive price into taxable value and GST amount for rates 5%, 12%, 18% or 28%.",
+      desc: "Split a GST-inclusive price into taxable value and GST amount at 5%, 18% or 40%.",
       card: "Reverse GST calculator",
       cardDesc: "GST inclusive price breakdown.",
       body: `<h1>Reverse GST calculator</h1>${ad}
 <div class="tool-panel">
 <label for="incl">GST-inclusive amount (₹)</label><input id="incl" type="number" min="0" step="0.01" value="1180" />
 <label for="rate">GST rate (%)</label>
-<select id="rate"><option value="5">5</option><option value="12">12</option><option value="18" selected>18</option><option value="28">28</option></select>
+<select id="rate"><option value="3">3 (gold, silver)</option><option value="5">5</option><option value="18" selected>18</option><option value="40">40</option><option value="12">12 (old rate)</option><option value="28">28 (old rate)</option></select>
 <button type="button" class="primary" id="go">Split amount</button>
 <p id="out" class="tool-feedback" role="status"></p>
 </div>
@@ -106,7 +94,7 @@ document.getElementById('go').onclick=function(){
   const base=incl/(1+r);
   const gst=incl-base;
   const inr=function(n){return '₹'+n.toFixed(2);};
-  document.getElementById('out').textContent='Taxable value '+inr(base)+' · GST '+inr(gst)+' · total '+inr(incl)+' at '+(r*100)+'%';
+  document.getElementById('out').textContent='Taxable value '+inr(base)+' · GST '+inr(gst)+' · total '+inr(incl)+' at '+Math.round(r*100)+'%';
   ${done}
 };
 </script>`,
@@ -162,7 +150,8 @@ document.getElementById('go').onclick=function(){
 <p id="out" class="tool-feedback" role="status"></p>
 </div>
 <script>
-var CUPS=['AA','A','B','C','D','DD','DDD'];
+var CUPS=['AA','A','B','C','D','DD','DDD','G','H','I','J'];
+var UKCUPS=['AA','A','B','C','D','DD','E','F','FF','G','GG'];
 document.getElementById('go').onclick=function(){
   let u=Number(document.getElementById('under').value);
   let b=Number(document.getElementById('bust').value);
@@ -171,9 +160,8 @@ document.getElementById('go').onclick=function(){
   const bandEven=Math.round(u);
   const band=bandEven%2===0?bandEven:bandEven+1;
   const diff=Math.round(b-band);
-  const cup=CUPS[Math.max(0,Math.min(CUPS.length-1,diff))]||'D';
-  const ukBand=Math.max(28,band-22);
-  document.getElementById('out').textContent='US about '+band+cup+' · UK about '+ukBand+cup+' (diff '+diff+' in)';
+  const ci=Math.max(0,Math.min(CUPS.length-1,diff));
+  document.getElementById('out').textContent='US about '+band+CUPS[ci]+' · UK about '+band+UKCUPS[ci]+' (diff '+diff+' in)';
   ${done}
 };
 </script>`,
@@ -194,9 +182,10 @@ document.getElementById('go').onclick=function(){
 <p class="tool-hint">Measure with string around the knuckle, then lay flat and measure length in mm, or use a plastic ring sizer.</p>
 </div>
 <script>
-function usSize(mm){ return Math.round(((mm/3.14159)-15.7)*2)/2; }
-function ukSize(mm){ return Math.round((mm-45.4)/0.81); }
-function inSize(mm){ return Math.round((mm-10.7)*1.7); }
+function usSize(mm){ return Math.round(((mm/Math.PI)-11.63)/0.8128*2)/2; }
+function ukSize(mm){ const h=Math.round((mm-37.8)/1.25*2); return h>51?'above Z':String.fromCharCode(65+Math.floor(h/2))+(h%2?'½':''); }
+var INDIA=[41,41.7,42.9,43.6,44.8,46.1,47.4,48,49.3,50,51.2,51.9,53.1,54.4,55.1,56.3,57,58.3,58.9,60.2,60.8,62.1,62.7,64,64.6,65.9,67.2,67.8,69.1,70,71,71.5];
+function inSize(mm){ if(mm>72) return 'above 32'; let k=0; INDIA.forEach((c,i)=>{ if(Math.abs(c-mm)<Math.abs(INDIA[k]-mm)) k=i; }); return k+1; }
 document.getElementById('go').onclick=function(){
   const mm=Number(document.getElementById('mm').value);
   if(!(mm>=40&&mm<=80)){ document.getElementById('out').textContent='Typical finger circumference is 44–70 mm.'; return; }
@@ -224,7 +213,7 @@ document.getElementById('go').onclick=function(){
   const eu=Number(document.getElementById('eu').value);
   if(!(eu>=33&&eu<=50)){ document.getElementById('out').textContent='Enter an EU size between 33 and 50.'; return; }
   const usMen=Math.round((eu-33)*2)/2;
-  const usWomen=Math.round((eu-32.5)*2)/2;
+  const usWomen=Math.round((eu*0.8-22.9)*2)/2;
   document.getElementById('out').textContent='US men ~'+usMen+' · US women ~'+usWomen+' (EU '+eu+')';
   ${done}
 };
@@ -275,9 +264,9 @@ document.getElementById('go').onclick=function(){
   let cm=Number(document.getElementById('circ').value);
   if(document.getElementById('unit').value==='in') cm=cm*2.54;
   if(!(cm>=48&&cm<=66)){ document.getElementById('out').textContent='Typical adult head circumference is about 52–62 cm.'; return; }
-  const us=Math.round(((cm/3.14159)-21)*8)/8;
-  const uk=Math.round((cm-1)/0.79);
-  document.getElementById('out').textContent='US fitted ~'+us+' · UK ~'+uk+' · '+cm.toFixed(1)+' cm ('+(cm/2.54).toFixed(1)+' in)';
+  const e=Math.round(cm/2.54/Math.PI*8);
+  const size=n=>Math.floor(n/8)+['',' 1/8',' 1/4',' 3/8',' 1/2',' 5/8',' 3/4',' 7/8'][n%8];
+  document.getElementById('out').textContent='US fitted ~'+size(e)+' · UK ~'+size(e-1)+' · '+cm.toFixed(1)+' cm ('+(cm/2.54).toFixed(1)+' in)';
   ${done}
 };
 </script>`,

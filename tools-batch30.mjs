@@ -208,6 +208,7 @@ document.getElementById('go').onclick=()=>{
   const raw=document.getElementById('uid').value.replace(/\\s/g,'');
   const out=document.getElementById('out');
   if(!/^\\d{12}$/.test(raw)){ out.className='error'; out.textContent='Enter exactly 12 digits.'; return; }
+  if(/^[01]/.test(raw)){ out.className='error'; out.textContent='Aadhaar numbers do not start with 0 or 1.'; return; }
   if(verhoeff(raw)){ out.className='ok'; out.textContent='Format check passed (Verhoeff). Not verified with UIDAI.'; }
   else { out.className='error'; out.textContent='Check digit failed—likely typo. Not a government lookup.'; }
 };
@@ -233,8 +234,10 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('go').onclick=()=>{
   const [sh,sm]=document.getElementById('start').value.split(':').map(Number);
   const [eh,em]=document.getElementById('end').value.split(':').map(Number);
-  let mins=(eh*60+em)-(sh*60+sm)-(+document.getElementById('brk').value);
+  let mins=(eh*60+em)-(sh*60+sm);
   if(mins<0) mins+=24*60;
+  mins-=+document.getElementById('brk').value;
+  if(!(mins>=0)){ document.getElementById('out').textContent='Enter both times, and a break shorter than the shift.'; return; }
   const h=Math.floor(mins/60), m=mins%60;
   document.getElementById('out').textContent=h+' h '+m+' m ('+(mins/60).toFixed(2)+' decimal hours)';
 };
@@ -263,6 +266,7 @@ document.getElementById('a').value=local(now);
 document.getElementById('b').value=local(new Date(now.getTime()+86400000));
 document.getElementById('go').onclick=()=>{
   const ms=new Date(document.getElementById('b').value)-new Date(document.getElementById('a').value);
+  if(Number.isNaN(ms)){ document.getElementById('out').textContent='Enter both dates and times.'; return; }
   const abs=Math.abs(ms);
   const days=Math.floor(abs/86400000);
   const hrs=Math.floor((abs%86400000)/3600000);
@@ -368,6 +372,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const P=+document.getElementById('p').value, r=+document.getElementById('r').value/100/12, n=+document.getElementById('y').value*12;
+  if(!(P>0&&n>0)){ document.getElementById('sum').textContent='Enter a principal and a term above 0.'; document.getElementById('tbl').innerHTML=''; return; }
   const emi=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
   let bal=P, ip=0, pr=0, rows='';
   for(let i=1;i<=Math.min(n,24);i++){
@@ -456,7 +461,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const bmi=+document.getElementById('w').value/Math.pow(+document.getElementById('h').value/100,2);
-  let range='17–25 kg';
+  if(!(bmi>0&&Number.isFinite(bmi))){ document.getElementById('out').textContent='Enter height and weight above 0.'; return; }
+  let range;
   if(bmi<18.5) range='12.5–18 kg';
   else if(bmi<25) range='11.5–16 kg';
   else if(bmi<30) range='7–11.5 kg';

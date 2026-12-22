@@ -17,6 +17,15 @@ import { moneyPageDepth, withMoneyDepth } from "./seo-money-depth.mjs";
 import { indiaPageDepth } from "./seo-india-depth.mjs";
 import { studentPageDepth } from "./seo-student-depth.mjs";
 import { demandPageDepth } from "./seo-demand-depth.mjs";
+import { thinPageDepth0 } from "./seo-thin-0.mjs";
+import { thinPageDepth1 } from "./seo-thin-1.mjs";
+import { thinPageDepth2 } from "./seo-thin-2.mjs";
+import { thinPageDepth3 } from "./seo-thin-3.mjs";
+import { thinPageDepth4 } from "./seo-thin-4.mjs";
+import { thinPageDepth5 } from "./seo-thin-5.mjs";
+import { thinPageDepth6 } from "./seo-thin-6.mjs";
+import { thinPageDepth7 } from "./seo-thin-7.mjs";
+import { thinPageDepth8 } from "./seo-thin-8.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
@@ -279,6 +288,13 @@ for (const [file, depth] of Object.entries(studentPageDepth)) {
 // Thin pages with proven Search Console impressions (seo-demand-depth.mjs).
 for (const [file, depth] of Object.entries(demandPageDepth)) {
   pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
+}
+// Set while a translated copy is being rendered: guide text that has no translation yet is left out.
+let gateDict = null;
+
+// Guides for the remaining thin tool pages, one group per file.
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8]) {
+  for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
 for (const [file, depth] of Object.entries(growthPageDepth)) {
@@ -1130,7 +1146,7 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
   let s=t.value;
   if(b.dataset.m==='upper') s=s.toUpperCase();
   if(b.dataset.m==='lower') s=s.toLowerCase();
-  if(b.dataset.m==='title') s=s.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
+  if(b.dataset.m==='title') s=s.toLowerCase().replace(/[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}'’]*/gu,w=>w[0].toUpperCase()+w.slice(1));
   t.value=s;
 });
 </script>`,
@@ -1212,9 +1228,9 @@ document.getElementById('wpm').addEventListener('input',upd);
 </div>
 <script>
 function convert(){
-  let n=Number(document.getElementById('ts').value.trim());
-  if(!Number.isFinite(n)) { document.getElementById('out').textContent='Enter a number'; return; }
-  if(n<1e12) n*=1000;
+  const v=document.getElementById('ts').value.trim(); let n=Number(v);
+  if(!v||!Number.isFinite(n)) { document.getElementById('out').textContent='Enter a number'; return; }
+  if(Math.abs(n)<1e12) n*=1000;
   document.getElementById('out').textContent=new Date(n).toString();
 }
 document.getElementById('go').onclick=convert;
@@ -1584,7 +1600,7 @@ document.getElementById('go').onclick=()=>{
     file: "gst-calculator.html",
     category: "india",
     title: "GST Calculator India — Add or Remove GST Online (Free)",
-    desc: "Free GST calculator for India: add or remove 5%, 12%, 18%, or 28% GST. See taxable value, tax, and total in ₹ — e.g. ₹1,000 + 18% = ₹1,180.",
+    desc: "Free GST calculator for India: add or remove 5%, 18% or 40% GST. See taxable value, tax, and total in ₹ — e.g. ₹1,000 + 18% = ₹1,180.",
     card: "GST calculator",
     cardDesc: "Add/remove GST at common India rates.",
     body: `
@@ -1592,7 +1608,7 @@ document.getElementById('go').onclick=()=>{
 <div class="tool-panel" data-share-calc data-copy-summary>
   <label for="amt">Amount (₹)</label><input id="amt" type="number" min="0" step="0.01" value="1000" />
   <label for="rate">GST rate (%)</label>
-  <select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+  <select id="rate"><option value="3">3% (gold, silver)</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option><option value="12">12% (old rate)</option><option value="28">28% (old rate)</option></select>
   <fieldset class="row" style="border:none;padding:0;margin:12px 0">
     <label><input type="radio" name="mode" value="ex" checked /> Amount excludes GST</label>
     <label><input type="radio" name="mode" value="in" /> Amount includes GST</label>
@@ -2060,7 +2076,7 @@ const guides = [
     path: "/guides/gst-inclusive-vs-exclusive.html",
     file: "guides/gst-inclusive-vs-exclusive.html",
     title: "Inclusive vs Exclusive GST — Calculation Formulas",
-    desc: "How to add GST to a base amount and how to back-calculate GST from an inclusive price at 5%, 12%, 18%, and 28%.",
+    desc: "How to add GST to a base amount and how to back-calculate GST from an inclusive price at 5%, 18% and 40%.",
     body: `<h1>Inclusive vs exclusive GST formulas</h1>${ad}
 <p><strong>Exclusive (add GST):</strong> GST = amount × rate; total = amount + GST. Example: ₹1,000 at 18% → GST ₹180, total ₹1,180.</p>
 <p><strong>Inclusive (remove GST):</strong> base = total ÷ (1 + rate); GST = total − base. Example: ₹1,180 including 18% → base ₹1,000, GST ₹180.</p>
@@ -2213,12 +2229,15 @@ function localizedMetaDescription(dict, desc, opts) {
   return hit || desc;
 }
 
-function writeLocaleCopies(englishPath, title, desc, main, breadcrumb, opts = {}) {
+function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sharedOpts = {}) {
   if (process.env.SKIP_LOCALES === "1") return;
   for (const code of PREFIX_LOCALES) {
     const meta = localeMeta(code);
     const urlPath = localePath(code, englishPath);
     const dict = dictFor(code);
+    const gated = sharedOpts.gate?.(dict);
+    const main = gated ? gated.main : sharedMain;
+    const opts = gated ? { ...sharedOpts, ...gated.opts } : sharedOpts;
     const titleHit = dict.get(titleKey(title)) || dict.get(title);
     const locTitle = titleHit || titleKey(title);
     // No translated title means the copy is mostly English: an indexable duplicate of the English page.
@@ -2423,8 +2442,37 @@ for (const code of PREFIX_LOCALES) {
   write(`assets/tools-search-${code}.json`, `${JSON.stringify(buildSearchIndex(code))}\n`);
 }
 
+function hasUntranslatedText(html, dict) {
+  // Whole lower-case words only: file names, codes and place names are the same in every language.
+  const words = extractTextStrings(`<p>${html}</p>`)
+    .filter((s) => !dict.has(s))
+    .map((s) => (s.match(/(?<![^\s("“])[a-z]{3,}(?![^\s,.;:!?)"”])/g) || []).length);
+  return words.some((n) => n >= 3) || words.filter((n) => n > 0).length >= 2;
+}
+
+/** Drops sections, FAQs and the direct answer that are not fully translated, so a copy never mixes in English. */
+function translatedOnly(seo, dict) {
+  const sections = (seo.sections || []).filter((x) => dict.has(x.h2) && !hasUntranslatedText(renderSeoHtml({ sections: [x], related: [] }), dict));
+  const faqs = (seo.faqs || []).filter((f) => !hasUntranslatedText(`<b>${f.q}</b><i>${f.a}</i>`, dict));
+  const answerOk = !seo.directAnswer || !hasUntranslatedText(seo.directAnswer, dict);
+  if (answerOk && sections.length === (seo.sections || []).length && faqs.length === (seo.faqs || []).length) return seo;
+  return { ...seo, sections, faqs, directAnswer: answerOk ? seo.directAnswer : undefined };
+}
+
+/** Page body and options for one locale, or null when everything is translated and the shared ones will do. */
+function gatedLocaleParts(file, entity, dict) {
+  if (!pageSeo[file] || translatedOnly(pageSeo[file], dict) === pageSeo[file]) return null;
+  gateDict = dict;
+  try {
+    return { main: fullMain(file, entity), opts: pageOpts(file, entity) };
+  } finally {
+    gateDict = null;
+  }
+}
+
 function resolveSeo(file, toolOrGuide) {
   let seo = pageSeo[file] ? { ...pageSeo[file] } : null;
+  if (seo && gateDict) seo = translatedOnly(seo, gateDict);
   if (!seo && toolOrGuide?.card) seo = fallbackToolSeo(toolOrGuide);
   if (!seo && toolOrGuide?.title) seo = fallbackGuideSeo(toolOrGuide);
   if (!seo) return null;
@@ -2531,6 +2579,7 @@ for (const t of tools) {
     noindex: true,
     noindexFor: (code) => !indexable || !shouldIndexLocaleToolPage(code),
     noAds: true,
+    gate: (dict) => gatedLocaleParts(t.file, t, dict),
   });
 }
 
@@ -2713,7 +2762,7 @@ for (const g of guides) {
   opts.pagePath = canonical;
   write(g.file, redirectPage(canonical));
   write(`${g.file.replace(/\.html$/, "")}/index.html`, page(canonical, gTitle, gDesc, main, bc, opts));
-  writeLocaleCopies(canonical, gTitle, gDesc, main, bc, opts);
+  writeLocaleCopies(canonical, gTitle, gDesc, main, bc, { ...opts, gate: (dict) => gatedLocaleParts(g.file, g, dict) });
 }
 
 const micrositeUrls = [];

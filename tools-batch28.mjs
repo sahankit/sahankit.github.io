@@ -100,7 +100,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  let s='v=DMARC1; p='+document.getElementById('pol').value+'; pct='+document.getElementById('pct').value;
+  let s='v=DMARC1; p='+document.getElementById('pol').value+'; pct='+Math.min(100,Math.max(1,Math.round(+document.getElementById('pct').value)||100));
   const rua=document.getElementById('rua').value.trim();
   if(rua) s+='; rua=mailto:'+rua;
   document.getElementById('out').textContent=s;
@@ -123,8 +123,10 @@ document.getElementById('go').click();
 <textarea id="out" rows="5" readonly></textarea>
 </div>
 <script>
+// Split a single camelCase or PascalCase name into words; keep accented and non-Latin letters.
+const parts=s=>(/\\s/.test(s)?s:s.replace(/([\\p{Ll}\\p{N}])(\\p{Lu})/gu,'$1 $2').replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu,'$1 $2')).replace(/[^\\p{L}\\p{M}\\p{N}\\s_-]/gu,' ');
 document.getElementById('go').onclick=()=>{
-  const s=document.getElementById('text').value.trim().replace(/[^\\w\\s-]/g,' ').split(/[\\s_-]+/).filter(Boolean).map(w=>w.toLowerCase()).join('_');
+  const s=parts(document.getElementById('text').value.trim()).split(/[\\s_-]+/).filter(Boolean).map(w=>w.toLowerCase()).join('_');
   document.getElementById('out').value=s;
 };
 </script>`,
@@ -144,8 +146,10 @@ document.getElementById('go').onclick=()=>{
 <textarea id="out" rows="5" readonly></textarea>
 </div>
 <script>
+// Split a single camelCase or PascalCase name into words; keep accented and non-Latin letters.
+const parts=s=>(/\\s/.test(s)?s:s.replace(/([\\p{Ll}\\p{N}])(\\p{Lu})/gu,'$1 $2').replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu,'$1 $2')).replace(/[^\\p{L}\\p{M}\\p{N}\\s_-]/gu,' ');
 document.getElementById('go').onclick=()=>{
-  const s=document.getElementById('text').value.trim().replace(/[^\\w\\s-]/g,' ').split(/[\\s_-]+/).filter(Boolean).map(w=>w.toLowerCase()).join('-');
+  const s=parts(document.getElementById('text').value.trim()).split(/[\\s_-]+/).filter(Boolean).map(w=>w.toLowerCase()).join('-');
   document.getElementById('out').value=s;
 };
 </script>`,
@@ -167,8 +171,9 @@ document.getElementById('go').onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   let c=document.getElementById('css').value;
-  c=c.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'');
-  c=c.replace(/\\s+/g,' ').replace(/\\s*([{}:;,])\\s*/g,'$1').trim();
+  // Quoted strings are kept as they are; a space before ':' is kept because it matters in selectors.
+  c=c.replace(/("(?:\\\\[^]|[^"\\\\])*"|'(?:\\\\[^]|[^'\\\\])*')|\\/\\*[^]*?\\*\\//g,(m,q)=>q||'');
+  c=c.replace(/("(?:\\\\[^]|[^"\\\\])*"|'(?:\\\\[^]|[^'\\\\])*')|\\s*([{};,])\\s*|(:)\\s+|\\s+/g,(m,q,p,k)=>q||p||k||' ').trim();
   document.getElementById('out').value=c;
 };
 </script>`,
@@ -219,7 +224,8 @@ function npv(r, inv, flows){
 document.getElementById('go').onclick=()=>{
   const inv=+document.getElementById('inv').value;
   const flows=document.getElementById('cf').value.split(',').map(x=>+x.trim()).filter(x=>!isNaN(x));
-  let lo=-0.5, hi=2, mid;
+  let lo=-0.99, hi=100, mid;
+  if(!(npv(lo,inv,flows)>0&&npv(hi,inv,flows)<0)){ document.getElementById('out').textContent='No IRR found. Check that the inflows are positive and the initial investment is above zero.'; return; }
   for(let i=0;i<80;i++){
     mid=(lo+hi)/2;
     if(npv(mid,inv,flows)>0) lo=mid; else hi=mid;
@@ -247,6 +253,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const y=(+document.getElementById('rent').value/+document.getElementById('price').value)*100;
+  if(!isFinite(y)){ document.getElementById('out').textContent='Enter a property price.'; return; }
   document.getElementById('out').textContent='Gross rental yield: '+y.toFixed(2)+'% (before expenses).';
 };
 document.getElementById('go').click();
@@ -300,6 +307,7 @@ document.getElementById('go').onclick=()=>{
   const P=+document.getElementById('p').value;
   const r=+document.getElementById('rate').value/100/12;
   const n=+document.getElementById('yr').value*12;
+  if(!(P>0)||!(n>0)){ document.getElementById('out').textContent='Enter a loan amount and term.'; return; }
   const m=r? P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1): P/n;
   document.getElementById('out').textContent='Monthly P&I: $'+m.toFixed(2)+' (excludes tax, insurance, HOA).';
 };
@@ -356,9 +364,10 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const L=+document.getElementById('len').value, s=+document.getElementById('space').value;
+  if(!(L>0)||!(s>0)){ document.getElementById('out').textContent='Enter a fence length and post spacing.'; return; }
   const posts=Math.ceil(L/s)+1;
   const sections=posts-1;
-  document.getElementById('out').textContent=posts+' posts · '+sections+' sections (8 ft panels assumed between posts).';
+  document.getElementById('out').textContent=posts+' posts · '+sections+' sections ('+s+' ft maximum between posts).';
 };
 document.getElementById('go').click();
 </script>`,
@@ -384,7 +393,8 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const sq=+document.getElementById('sq').value*(1+(+document.getElementById('gap').value/100));
   const cov=(+document.getElementById('w').value/12)*(+document.getElementById('len').value);
-  document.getElementById('out').textContent='About '+Math.ceil(sq/cov)+' boards ('+document.getElementById('len').value+' ft lengths).';
+  if(!(cov>0)){ document.getElementById('out').textContent='Enter a board width and length.'; return; }
+  document.getElementById('out').textContent='About '+Math.ceil(sq/cov-1e-9)+' boards ('+document.getElementById('len').value+' ft lengths).';
 };
 document.getElementById('go').click();
 </script>`,
@@ -408,6 +418,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const total=+document.getElementById('rise').value;
   const n=Math.round(total/+document.getElementById('r').value);
+  if(!(n>=1&&isFinite(n))){ document.getElementById('out').textContent='Enter a total rise and riser height.'; return; }
   const actual=total/n;
   document.getElementById('out').textContent=n+' risers · actual riser height '+actual.toFixed(2)+' in · '+ (n-1)+' treads (typical).';
 };
@@ -456,7 +467,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const sheets=Math.ceil((+document.getElementById('sq').value*(1+(+document.getElementById('w').value/100)))/32);
+  const sheets=Math.ceil((+document.getElementById('sq').value*(1+(+document.getElementById('w').value/100)))/32-1e-9);
   document.getElementById('out').textContent='About '+sheets+' sheets of 4×8 (32 sq ft each).';
 };
 document.getElementById('go').click();
@@ -552,7 +563,8 @@ nm.oninput();
 <script>
 document.getElementById('go').onclick=()=>{
   const p=+document.getElementById('p').value, e=+document.getElementById('moe').value, z=+document.getElementById('z').value;
-  const n=Math.ceil(z*z*p*(1-p)/(e*e));
+  if(!(p>0&&p<1)||!(e>0&&e<1)||!(z>0)){ document.getElementById('out').textContent='Enter the proportion and margin of error as decimals between 0 and 1.'; return; }
+  const n=Math.ceil(z*z*p*(1-p)/(e*e)-1e-9);
   document.getElementById('out').textContent='Minimum sample size ≈ '+n+' (simple random sample, no finite correction).';
 };
 document.getElementById('go').click();
@@ -577,7 +589,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const M=(+document.getElementById('mass').value/+document.getElementById('mw').value)/+document.getElementById('vol').value;
-  document.getElementById('out').textContent='Molarity = '+M.toFixed(4)+' M';
+  if(!(M>=0&&isFinite(M))){ document.getElementById('out').textContent='Enter mass, molar mass and volume above zero.'; return; }
+  document.getElementById('out').textContent='Molarity = '+(M>0&&M<0.001?M.toExponential(3):M.toFixed(4))+' M';
 };
 document.getElementById('go').click();
 </script>`,
@@ -601,6 +614,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const I=+document.getElementById('ma').value/1000;
+  if(!(I>0)||!(+document.getElementById('vs').value>+document.getElementById('vf').value)){ document.getElementById('out').textContent='Supply voltage must be higher than the LED forward voltage, and current above zero.'; return; }
   const R=(+document.getElementById('vs').value-+document.getElementById('vf').value)/I;
   const P=I*I*R;
   document.getElementById('out').textContent='Resistor ≈ '+Math.round(R)+' Ω · use ≥'+(P*2).toFixed(2)+' W rated (2× headroom).';
@@ -627,6 +641,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const r1=+document.getElementById('r1').value, r2=+document.getElementById('r2').value;
+  if(!(r1+r2>0)){ document.getElementById('out').textContent='Enter resistor values above zero.'; return; }
   const vout=+document.getElementById('vin').value*r2/(r1+r2);
   document.getElementById('out').textContent='Vout = '+vout.toFixed(4)+' V';
 };
@@ -701,8 +716,8 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const min=(+document.getElementById('h').value*60)+(+document.getElementById('m').value);
   const pace=min/+document.getElementById('dist').value;
-  const pm=Math.floor(pace);
-  const ps=Math.round((pace-pm)*60);
+  if(!(pace>0&&isFinite(pace))){ document.getElementById('out').textContent='Enter a finish time and distance.'; return; }
+  const sec=Math.round(pace*60), pm=Math.floor(sec/60), ps=sec%60;
   document.getElementById('out').textContent='Pace: '+pm+':'+String(ps).padStart(2,'0')+' min/mile ('+pace.toFixed(2)+' min/mi).';
 };
 document.getElementById('go').click();
@@ -724,7 +739,9 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const max=220-(+document.getElementById('age').value);
+  const age=+document.getElementById('age').value;
+  if(!(age>0&&age<=120)){ document.getElementById('out').textContent='Enter an age.'; return; }
+  const max=220-age;
   const z=(lo,hi,p)=>Math.round(max*lo)+'–'+Math.round(max*hi)+' bpm ('+p+'%)';
   document.getElementById('out').textContent='Est. max HR: '+max+' bpm\\nZone 1 (easy): '+z(0.5,0.6,'50–60')+'\\nZone 2 (aerobic): '+z(0.6,0.7,'60–70')+'\\nZone 3 (tempo): '+z(0.7,0.8,'70–80')+'\\nZone 4 (hard): '+z(0.8,0.9,'80–90');
 };

@@ -577,7 +577,8 @@
       panel.insertBefore(bar, board);
     } else {
       const primary = panel.querySelector("button.primary");
-      panel.insertBefore(bar, primary || panel.firstChild);
+      const before = primary && primary.parentNode === panel ? primary : panel.firstChild;
+      panel.insertBefore(bar, before);
     }
   });
 

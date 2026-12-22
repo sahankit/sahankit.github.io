@@ -594,7 +594,7 @@ export const pageSeo = {
   "gst-calculator.html": {
     metaTitle: "GST Calculator India — Add or Remove GST Online (Free)",
     metaDescription:
-      "Free GST calculator for India: add or remove 5%, 12%, 18%, or 28% GST. See taxable value, tax, and total in ₹ — e.g. ₹1,000 + 18% = ₹1,180.",
+      "Free GST calculator for India: add or remove 5%, 18% or 40% GST. See taxable value, tax, and total in ₹ — e.g. ₹1,000 + 18% = ₹1,180.",
     keywords:
       "GST calculator India, add GST to amount, remove GST from inclusive price, 18 percent GST calculator, CGST SGST split",
     directAnswer:
@@ -614,20 +614,20 @@ export const pageSeo = {
       },
       {
         h2: "Common GST rates on ₹1,000 exclusive",
-        paragraphs: ["These are the four widely used goods/services slabs. Confirm the live rate for your HSN/SAC before invoicing."],
+        paragraphs: ["Since 22 September 2025 the main rates are 5% and 18%, with 40% for luxury and harmful goods. The 12% and 28% rates ended for most items on that date and stay in the list for older invoices. Confirm the rate for your HSN or SAC code before invoicing."],
         table: {
           headers: ["Rate", "GST on ₹1,000", "Invoice total", "CGST + SGST (intra-state)", "Typical use"],
           rows: [
-            ["5%", "₹50", "₹1,050", "₹25 + ₹25", "Essential goods, some food"],
-            ["12%", "₹120", "₹1,120", "₹60 + ₹60", "Processed food, some services"],
+            ["3%", "₹30", "₹1,030", "₹15 + ₹15", "Gold and silver"],
+            ["5%", "₹50", "₹1,050", "₹25 + ₹25", "Packaged food, medicines, clothes up to ₹2,500"],
             ["18%", "₹180", "₹1,180", "₹90 + ₹90", "Most services and goods"],
-            ["28%", "₹280", "₹1,280", "₹140 + ₹140", "Luxury / sin goods (plus cess if any)"],
+            ["40%", "₹400", "₹1,400", "₹200 + ₹200", "Large cars, soft drinks, pan masala"],
           ],
         },
       },
     ],
     faqs: [
-      { q: "Which GST rates are supported?", a: "Quick presets for 5%, 12%, 18%, and 28%—common slab rates in India." },
+      { q: "Which GST rates are supported?", a: "3%, 5%, 18% and 40%, which are in use now, plus the old 12% and 28% rates for invoices from before 22 September 2025." },
       { q: "How do I remove GST from an inclusive price?", a: "Open the GST inclusive calculator or reverse GST calculator for the same rate presets." },
       { q: "Is this for filing returns?", a: "No. Use official GST portals and your CA for compliance; this is a quick math helper." },
       { q: "Does this validate my GSTIN?", a: "No. Use the GSTIN format checker for pattern validation only." },

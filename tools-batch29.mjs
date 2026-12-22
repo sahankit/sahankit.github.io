@@ -71,7 +71,7 @@ ${AI_SCRIPT}
 document.getElementById('ai-hint').innerHTML=ChromeAi.hintHtml;
 document.getElementById('go').onclick=async()=>{
   const topic=document.getElementById('topic').value.trim();
-  const prompt='Write exactly one SEO meta description for a web page. Maximum 155 characters. No quotes. Topic:\\n'+topic;
+  const prompt=topic&&'Write exactly one SEO meta description for a web page. Maximum 155 characters. No quotes. Topic:\\n'+topic;
   await ChromeAi.runWriter({
     prompt,
     context:'SEO meta description for thetoolhq.com style utility pages',
@@ -111,7 +111,7 @@ ${AI_SCRIPT}
 document.getElementById('ai-hint').innerHTML=ChromeAi.hintHtml;
 document.getElementById('go').onclick=()=>{
   const brief=document.getElementById('brief').value.trim();
-  const prompt='Write a complete email (Subject line first, then body) for this request:\\n'+brief;
+  const prompt=brief&&'Write a complete email (Subject line first, then body) for this request:\\n'+brief;
   ChromeAi.runWriter({
     prompt,
     context:document.getElementById('ctx').value.trim()||'Professional email',
@@ -346,7 +346,8 @@ ${AI_SCRIPT}
 document.getElementById('ai-hint').innerHTML=ChromeAi.hintHtml;
 document.getElementById('go').onclick=()=>{
   const platform=document.getElementById('platform').value;
-  const prompt='Write one '+platform+' post (no hashtag spam, max 280 chars if Twitter). Announcement:\\n'+document.getElementById('brief').value;
+  const brief=document.getElementById('brief').value.trim();
+  const prompt=brief&&'Write one '+platform+' post (no hashtag spam, max 280 chars if Twitter). Announcement:\\n'+brief;
   ChromeAi.runWriter({ prompt, tone:'casual', length:'short', statusEl:document.getElementById('status'), outEl:document.getElementById('out') });
 };
 </script>`,

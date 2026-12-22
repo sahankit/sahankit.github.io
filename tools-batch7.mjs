@@ -75,10 +75,10 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const q=new URLSearchParams();
-  if(document.getElementById('sub').value) q.set('subject',document.getElementById('sub').value);
-  if(document.getElementById('body').value) q.set('body',document.getElementById('body').value);
-  const s=q.toString();
+  const q=[], enc=s=>encodeURIComponent(s.replace(/\\r?\\n/g,'\\r\\n'));
+  if(document.getElementById('sub').value) q.push('subject='+enc(document.getElementById('sub').value));
+  if(document.getElementById('body').value) q.push('body='+enc(document.getElementById('body').value));
+  const s=q.join('&');
   document.getElementById('out').value='mailto:'+document.getElementById('to').value.trim()+(s?'?'+s:'');
 };
 document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(document.getElementById('out').value);
@@ -102,19 +102,19 @@ document.getElementById('go').click();
 </div>
 <script>
 function parseIp(s){
-  const p=s.split('.').map(Number);
-  if(p.length!==4||p.some(x=>x<0||x>255)) throw new Error('Invalid IPv4');
+  const p=s.split('.').map(x=>/^\\d+$/.test(x)?Number(x):NaN);
+  if(p.length!==4||p.some(x=>!(x<=255))) throw new Error('Invalid IPv4');
   return ((p[0]<<24)>>>0)+((p[1]<<16)>>>0)+((p[2]<<8)>>>0)+p[3];
 }
 function ipStr(n){ return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); }
 document.getElementById('go').onclick=()=>{
   try{
     const [ip,prefix]=document.getElementById('cidr').value.split('/');
-    const p=Number(prefix);
-    if(p<0||p>32) throw new Error('Prefix must be 0–32');
+    const p=/^\\s*\\d+\\s*$/.test(prefix||'')?Number(prefix):NaN;
+    if(!(p<=32)) throw new Error('Prefix must be 0–32');
     const mask=p===0?0:(0xffffffff<<(32-p))>>>0;
     const base=parseIp(ip.trim())&mask;
-    const hosts=Math.max(0,2**(32-p)-2);
+    const hosts=p>=31?2**(32-p):2**(32-p)-2;
     document.getElementById('out').textContent='Network: '+ipStr(base)+'/'+p+'\\nMask: '+ipStr(mask)+'\\nUsable hosts (approx): '+hosts;
   }catch(e){ document.getElementById('out').textContent=e.message; }
 };
@@ -147,16 +147,15 @@ function perm(s){
   if(s.includes('x')) v+=1;
   return v;
 }
-function tri(s){ return (perm(s.slice(0,3))<<6)|(perm(s.slice(3,6))<<3)|perm(s.slice(6,9)); }
 document.getElementById('toRwx').onclick=()=>{
   const n=document.getElementById('num').value.padStart(3,'0').slice(-3);
   const map=d=>['---','--x','-w-','-wx','r--','r-x','rw-','rwx'][d]||'---';
   document.getElementById('rwx').value=map(+n[0])+map(+n[1])+map(+n[2]);
 };
 document.getElementById('toNum').onclick=()=>{
-  const s=document.getElementById('rwx').value.padEnd(9,'-').slice(0,9);
-  const v=tri(s.slice(0,3))+tri(s.slice(3,6))+tri(s.slice(6,9));
-  document.getElementById('num').value=String(v);
+  const s=document.getElementById('rwx').value.trim().replace(/^.(?=.{9}$)/,'').padEnd(9,'-').slice(0,9);
+  const v=''+perm(s.slice(0,3))+perm(s.slice(3,6))+perm(s.slice(6,9));
+  document.getElementById('num').value=v;
 };
 document.getElementById('toRwx').click();
 </script>`,
@@ -215,7 +214,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   let wSum=0, wx=0;
   for(const line of document.getElementById('rows').value.split(/\\n/)){
-    const [s,w]=line.trim().split(/\\s+/).map(Number);
+    const [s,w]=line.trim().split(/[\\s,%]+/).map(Number);
     if(!Number.isFinite(s)||!Number.isFinite(w)) continue;
     wx+=s*w; wSum+=w;
   }
@@ -273,8 +272,13 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const t=document.getElementById('text').value.trim();
   const words=(t.match(/\\S+/g)||[]).length;
-  const sentences=(t.match(/[.!?]+/g)||[]).length||1;
-  const syll=Math.max(1,Math.round(words*1.4));
+  if(!words){ document.getElementById('out').textContent='Enter some text'; return; }
+  const sentences=(t.match(/[.!?]+(?=["')\\]’”]*(?:\\s|$))/g)||[]).length||1;
+  let syll=0;
+  for(const w of t.match(/\\S+/g)){
+    const x=w.toLowerCase().replace(/[^a-z]/g,'').replace(/(?:[^laeiouyszxhcg]es|[^dtaeiouy]ed|[^laeiouy]e|[aeiouy]le)$/,m=>m[0]);
+    syll+=Math.max(1,(x.match(/[aeiouy]+/g)||[]).length);
+  }
   const score=206.835-1.015*(words/sentences)-84.6*(syll/words);
   document.getElementById('out').textContent='Score: '+score.toFixed(1)+' (approx syllables) · '+words+' words';
 };
@@ -298,7 +302,8 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const s=document.getElementById('text').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const s=document.getElementById('text').value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').normalize('NFC').replace(/[^\\p{L}\\p{M}\\p{N}]/gu,'');
+  if(!s){ document.getElementById('out').textContent='Enter some text'; document.getElementById('out').className='error'; return; }
   const ok=s===[...s].reverse().join('');
   document.getElementById('out').textContent=ok?'Palindrome!':'Not a palindrome';
   document.getElementById('out').className=ok?'ok':'error';
@@ -323,9 +328,9 @@ document.getElementById('go').click();
   <p id="out" class="ok"></p>
 </div>
 <script>
-const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').split('').sort().join('');
+const norm=s=>[...s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').normalize('NFC').replace(/[^\\p{L}\\p{M}\\p{N}]/gu,'')].sort().join('');
 document.getElementById('go').onclick=()=>{
-  const ok=norm(document.getElementById('a').value)===norm(document.getElementById('b').value);
+  const x=norm(document.getElementById('a').value), ok=x!==''&&x===norm(document.getElementById('b').value);
   document.getElementById('out').textContent=ok?'Anagram!':'Not an anagram';
   document.getElementById('out').className=ok?'ok':'error';
 };
@@ -388,6 +393,7 @@ function emi(P,r,n){
 document.getElementById('go').onclick=()=>{
   const e1=emi(+document.getElementById('p1').value,+document.getElementById('r1').value,+document.getElementById('n1').value);
   const e2=emi(+document.getElementById('p2').value,+document.getElementById('r2').value,+document.getElementById('n2').value);
+  if(!Number.isFinite(e1)||!Number.isFinite(e2)){ document.getElementById('out').textContent='Enter at least 1 month for both loans.'; return; }
   document.getElementById('out').textContent='EMI A: ₹'+Math.round(e1).toLocaleString('en-IN')+' · EMI B: ₹'+Math.round(e2).toLocaleString('en-IN')+' · Diff ₹'+Math.round(Math.abs(e1-e2)).toLocaleString('en-IN');
 };
 document.getElementById('go').click();
@@ -414,8 +420,9 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   let bal=+document.getElementById('p').value;
   const r=+document.getElementById('r').value/100/12, n=+document.getElementById('n').value;
-  const i=r||0.0001;
-  const pay=bal*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);
+  const i=r;
+  if(!(bal>0)||!(n>=1)||!(r>=0)){ document.getElementById('table').textContent='Enter a principal, a rate of 0 or more and at least 1 month.'; return; }
+  const pay=i?bal*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1):bal/n;
   let html='<table><tr><th>#</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>';
   for(let m=1;m<=Math.min(12,n);m++){
     const intr=bal*i, pr=pay-intr; bal-=pr;

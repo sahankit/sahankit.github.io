@@ -68,16 +68,16 @@ document.getElementById('go').onclick=function(){
   const price=Number(document.getElementById('price').value);
   const dp=Number(document.getElementById('downpct').value)/100;
   const down=price*dp;
-  let loan=price-down;
-  loan+=loan*0.0175;
+  const base=price-down;
+  const loan=base*1.0175;
   const apr=Number(document.getElementById('rate').value)/100;
   const yrs=Number(document.getElementById('yr').value);
   const mip=Number(document.getElementById('mip').value)/100;
   const n=yrs*12;
   const pi=pmt(loan,apr/12,n);
-  const mipMo=loan*mip/12;
+  const mipMo=base*mip/12;
   const tot=pi+mipMo;
-  document.getElementById('out').textContent='Payment about $'+(tot).toFixed(2)+'/mo (P&I $'+pi.toFixed(2)+' + MIP $'+mipMo.toFixed(2)+') · base loan $'+loan.toFixed(0);
+  document.getElementById('out').textContent='Payment about $'+(tot).toFixed(2)+'/mo (P&I $'+pi.toFixed(2)+' + MIP $'+mipMo.toFixed(2)+') · base loan $'+base.toFixed(0)+' · with upfront MIP $'+loan.toFixed(0);
   ${done}
 };
 </script>`,
@@ -138,6 +138,8 @@ document.getElementById('go').onclick=function(){
   const down=Number(document.getElementById('down').value)||0;
   const loan=price-down;
   const ltv0=loan/price*100;
+  if(!(price>0)){ document.getElementById('out').textContent='Enter a home price.'; return; }
+  if(ltv0<=80){ document.getElementById('out').textContent='No PMI expected · start LTV '+Math.max(0,ltv0).toFixed(1)+'% (80% or less)'; return; }
   const pmiRate=Number(document.getElementById('pmi').value)/100;
   const pmiMo=loan*pmiRate/12;
   const target=price*0.8;
@@ -300,26 +302,23 @@ function sim(orderFn){
   }).filter(function(x){return x.b>0;});
   var extra=Number(document.getElementById('extra').value)||0;
   if(!list.length) return null;
-  var mo=0, paid=0;
-  while(list.some(function(d){return d.b>0.01;})&&mo<600){
-    list.forEach(function(d){ if(d.b<=0) return;
-      var int=d.b*d.r; var pr=Math.min(d.b,Math.max(d.m-int,0)); d.b-=pr; paid+=pr+int;
-    });
-    list=list.filter(function(d){return d.b>0.01;});
-    if(!list.length) break;
+  var mo=0, paid=0, budget=Math.max(0,extra);
+  list.forEach(function(d){ budget+=d.m; });
+  while(list.length&&mo<600){
+    var left=budget;
+    list.forEach(function(d){ d.b+=d.b*d.r; var u=Math.min(d.m,d.b); d.b-=u; left-=u; paid+=u; });
     list.sort(orderFn);
-    var target=list[0];
-    var pay=extra;
-    while(pay>0&&target&&target.b>0){
-      var u=Math.min(pay,target.b); target.b-=u; pay-=u; paid+=u;
-    }
+    list.forEach(function(d){ var u=Math.min(left,d.b); d.b-=u; left-=u; paid+=u; });
+    list=list.filter(function(d){ return d.b>0.005; });
     mo++;
   }
+  if(list.length) return {stuck:true};
   return {mo:mo,paid:paid};
 }
 document.getElementById('go').onclick=function(){
   var r=sim(function(a,b){return a.b-b.b;});
   if(!r){ document.getElementById('out').textContent='Add debts with balances.'; return; }
+  if(r.stuck){ document.getElementById('out').textContent='Not paid off within 50 years. The payments must be higher than the monthly interest.'; return; }
   document.getElementById('out').textContent='Debt-free in about '+r.mo+' months · total paid $'+r.paid.toFixed(0)+' (snowball order)';
   ${done}
 };
@@ -356,18 +355,17 @@ document.getElementById('go').onclick=function(){
   }).filter(function(x){return x.b>0;});
   var extra=Number(document.getElementById('extra').value)||0;
   if(!list.length){ document.getElementById('out').textContent='Add debts.'; return; }
-  var mo=0, paid=0;
-  while(list.some(function(d){return d.b>0.01;})&&mo<600){
-    list.forEach(function(d){ if(d.b<=0) return;
-      var int=d.b*d.r; var pr=Math.min(d.b,Math.max(d.m-int,0)); d.b-=pr; paid+=pr+int;
-    });
-    list=list.filter(function(d){return d.b>0.01;});
-    if(!list.length) break;
+  var mo=0, paid=0, budget=Math.max(0,extra);
+  list.forEach(function(d){ budget+=d.m; });
+  while(list.length&&mo<600){
+    var left=budget;
+    list.forEach(function(d){ d.b+=d.b*d.r; var u=Math.min(d.m,d.b); d.b-=u; left-=u; paid+=u; });
     list.sort(function(a,b){return b.a-a.a;});
-    var target=list[0], pay=extra;
-    while(pay>0&&target&&target.b>0){ var u=Math.min(pay,target.b); target.b-=u; pay-=u; paid+=u; }
+    list.forEach(function(d){ var u=Math.min(left,d.b); d.b-=u; left-=u; paid+=u; });
+    list=list.filter(function(d){ return d.b>0.005; });
     mo++;
   }
+  if(list.length){ document.getElementById('out').textContent='Not paid off within 50 years. The payments must be higher than the monthly interest.'; return; }
   document.getElementById('out').textContent='Debt-free in about '+mo+' months · total paid $'+paid.toFixed(0)+' (avalanche)';
   ${done}
 };
@@ -390,14 +388,15 @@ document.getElementById('go').onclick=function(){
 <label for="down">Due at signing ($)</label><input id="down" type="number" value="2500" />
 <button type="button" class="primary" id="go">Calculate lease</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Depreciation charge = (cap cost − residual) ÷ months. Finance charge = (cap cost + residual) × money factor. APR ≈ money factor × 2400.</p>
+<p class="tool-hint">Due at signing is treated as a cap cost reduction. Depreciation charge = (cap cost − residual) ÷ months. Finance charge = (cap cost + residual) × money factor. APR ≈ money factor × 2400.</p>
 </div>
 <script>
 document.getElementById('go').onclick=function(){
-  const cap=Number(document.getElementById('msrp').value);
+  const cap=Number(document.getElementById('msrp').value)-(Number(document.getElementById('down').value)||0);
   const res=Number(document.getElementById('res').value);
   const mf=Number(document.getElementById('mf').value);
   const mo=Number(document.getElementById('mo').value);
+  if(!(mo>0)){ document.getElementById('out').textContent='Enter the lease term in months.'; return; }
   const depr=(cap-res)/mo;
   const fin=(cap+res)*mf;
   const pay=depr+fin;
@@ -482,28 +481,27 @@ $('go').click();
 <label for="lt">Long-term gain ($)</label><input id="lt" type="number" value="15000" />
 <button type="button" class="primary" id="go">Estimate tax</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Long-term rates 0%, 15%, or 20% for singles use approximate thresholds $47,025 and $518,900 taxable income (2024). Short-term gains taxed as ordinary income (simplified 22% shown if not computed with brackets).</p>
+<p class="tool-hint">Tax year 2026, single filer. Long-term gains are stacked on top of ordinary income: 0% up to $49,450 of taxable income, 15% up to $545,500, then 20%. Short-term gains use the ordinary brackets.</p>
 </div>
 <script>
 function ordTax(t){
-  var b=[[11600,0.1],[47150,0.12],[100525,0.22],[191950,0.24],[243725,0.32],[609350,0.35],[Infinity,0.37]];
+  var b=[[12400,0.1],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]];
   var tax=0, prev=0;
   for(var i=0;i<b.length;i++){ var lim=b[i][0], rate=b[i][1]; if(t<=prev) break; var band=Math.min(t,lim)-prev; if(band>0) tax+=band*rate; prev=lim; }
   return tax;
 }
-function ltRate(income){
-  if(income<=47025) return 0;
-  if(income<=518900) return 0.15;
-  return 0.2;
-}
+function ltCum(t){ return Math.max(0,Math.min(t,545500)-49450)*0.15+Math.max(0,t-545500)*0.2; }
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('income').value);
-  const st=Number(document.getElementById('st').value)||0;
-  const lt=Number(document.getElementById('lt').value)||0;
+  let st=Number(document.getElementById('st').value)||0;
+  let lt=Number(document.getElementById('lt').value)||0;
+  if(st*lt<0){ const net=st+lt; if((st>0)===(net>0)){ st=net; lt=0; }else{ lt=net; st=0; } }
+  st=Math.max(0,st); lt=Math.max(0,lt);
   const stTax=ordTax(inc+st)-ordTax(inc);
-  const ltTax=lt*ltRate(inc);
+  const ord=Math.max(0,inc+st);
+  const ltTax=lt>0?ltCum(ord+lt)-ltCum(ord):0;
   const tot=stTax+ltTax;
-  document.getElementById('out').textContent='Gain tax about $'+tot.toFixed(0)+' (short $'+stTax.toFixed(0)+' · long $'+ltTax.toFixed(0)+' at '+(ltRate(inc)*100)+'%)';
+  document.getElementById('out').textContent='Gain tax about $'+tot.toFixed(0)+' (short $'+stTax.toFixed(0)+' · long $'+ltTax.toFixed(0)+' at '+(lt>0?ltTax/lt*100:0).toFixed(1)+'% average)';
   ${done}
 };
 </script>`,
@@ -559,11 +557,12 @@ document.getElementById('go').onclick=function(){
   const v=Number(document.getElementById('value').value);
   const m=Number(document.getElementById('mort').value)||0;
   const max=Number(document.getElementById('maxltv').value)/100;
+  if(!(v>0)){ document.getElementById('out').textContent='Enter a home value.'; return; }
   const eq=v-m;
   const ltv=m/v*100;
   const maxLoan=v*max;
   const borrow=Math.max(0,maxLoan-m);
-  document.getElementById('out').textContent='Equity $'+eq.toLocaleString('en-US')+' · LTV '+ltv.toFixed(1)+'% · borrowable about $'+borrow.toLocaleString('en-US')+' at '+ (max*100)+'% LTV';
+  document.getElementById('out').textContent='Equity $'+eq.toLocaleString('en-US')+' · LTV '+ltv.toFixed(1)+'% · borrowable about $'+borrow.toLocaleString('en-US')+' at '+ Number((max*100).toFixed(2))+'% LTV';
   ${done}
 };
 </script>`,
@@ -612,15 +611,15 @@ document.getElementById('go').onclick=function(){
 <label for="bal">Prior Dec 31 account balance ($)</label><input id="bal" type="number" value="480000" />
 <button type="button" class="primary" id="go">Calculate RMD</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Divisors from the IRS Uniform Lifetime Table (simplified). RMDs generally start at age 73.</p>
+<p class="tool-hint">Divisors from the IRS Uniform Lifetime Table. RMDs generally start at age 73.</p>
 </div>
 <script>
-var div={73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4};
+var div={73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4,101:6.0,102:5.6,103:5.2,104:4.9,105:4.6,106:4.3,107:4.1,108:3.9,109:3.7,110:3.5,111:3.4,112:3.3,113:3.1,114:3.0,115:2.9,116:2.8,117:2.7,118:2.5,119:2.3,120:2.0};
 document.getElementById('go').onclick=function(){
   const age=Number(document.getElementById('age').value);
   const bal=Number(document.getElementById('bal').value);
-  if(age<73){ document.getElementById('out').textContent='RMDs generally begin at age 73 for many accounts.'; return; }
-  const d=div[Math.min(100,Math.max(73,Math.round(age)))]||10;
+  if(!(age>=73)){ document.getElementById('out').textContent='RMDs generally begin at age 73 for many accounts.'; return; }
+  const d=div[Math.min(120,Math.floor(age))];
   const rmd=bal/d;
   document.getElementById('out').textContent='RMD about $'+rmd.toFixed(0)+' this year (divisor '+d+')';
   ${done}
@@ -661,7 +660,7 @@ document.getElementById('go').onclick=function(){
       file: "eitc-calculator.html",
       category: "calculators",
       title: "EITC Calculator — Earned Income Tax Credit Estimate",
-      desc: "Rough US earned income tax credit estimate for tax year 2024 from income and number of qualifying children.",
+      desc: "Rough US earned income tax credit estimate for tax year 2026 from income and number of qualifying children.",
       card: "EITC calculator",
       cardDesc: "Earned income tax credit.",
       body: `<h1>EITC calculator</h1>${ad}
@@ -671,21 +670,21 @@ document.getElementById('go').onclick=function(){
 <select id="kids"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3+</option></select>
 <button type="button" class="primary" id="go">Estimate EITC</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Uses simplified 2024 maximum credits ($632, $4,213, $6,960, $7,830) and phase-out starts. Not IRS exact.</p>
+<p class="tool-hint">Tax year 2026, single or head of household: maximum credits $664, $4,427, $7,316 and $8,231. The IRS table can differ by a few dollars.</p>
 </div>
 <script>
-var maxC=[632,4213,6960,7830];
-var phase=[18591,49084,55768,59899];
-var range=[10330,19299,19299,21559];
+var maxC=[664,4427,7316,8231];
+var full=[8680,13020,18290,18290];
+var phase=[10860,23890,23890,23890];
+var end=[19540,51593,58629,62974];
 document.getElementById('go').onclick=function(){
   var inc=Number(document.getElementById('income').value);
   var k=Number(document.getElementById('kids').value);
   if(k>3) k=3;
   var max=maxC[k];
   var start=phase[k];
-  var cred=max;
-  if(inc>start){ cred=Math.max(0,max-(inc-start)/(range[k]||10000)*max*0.5); }
-  if(inc<1000) cred=0;
+  var cred=max*Math.min(1,Math.max(0,inc)/full[k]);
+  if(inc>start){ cred=Math.max(0,max*(end[k]-inc)/(end[k]-start)); }
   document.getElementById('out').textContent='Estimated EITC about $'+Math.round(cred).toLocaleString('en-US');
   ${done}
 };
@@ -713,9 +712,9 @@ document.getElementById('go').onclick=function(){
   const kids=Number(document.getElementById('kids').value)||0;
   const magi=Number(document.getElementById('magi').value);
   const single=Number(document.getElementById('single').value)===1;
-  var cred=kids*2000;
+  var cred=kids*2200;
   var start=single?200000:400000;
-  if(magi>start){ cred=Math.max(0,cred-(magi-start)/1000*50); }
+  if(magi>start){ cred=Math.max(0,cred-Math.ceil((magi-start)/1000)*50); }
   document.getElementById('out').textContent='Child tax credit about $'+Math.round(cred).toLocaleString('en-US')+' ('+kids+' children)';
   ${done}
 };
@@ -736,16 +735,16 @@ document.getElementById('go').onclick=function(){
 <label for="idxB">Cost of living index — city B</label><input id="idxB" type="number" step="0.1" value="128" />
 <button type="button" class="primary" id="go">Compare</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Use indexes from Numbeo or BLS-style comparisons (100 = national average). Example: Austin 100, San Francisco 128.</p>
+<p class="tool-hint">Take both indexes from the same source, because each source sets 100 differently. Example: city A 100, city B 128.</p>
 </div>
 <script>
 document.getElementById('go').onclick=function(){
   const sal=Number(document.getElementById('sal').value);
   const a=Number(document.getElementById('idxA').value);
   const b=Number(document.getElementById('idxB').value);
-  if(!(a>0)){ document.getElementById('out').textContent='Enter a city A index.'; return; }
+  if(!(a>0)||!(b>0)){ document.getElementById('out').textContent='Enter an index for both cities.'; return; }
   const equiv=sal*b/a;
-  document.getElementById('out').textContent='$'+sal.toLocaleString('en-US')+' in city A ≈ $'+equiv.toFixed(0).toLocaleString('en-US')+' in city B · moving the other way needs $'+(sal*a/b).toFixed(0);
+  document.getElementById('out').textContent='$'+sal.toLocaleString('en-US')+' in city A ≈ $'+Math.round(equiv).toLocaleString('en-US')+' in city B · moving the other way needs $'+Math.round(sal*a/b).toLocaleString('en-US');
   ${done}
 };
 </script>`,

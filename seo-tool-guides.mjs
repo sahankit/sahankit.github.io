@@ -68,7 +68,7 @@ export const validatorRefSection = {
       rows: [
         ["Length", "12 digits"],
         ["Grouping", "XXXX XXXX XXXX (spaces optional)"],
-        ["Verhoeff", "Last digit is checksum (not validated here on all builds)"],
+        ["Verhoeff", "Last digit is a checksum, which this tool checks"],
       ],
     },
   },

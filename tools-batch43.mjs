@@ -120,6 +120,7 @@ document.getElementById('go').onclick=function(){
   const loan=Number(document.getElementById('loan').value)||0;
   const apr=Number(document.getElementById('rate').value)/100;
   const n=Number(document.getElementById('yr').value)*12;
+  if(!(n>0)){ document.getElementById('out').textContent='Enter a term in years.'; return; }
   const m=pmt(loan,apr/12,n);
   document.getElementById('out').textContent='About £'+m.toFixed(2)+'/month · total interest £'+(m*n-loan).toFixed(0)+' · payments '+n;
   ${done}
@@ -494,11 +495,11 @@ document.getElementById('go').onclick=function(){
 <label for="parts">Tax household shares</label><input id="parts" type="number" min="1" step="0.5" value="1" />
 <button type="button" class="primary" id="go">Estimate tax</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Uses 2024 barème slices on income per part; credits and local rules omitted.</p>
+<p class="tool-hint">Uses the 2026 barème (2025 income) on income per part; credits and local rules omitted.</p>
 </div>
 <script>
 function frTax(perPart){
-  const b=[[11294,0],[28797,0.11],[82341,0.30],[177106,0.41],[1e15,0.45]];
+  const b=[[11600,0],[29579,0.11],[84577,0.30],[181917,0.41],[1e15,0.45]];
   let tax=0, rem=perPart, prev=0;
   for(let i=0;i<b.length;i++){
     const [cap,rte]=b[i];
@@ -533,20 +534,21 @@ document.getElementById('go').onclick=function(){
 <label for="inc">Annual gross income (€)</label><input id="inc" type="number" value="55000" />
 <button type="button" class="primary" id="go">Estimate tax</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Simplified; ignores church tax, deductions, and social contributions.</p>
+<p class="tool-hint">Uses the 2026 tariff for one person (tax class not considered); ignores church tax, deductions, and social contributions.</p>
 </div>
 <script>
 function deTax(z){
-  if(z<=11604) return 0;
-  if(z<=17005) return (z-11604)*0.14;
-  if(z<=66760) return (17005-11604)*0.14+(z-17005)*0.24;
-  if(z<=277826) return (17005-11604)*0.14+(66760-17005)*0.24+(z-66760)*0.42;
-  return (17005-11604)*0.14+(66760-17005)*0.24+(277826-66760)*0.42+(z-277826)*0.45;
+  z=Math.floor(z);
+  if(z<=12348) return 0;
+  if(z<=17799){ const y=(z-12348)/10000; return Math.floor((914.51*y+1400)*y); }
+  if(z<=69878){ const y=(z-17799)/10000; return Math.floor((173.10*y+2397)*y+1034.87); }
+  if(z<=277825) return Math.floor(0.42*z-11135.63);
+  return Math.floor(0.45*z-19470.38);
 }
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('inc').value)||0;
   const tax=deTax(inc);
-  const soli=tax>16956?tax*0.055:0;
+  const soli=tax>20350?Math.min(tax*0.055,(tax-20350)*0.119):0;
   const total=tax+soli;
   document.getElementById('out').textContent='Income tax ~€'+tax.toFixed(0)+' + solidarity €'+soli.toFixed(0)+' = €'+total.toFixed(0)+' on €'+inc.toLocaleString('de-DE');
   ${done}
@@ -566,7 +568,7 @@ document.getElementById('go').onclick=function(){
 <label for="inc">Taxable income (€ / year)</label><input id="inc" type="number" value="38000" />
 <button type="button" class="primary" id="go">Estimate IRPF</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">State scale only; autonomous community surcharge not included.</p>
+<p class="tool-hint">General scale (state plus standard regional rates) less the €5,550 personal minimum; your autonomous community may set different rates.</p>
 </div>
 <script>
 function esTax(inc){
@@ -581,8 +583,8 @@ function esTax(inc){
 }
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('inc').value)||0;
-  const tax=esTax(inc);
-  document.getElementById('out').textContent='State IRPF about €'+tax.toFixed(0)+' · net ≈ €'+(inc-tax).toFixed(0);
+  const tax=Math.max(0,esTax(inc)-esTax(5550));
+  document.getElementById('out').textContent='IRPF about €'+tax.toFixed(0)+' · net ≈ €'+(inc-tax).toFixed(0);
   ${done}
 };
 </script>`,
@@ -603,20 +605,20 @@ document.getElementById('go').onclick=function(){
 </div>
 <script>
 function ieTax(inc){
-  const cut=42000;
-  const tax=inc<=cut?inc*0.2:(cut*0.2+(inc-cut)*0.4);
+  const cut=44000; /* 2026 single person: band, €2,000 personal + €2,000 employee credit */
+  const tax=Math.max(0,(inc<=cut?inc*0.2:(cut*0.2+(inc-cut)*0.4))-4000);
   let usc=0;
-  if(inc>12012) usc+=(Math.min(inc,25760)-12012)*0.02;
-  if(inc>25760) usc+=(Math.min(inc,70044)-25760)*0.04;
+  if(inc>13000) usc+=12012*0.005+(Math.min(inc,28700)-12012)*0.02;
+  if(inc>28700) usc+=(Math.min(inc,70044)-28700)*0.03;
   if(inc>70044) usc+=(inc-70044)*0.08;
   return {tax, usc: Math.max(0,usc)};
 }
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('inc').value)||0;
   const r=ieTax(inc);
-  const prsi=inc*0.04;
+  const prsi=inc>352*52?inc*0.042375:0; /* 4.2% to September, 4.35% from October 2026 */
   const total=r.tax+r.usc+prsi;
-  document.getElementById('out').textContent='Tax €'+r.tax.toFixed(0)+' · USC €'+r.usc.toFixed(0)+' · PRSI €'+prsi.toFixed(0)+' · take home €'+(inc-total).toFixed(0);
+  document.getElementById('out').textContent='Tax €'+r.tax.toFixed(0)+' after €4,000 credits · USC €'+r.usc.toFixed(0)+' · PRSI €'+prsi.toFixed(0)+' · take home €'+(inc-total).toFixed(0);
   ${done}
 };
 </script>`,
@@ -641,6 +643,7 @@ document.getElementById('go').onclick=function(){
 function pmt(p,r,n){ return r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1); }
 document.getElementById('go').onclick=function(){
   const loan=Number(document.getElementById('loan').value)||0;
+  if(!(Number(document.getElementById('yr').value)>0)){ document.getElementById('out').textContent='Enter a term in years.'; return; }
   const m=pmt(loan,Number(document.getElementById('rate').value)/100/12,Number(document.getElementById('yr').value)*12);
   document.getElementById('out').textContent='About €'+m.toFixed(2)+'/month annuity mortgage on €'+loan.toLocaleString('de-DE');
   ${done}

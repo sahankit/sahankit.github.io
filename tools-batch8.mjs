@@ -103,8 +103,10 @@ document.getElementById('go').onclick=()=>{
   const bytes=+document.getElementById('mb').value*1e6;
   const bps=+document.getElementById('mbps').value*1e6/8;
   const sec=bytes/bps;
-  const m=Math.floor(sec/60), s=Math.round(sec%60);
-  document.getElementById('out').textContent=m+' min '+s+' sec (approx)';
+  const out=document.getElementById('out');
+  if(!(bps>0)||!(bytes>=0)){ out.textContent='Enter a speed above 0.'; return; }
+  const t=Math.round(sec), h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60;
+  out.textContent=(h?h.toLocaleString()+' hr ':'')+m+' min '+s+' sec (approx)';
 };
 document.getElementById('go').click();
 </script>`,
@@ -130,7 +132,7 @@ document.getElementById('go').click();
   <input id="out" readonly />
 </div>
 <script>
-const parts=s=>s.trim().split(/[\\s_\\-]+/).filter(Boolean).map(w=>w.toLowerCase());
+const parts=s=>(/\\s/.test(s.trim())?s:s.replace(/([\\p{Ll}\\p{N}])(\\p{Lu})/gu,'$1 $2').replace(/(\\p{Lu})(\\p{Lu}\\p{Ll})/gu,'$1 $2')).replace(/[^\\p{L}\\p{M}\\p{N}\\s_-]/gu,' ').split(/[\\s_\\-]+/).filter(Boolean).map(w=>w.toLowerCase());
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
   const p=parts(document.getElementById('text').value);
   let o='';
@@ -160,7 +162,7 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const m=new Map();
-  for(const w of document.getElementById('text').value.toLowerCase().match(/[a-z']+/g)||[]){
+  for(const w of document.getElementById('text').value.toLowerCase().replace(/’/g,"'").match(/[\\p{L}\\p{M}]+(?:'[\\p{L}\\p{M}]+)*/gu)||[]){
     m.set(w,(m.get(w)||0)+1);
   }
   const d=[...m.entries()].filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]);
@@ -278,7 +280,7 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=async()=>{
   const s=document.getElementById('ssid').value, p=document.getElementById('pass').value, a=document.getElementById('auth').value;
   const esc=x=>x.replace(/([\\\\;,:"])/g,'\\\\$1');
-  const payload='WIFI:T:'+a+';S:'+esc(s)+';'+(a==='NOPASS'?'':'P:'+esc(p)+';')+';';
+  const payload='WIFI:T:'+(a==='NOPASS'?'nopass':a)+';S:'+esc(s)+';'+(a==='NOPASS'?'':'P:'+esc(p)+';')+';';
   const box=document.getElementById('box'); box.innerHTML='';
   const c=document.createElement('canvas');
   await QRCode.toCanvas(c,payload,{width:256});
@@ -389,10 +391,11 @@ document.getElementById('go').onclick=()=>{
   <p id="out" class="ok"></p>
 </div>
 <script>
-document.getElementById('d').value=new Date().toISOString().slice(0,10);
+{ const now=new Date(); document.getElementById('d').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'); }
 document.getElementById('go').onclick=()=>{
   const dt=new Date(document.getElementById('d').value+'T12:00:00');
   dt.setDate(dt.getDate()+(+document.getElementById('n').value));
+  if(isNaN(dt)){ document.getElementById('out').textContent='Enter a valid start date.'; return; }
   document.getElementById('out').textContent=dt.toLocaleDateString(undefined,{dateStyle:'full'});
 };
 document.getElementById('go').click();
@@ -419,6 +422,7 @@ document.getElementById('go').onclick=()=>{
   const [ah,am]=document.getElementById('a').value.split(':').map(Number);
   const [bh,bm]=document.getElementById('b').value.split(':').map(Number);
   let mins=(bh*60+bm)-(ah*60+am);
+  if(isNaN(mins)){ document.getElementById('out').textContent='Enter a start and end time.'; return; }
   if(mins<0) mins+=24*60;
   document.getElementById('out').textContent=Math.floor(mins/60)+' h '+(mins%60)+' min';
 };

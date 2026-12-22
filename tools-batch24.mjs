@@ -129,10 +129,10 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const words=(document.getElementById('text').value.toLowerCase().match(/[a-z0-9]{3,}/g)||[]);
+  const words=(document.getElementById('text').value.toLowerCase().match(/[\\p{L}\\p{M}\\p{N}]{3,}/gu)||[]);
   const uniq=[...new Set(words)].slice(0,12);
   if(!uniq.length){ document.getElementById('out').textContent='Enter a few keywords.'; return; }
-  const tags=uniq.flatMap(w=>['#'+w,'#'+w+'s','#'+w+'tips']).slice(0,20);
+  const tags=uniq.flatMap(w=>/^[a-z]+$/.test(w)?['#'+w,...(w.endsWith('s')?[]:['#'+w+'s']),'#'+w+'tips']:['#'+w]).slice(0,20);
   document.getElementById('out').textContent=[...new Set(tags)].join(' ');
 };
 </script>`,
@@ -184,6 +184,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('cov').value>0)){ document.getElementById('out').textContent='Enter a coverage above 0.'; return; }
   const gal=(+document.getElementById('sq').value*+document.getElementById('coats').value)/+document.getElementById('cov').value;
   document.getElementById('out').textContent='About '+gal.toFixed(2)+' gallons needed (add 10% for waste on big jobs).';
 };
@@ -237,10 +238,11 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const male=document.getElementById('sex').value==='m';
-  const h=+document.getElementById('h').value/2.54;
-  const neck=+document.getElementById('neck').value/2.54;
-  const waist=+document.getElementById('waist').value/2.54;
-  const hip=+document.getElementById('hip').value/2.54;
+  const h=+document.getElementById('h').value;
+  const neck=+document.getElementById('neck').value;
+  const waist=+document.getElementById('waist').value;
+  const hip=+document.getElementById('hip').value;
+  if(!(h>0&&neck>0&&(male?waist-neck:waist+hip-neck)>0)){ document.getElementById('out').textContent='Check the measurements: the waist must be larger than the neck.'; return; }
   let bf;
   if(male){
     bf=495/(1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h))-450;
@@ -270,7 +272,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const w=+document.getElementById('w').value, r=+document.getElementById('r').value;
-  const rm=w*(1+r/30);
+  if(!(r>=1)){ document.getElementById('out').textContent='Enter at least 1 rep.'; return; }
+  const rm=r===1?w:w*(1+r/30);
   document.getElementById('out').textContent='Estimated 1RM: '+rm.toFixed(1)+' (Epley). Use a spotter for true max tests.';
 };
 document.getElementById('go').click();
@@ -318,6 +321,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('inc').value>0)){ document.getElementById('out').textContent='Enter an income above 0.'; return; }
   const dti=(+document.getElementById('debt').value/+document.getElementById('inc').value)*100;
   let note=dti<=36?'Often considered strong for lenders.':'High for many mortgage programs—pay down debt or increase income.';
   document.getElementById('out').textContent='DTI: '+dti.toFixed(1)+'%. '+note;
@@ -342,6 +346,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('val').value>0)){ document.getElementById('out').textContent='Enter a property value above 0.'; return; }
   const ltv=(+document.getElementById('loan').value/+document.getElementById('val').value)*100;
   document.getElementById('out').textContent='LTV: '+ltv.toFixed(2)+'%. Equity ~ '+(100-ltv).toFixed(1)+'%.';
 };
@@ -442,7 +447,7 @@ conv();
 function gen(){
   let chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   if(document.getElementById('sym').checked) chars+='!@#$%^&*-_=+';
-  const n=+document.getElementById('len').value||16;
+  const n=Math.min(256,Math.max(4,Math.floor(+document.getElementById('len').value)||16));
   const arr=new Uint32Array(n); crypto.getRandomValues(arr);
   let s=''; for(let i=0;i<n;i++) s+=chars[arr[i]%chars.length];
   document.getElementById('out').textContent=s;

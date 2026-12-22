@@ -75,7 +75,8 @@ document.getElementById('go').onclick=()=>{
   const r=isoWeek(new Date(v+'T12:00:00'));
   document.getElementById('out').textContent='ISO week '+r.w+' of '+r.y;
 };
-document.getElementById('d').valueAsDate=new Date();
+const now=new Date();
+document.getElementById('d').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 document.getElementById('go').click();
 </script>`,
     },
@@ -124,7 +125,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const y=+document.getElementById('cat').value;
-  let h=y<=1?15*y:15+(y-1)*4;
+  if(!(y>0)){ document.getElementById('out').textContent='Enter an age above 0.'; return; }
+  const h=y<=1?15*y:y<=2?15+9*(y-1):24+4*(y-2);
   document.getElementById('out').textContent='About '+Math.round(h)+' human years (common chart estimate).';
 };
 document.getElementById('go').click();
@@ -270,6 +272,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('days').value>0)){ document.getElementById('out').textContent='Days in period must be above 0.'; return; }
   const pr=(+document.getElementById('full').value)*(+document.getElementById('used').value)/(+document.getElementById('days').value);
   document.getElementById('out').textContent='Pro-rata amount: $'+pr.toFixed(2);
 };
@@ -324,8 +327,10 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const min=+document.getElementById('words').value/+document.getElementById('wpm').value;
-  const m=Math.floor(min), s=Math.round((min-m)*60);
-  document.getElementById('out').textContent='About '+m+' min '+s+' sec at '+document.getElementById('wpm').value+' WPM.';
+  const out=document.getElementById('out');
+  if(!Number.isFinite(min)||min<0){ out.textContent='Enter a speaking speed above 0.'; return; }
+  const t=Math.round(min*60), m=Math.floor(t/60), s=t%60;
+  out.textContent='About '+m+' min '+s+' sec at '+document.getElementById('wpm').value+' WPM.';
 };
 document.getElementById('go').click();
 </script>`,
@@ -346,7 +351,8 @@ document.getElementById('go').click();
 <script>
 function upd(){
   const t=document.getElementById('text').value.trim();
-  const paras=t? t.split(/\\n\\s*\\n/).filter(p=>p.trim()).length : 0;
+  const sep=/\\n\\s*\\n/.test(t)? /\\n\\s*\\n/ : /\\n/;
+  const paras=t? t.split(sep).filter(p=>p.trim()).length : 0;
   const words=(t.match(/\\S+/g)||[]).length;
   document.getElementById('stats').innerHTML=
     '<div class="stat"><strong>'+paras+'</strong>Paragraphs</div><div class="stat"><strong>'+words+'</strong>Words</div>';
@@ -371,7 +377,7 @@ document.getElementById('text').oninput=upd; upd();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const words=(document.getElementById('text').value.toLowerCase().match(/[a-z0-9]{3,}/g)||[]);
+  const words=(document.getElementById('text').value.toLowerCase().match(/[\\p{L}\\p{M}\\p{N}]{3,}/gu)||[]);
   const base=[...new Set(words)];
   const tags=base.concat(base.map(w=>w+' tutorial'), base.map(w=>w+' tips')).slice(0,15);
   document.getElementById('out').value=[...new Set(tags)].join(', ');
@@ -419,20 +425,20 @@ document.getElementById('go').onclick=()=>{
       file: "amazon-title-character-counter.html",
       category: "seo",
       title: "Amazon Title Character Counter — Product Listing Length",
-      desc: "Count characters in Amazon product titles with common 200-character guidance for sellers.",
+      desc: "Count characters in Amazon product titles against the 75-character limit for sellers.",
       card: "Amazon title counter",
       cardDesc: "Listing title length.",
       body: `<h1>Amazon product title counter</h1>${ad}
 <div class="tool-panel">
 <label for="text">Product title</label><textarea id="text" rows="4"></textarea>
 <div class="stats" id="stats"></div>
-<p class="prose" style="font-size:0.85rem">Many categories suggest ~200 characters or less; Amazon rules vary by category.</p>
+<p class="prose" style="font-size:0.85rem">Amazon’s limit is 75 characters including spaces in all categories except media (since July 27, 2026). Check Seller Central for your marketplace.</p>
 </div>
 <script>
-const G=200;
+const G=75;
 function upd(){
   const n=document.getElementById('text').value.length;
-  document.getElementById('stats').innerHTML='<div class="stat"><strong>'+n+'</strong>Characters</div><div class="stat"><strong>'+(G-n)+'</strong>Left of ~200 guide</div>';
+  document.getElementById('stats').innerHTML='<div class="stat"><strong>'+n+'</strong>Characters</div><div class="stat"><strong>'+(G-n)+'</strong>Left of 75 limit</div>';
 }
 document.getElementById('text').oninput=upd; upd();
 </script>`,
@@ -453,7 +459,7 @@ document.getElementById('text').oninput=upd; upd();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const n=+document.getElementById('len').value||6;
+  const n=Math.min(10,Math.max(4,Math.floor(+document.getElementById('len').value)||6));
   const arr=new Uint32Array(n); crypto.getRandomValues(arr);
   let s=''; for(let i=0;i<n;i++) s+=arr[i]%10;
   document.getElementById('out').textContent=s;
@@ -479,7 +485,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   let T=+document.getElementById('t').value, V=+document.getElementById('w').value;
-  if(V<3){ document.getElementById('out').textContent='Wind chill ≈ air temperature when wind &lt; 3 mph.'; return; }
+  if(T>50||V<=3){ document.getElementById('out').textContent='Wind chill applies only at or below 50 °F with wind above 3 mph. Use the air temperature: '+T+' °F.'; return; }
   const wc=35.74+0.6215*T-35.75*Math.pow(V,0.16)+0.4275*T*Math.pow(V,0.16);
   document.getElementById('out').textContent='Wind chill: '+wc.toFixed(1)+' °F';
 };
@@ -504,7 +510,13 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const T=+document.getElementById('t').value, R=+document.getElementById('rh').value;
-  const hi=-42.379+2.04901523*T+10.14333127*R-0.22475541*T*R-0.00683783*T*T-0.05481717*R*R+0.00122874*T*T*R+0.00085282*T*R*R-0.00000199*T*T*R*R;
+  if(R<0||R>100){ document.getElementById('out').textContent='Humidity must be between 0 and 100%.'; return; }
+  let hi=(T+0.5*(T+61+(T-68)*1.2+R*0.094))/2;
+  if(hi>=80){
+    hi=-42.379+2.04901523*T+10.14333127*R-0.22475541*T*R-0.00683783*T*T-0.05481717*R*R+0.00122874*T*T*R+0.00085282*T*R*R-0.00000199*T*T*R*R;
+    if(R<13&&T>=80&&T<=112) hi-=((13-R)/4)*Math.sqrt((17-Math.abs(T-95))/17);
+    else if(R>85&&T>=80&&T<=87) hi+=((R-85)/10)*((87-T)/5);
+  }
   document.getElementById('out').textContent='Heat index: '+hi.toFixed(1)+' °F (approx NOAA formula).';
 };
 document.getElementById('go').click();
@@ -536,7 +548,7 @@ btn.onclick=async()=>{
     const out=await PDFDocument.create();
     const rot=+document.getElementById('deg').value;
     const pages=await out.copyPages(src, src.getPageIndices());
-    pages.forEach(p=>{ p.setRotation(degrees(rot)); out.addPage(p); });
+    pages.forEach(p=>{ p.setRotation(degrees((p.getRotation().angle+rot)%360)); out.addPage(p); });
     const saved=await out.save();
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([saved],{type:'application/pdf'}));

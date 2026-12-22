@@ -18,18 +18,20 @@ export function batch4Tools(ad) {
   <p class="prose" style="font-size:0.85rem">Edit any field; others update.</p>
 </div>
 <script>
-let lock=false;
-function fromDec(n){
-  if(!Number.isFinite(n)||n<0) return;
-  lock=true;
-  document.getElementById('bin').value=n.toString(2);
-  document.getElementById('hex').value=n.toString(16).toUpperCase();
-  lock=false;
+function toBases(n,skip){
+  for(const [id,b] of [['dec',10],['bin',2],['hex',16]]) if(id!==skip) document.getElementById(id).value=n===null?'':n.toString(b).toUpperCase();
 }
-document.getElementById('dec').oninput=()=>{ if(lock) return; fromDec(Number(document.getElementById('dec').value)); };
-document.getElementById('bin').oninput=()=>{ if(lock) return; const n=parseInt(document.getElementById('bin').value.replace(/\\s/g,''),2); if(!isNaN(n)){ lock=true; document.getElementById('dec').value=n; document.getElementById('hex').value=n.toString(16).toUpperCase(); lock=false; } };
-document.getElementById('hex').oninput=()=>{ if(lock) return; const n=parseInt(document.getElementById('hex').value,16); if(!isNaN(n)){ lock=true; document.getElementById('dec').value=n; document.getElementById('bin').value=n.toString(2); lock=false; } };
-fromDec(255);
+function read(id,re,prefix){
+  const v=document.getElementById(id).value.replace(/[\\s_]/g,'').replace(/^0[xb](?=.)/i,m=>m.toLowerCase()===prefix?'':m);
+  return re.test(v)?BigInt(prefix+v):null;
+}
+document.getElementById('dec').oninput=()=>{
+  const v=document.getElementById('dec').value.trim();
+  toBases(/^\\d*\\.\\d+$/.test(v)?Number(v):read('dec',/^\\d+$/,''),'dec');
+};
+document.getElementById('bin').oninput=()=>toBases(read('bin',/^[01]+$/,'0b'),'bin');
+document.getElementById('hex').oninput=()=>toBases(read('hex',/^[0-9a-f]+$/i,'0x'),'hex');
+toBases(255n,'dec');
 </script>`,
     },
     {
@@ -167,7 +169,7 @@ document.getElementById('toA').onclick=()=>{
 <script>
 function slug(s){
   return s.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
-    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+/,'').slice(0,80).replace(/-+$/,'');
 }
 function upd(){ document.getElementById('slug').value=slug(document.getElementById('title').value); }
 document.getElementById('title').oninput=upd;
@@ -192,9 +194,12 @@ upd();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const d=document.createElement('div');
-  d.innerHTML=document.getElementById('html').value;
-  document.getElementById('text').value=d.textContent||'';
+  const d=new DOMParser().parseFromString(document.getElementById('html').value,'text/html');
+  d.querySelectorAll('script,style,template').forEach(e=>e.remove());
+  d.querySelectorAll('br').forEach(e=>e.replaceWith('\\n'));
+  d.querySelectorAll('td,th').forEach(e=>e.append(' '));
+  d.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,blockquote,pre,section,article,header,footer').forEach(e=>e.append('\\n'));
+  document.getElementById('text').value=d.body.textContent.replace(/[ \\t]+\\n/g,'\\n').replace(/\\n{3,}/g,'\\n\\n').trim();
 };
 document.getElementById('go').click();
 </script>`,
@@ -215,9 +220,14 @@ document.getElementById('go').click();
   <textarea id="out" rows="6" readonly></textarea>
 </div>
 <script>
+function trimUrl(u){
+  u=u.replace(/[.,;:!?]+$/,'');
+  while(u.endsWith(')')&&u.split(')').length>u.split('(').length) u=u.slice(0,-1).replace(/[.,;:!?]+$/,'');
+  return u;
+}
 document.getElementById('go').onclick=()=>{
   const m=document.getElementById('text').value.match(/https?:\\/\\/[^\\s<>\"']+/gi)||[];
-  document.getElementById('out').value=[...new Set(m)].join('\\n');
+  document.getElementById('out').value=[...new Set(m.map(trimUrl))].join('\\n');
 };
 </script>`,
     },
@@ -239,13 +249,25 @@ Bob,87</textarea>
   <textarea id="json" rows="8" readonly spellcheck="false"></textarea>
 </div>
 <script>
+function parseCsv(t){
+  const rows=[]; let row=[], c='', q=false;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(q){ if(ch!=='"') c+=ch; else if(t[i+1]==='"'){ c+='"'; i++; } else q=false; }
+    else if(ch==='"'&&!c.trim()){ q=true; c=''; }
+    else if(ch===','){ row.push(c.trim()); c=''; }
+    else if(ch==='\\n'){ row.push(c.trim()); rows.push(row); row=[]; c=''; }
+    else c+=ch;
+  }
+  row.push(c.trim()); rows.push(row);
+  return rows.filter(r=>r.length>1||r[0]);
+}
 document.getElementById('go').onclick=()=>{
-  const lines=document.getElementById('csv').value.trim().split(/\\n/).filter(Boolean);
+  const lines=parseCsv(document.getElementById('csv').value.trim());
   if(!lines.length) return;
-  const headers=lines[0].split(',').map(h=>h.trim());
-  const rows=lines.slice(1).map(line=>{
-    const cells=line.split(',');
-    const o={}; headers.forEach((h,i)=>o[h]= (cells[i]||'').trim()); return o;
+  const headers=lines[0];
+  const rows=lines.slice(1).map(cells=>{
+    const o={}; headers.forEach((h,i)=>o[h]=cells[i]||''); return o;
   });
   document.getElementById('json').value=JSON.stringify(rows,null,2);
 };
@@ -273,8 +295,8 @@ document.getElementById('go').onclick=()=>{
     const arr=JSON.parse(document.getElementById('json').value);
     if(!Array.isArray(arr)||!arr.length) throw new Error('Need non-empty JSON array');
     const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];
-    const esc=v=>('"'+String(v??'').replace(/"/g,'""')+'"');
-    const lines=[keys.join(',')].concat(arr.map(o=>keys.map(k=>esc(o[k])).join(',')));
+    const esc=v=>('"'+String(v!==null&&typeof v==='object'?JSON.stringify(v):v??'').replace(/"/g,'""')+'"');
+    const lines=[keys.map(k=>/[",\\n]/.test(k)?esc(k):k).join(',')].concat(arr.map(o=>keys.map(k=>esc(o[k])).join(',')));
     document.getElementById('csv').value=lines.join('\\n');
   }catch(e){ document.getElementById('csv').value='Error: '+e.message; }
 };
@@ -299,7 +321,7 @@ document.getElementById('go').onclick=()=>{
   </div>
 </div>
 <script>
-let sec=25*60, focus=true, id=null;
+let sec=25*60, focus=true, id=null, end=0;
 function render(){
   const m=String(Math.floor(sec/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0');
   document.getElementById('clock').textContent=m+':'+s;
@@ -307,11 +329,13 @@ function render(){
 }
 document.getElementById('start').onclick=()=>{
   if(id) return;
+  end=Date.now()+sec*1000;
   id=setInterval(()=>{
-    sec--;
-    if(sec<=0){
+    sec=Math.round((end-Date.now())/1000);
+    while(sec<=0){
       focus=!focus;
-      sec=focus?25*60:5*60;
+      const len=focus?25*60:5*60;
+      sec+=len; end+=len*1000;
     }
     render();
   },1000);
@@ -336,18 +360,18 @@ render();
   <p id="out" style="font-size:2rem;font-weight:800;text-align:center">5:00</p>
 </div>
 <script>
-let id=null, left=0;
+let id=null, end=0;
 function tick(){
+  const left=Math.max(0,Math.round((end-Date.now())/1000));
   const m=Math.floor(left/60), s=left%60;
   document.getElementById('out').textContent=m+':'+String(s).padStart(2,'0');
-  if(left<=0){ clearInterval(id); id=null; document.getElementById('out').textContent='Done!'; return; }
-  left--;
+  if(left<=0){ clearInterval(id); id=null; document.getElementById('out').textContent='Done!'; }
 }
 document.getElementById('go').onclick=()=>{
   clearInterval(id);
-  left=Math.max(0,Number(document.getElementById('min').value)||0)*60;
-  tick();
+  end=Date.now()+Math.round(Math.max(0,Number(document.getElementById('min').value)||0)*60)*1000;
   id=setInterval(tick,1000);
+  tick();
 };
 </script>`,
     },
@@ -416,7 +440,8 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const w=Number(document.getElementById('w').value), h=Number(document.getElementById('h').value);
   const nw=Number(document.getElementById('nw').value);
-  const nh=w?Math.round((nw*h)/w):0;
+  if(!(w>0&&h>0)){ document.getElementById('out').textContent='Enter a width and height above 0.'; return; }
+  const nh=Math.round((nw*h)/w);
   document.getElementById('out').textContent='Height for '+nw+' px width: '+nh+' px (ratio '+(w/h).toFixed(4)+')';
 };
 document.getElementById('go').click();

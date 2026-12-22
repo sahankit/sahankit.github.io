@@ -187,7 +187,7 @@ document.getElementById('go').click();
       file: "gst-inclusive-calculator.html",
       category: "india",
       title: "GST Inclusive Price Calculator — Remove GST from MRP",
-      desc: "Find taxable value and GST amount from a GST-inclusive price. India GST 5%, 12%, 18%, 28% rates.",
+      desc: "Find taxable value and GST amount from a GST-inclusive price. India GST at 5%, 18% and 40%.",
       card: "GST inclusive price",
       cardDesc: "Split MRP into base + GST.",
       body: `
@@ -195,7 +195,7 @@ document.getElementById('go').click();
 <div class="tool-panel">
   <label for="inc">GST-inclusive amount (₹)</label><input id="inc" type="number" value="1180" />
   <label for="rate">GST rate (%)</label>
-  <select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+  <select id="rate"><option value="3">3% (gold, silver)</option><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option><option value="12">12% (old rate)</option><option value="28">28% (old rate)</option></select>
   <button type="button" class="primary" id="go">Split amount</button>
   <div class="stats" id="stats"></div>
 </div>
@@ -297,14 +297,14 @@ function mdToText(s){
     .replace(/\`\`\`[\\s\\S]*?\`\`\`/g,' ')
     .replace(/!\\[[^\\]]*\\]\\([^)]+\\)/g,'')
     .replace(/\\[([^\\]]+)\\]\\([^)]+\\)/g,'$1')
-    .replace(/^#{1,6}\\s+/gm,'')
+    .replace(/^#{1,6}[ \\t]+/gm,'')
+    .replace(/^(?:>[ \\t]?)+/gm,'')
+    .replace(/^[ \\t]*(?:[-*+]|\\d+\\.)[ \\t]+/gm,'')
     .replace(/(\\*\\*|__)(.*?)\\1/g,'$2')
-    .replace(/(\\*|_)(.*?)\\1/g,'$2')
+    .replace(/\\*(\\S(?:.*?\\S)?)\\*/g,'$1')
+    .replace(/(^|[^\\p{L}\\p{N}_])_(\\S(?:.*?\\S)?)_(?![\\p{L}\\p{N}_])/gmu,'$1$2')
     .replace(/~~(.*?)~~/g,'$1')
     .replace(/\`([^\`]+)\`/g,'$1')
-    .replace(/^>\\s?/gm,'')
-    .replace(/^[-*+]\\s+/gm,'')
-    .replace(/^\\d+\\.\\s+/gm,'')
     .replace(/\\n{3,}/g,'\\n\\n')
     .trim();
 }
@@ -345,6 +345,7 @@ document.getElementById('go').onclick=()=>{
   const male=document.getElementById('sex').value==='m';
   const w=+document.getElementById('kg').value, h=+document.getElementById('cm').value, a=+document.getElementById('age').value;
   const act=+document.getElementById('act').value;
+  if(!(w>0&&h>0&&a>0)){ document.getElementById('stats').textContent='Enter age, weight and height above 0.'; return; }
   const bmr=male?10*w+6.25*h-5*a+5:10*w+6.25*h-5*a-161;
   const tdee=bmr*act;
   document.getElementById('stats').innerHTML=
@@ -408,7 +409,11 @@ document.getElementById('go').onclick=()=>{
 ${ad}
 <div class="tool-panel">
   <label for="secret">Secret</label><input id="secret" type="text" value="dev-secret-change-me" autocomplete="off" />
-  <label for="payload">Payload (JSON)</label><textarea id="payload" rows="6" spellcheck="false">{\\n  "sub": "1234567890",\\n  "name": "Jane Doe",\\n  "iat": 1516239022\\n}</textarea>
+  <label for="payload">Payload (JSON)</label><textarea id="payload" rows="6" spellcheck="false">{
+  "sub": "1234567890",
+  "name": "Jane Doe",
+  "iat": 1516239022
+}</textarea>
   <button type="button" class="primary" id="go">Generate JWT</button>
   <label for="jwt">Token</label><textarea id="jwt" rows="4" readonly spellcheck="false"></textarea>
   <button type="button" class="primary" id="copy">Copy token</button>
@@ -426,6 +431,7 @@ document.getElementById('go').onclick=async()=>{
   let payload;
   try{ payload=JSON.parse(document.getElementById('payload').value); }
   catch(e){ alert('Invalid JSON: '+e.message); return; }
+  if(!document.getElementById('secret').value){ alert('Enter a secret'); return; }
   const header={ alg:'HS256', typ:'JWT' };
   const h=b64urlJson(header), p=b64urlJson(payload);
   const data=h+'.'+p;

@@ -209,7 +209,8 @@ document.getElementById('go').onclick=function(){
 document.getElementById('go').onclick=function(){
   const a=Number(document.getElementById('a').value);
   const b=Number(document.getElementById('b').value);
-  const avg=(a+b)/2;
+  if(a*b<0){ document.getElementById('out').textContent='Enter two values with the same sign.'; return; }
+  const avg=Math.abs(a+b)/2;
   if(!avg){ document.getElementById('out').textContent='Enter non-zero values.'; return; }
   const p=Math.abs(a-b)/avg*100;
   document.getElementById('out').textContent='Difference '+p.toFixed(2)+'% between '+a+' and '+b;
@@ -257,7 +258,7 @@ document.getElementById('go').onclick=function(){
 </div>
 <script>
 document.getElementById('go').onclick=function(){
-  const arr=document.getElementById('nums').value.split(/[,\\s]+/).map(Number).filter(n=>!Number.isNaN(n));
+  const arr=document.getElementById('nums').value.split(/[,\\s]+/).filter(Boolean).map(Number).filter(n=>!Number.isNaN(n));
   if(arr.length<2){ document.getElementById('out').textContent='Enter at least 2 numbers.'; return; }
   const mean=arr.reduce((a,b)=>a+b,0)/arr.length;
   const varSample=arr.reduce((s,x)=>s+(x-mean)**2,0)/(arr.length-1);
@@ -284,7 +285,7 @@ document.getElementById('go').onclick=function(){
 </div>
 <script>
 document.getElementById('go').onclick=function(){
-  const arr=document.getElementById('nums').value.split(/[,\\s]+/).map(Number).filter(n=>!Number.isNaN(n)).sort((a,b)=>a-b);
+  const arr=document.getElementById('nums').value.split(/[,\\s]+/).filter(Boolean).map(Number).filter(n=>!Number.isNaN(n)).sort((a,b)=>a-b);
   if(!arr.length){ document.getElementById('out').textContent='Enter numbers.'; return; }
   const mean=arr.reduce((a,b)=>a+b,0)/arr.length;
   const mid=Math.floor(arr.length/2);
@@ -292,9 +293,9 @@ document.getElementById('go').onclick=function(){
   const freq={};
   arr.forEach(n=>{ freq[n]=(freq[n]||0)+1; });
   const maxF=Math.max(...Object.values(freq));
-  const mode=Object.keys(freq).filter(k=>freq[k]===maxF).join(', ');
+  const mode=maxF===1&&arr.length>1?'none':Object.keys(freq).filter(k=>freq[k]===maxF).join(', ');
   const range=arr[arr.length-1]-arr[0];
-  document.getElementById('out').textContent='Mean '+mean.toFixed(4)+' · median '+median+' · mode '+mode+' · range '+range;
+  document.getElementById('out').textContent='Mean '+mean.toFixed(4)+' · median '+Number(median.toFixed(10))+' · mode '+mode+' · range '+Number(range.toFixed(10));
   ${done}
 };
 </script>`,
@@ -321,6 +322,7 @@ document.getElementById('go').onclick=function(){
   let diff=mins(document.getElementById('out').value)-mins(document.getElementById('in').value);
   if(diff<0) diff+=24*60;
   diff-=Number(document.getElementById('br').value)||0;
+  if(!(diff>=0)){ document.getElementById('out2').textContent='Check the times and break length.'; return; }
   const h=Math.floor(diff/60), m=diff%60;
   document.getElementById('out2').textContent=h+' h '+m+' min ('+(diff/60).toFixed(2)+' hours)';
   ${done}
@@ -343,12 +345,14 @@ document.getElementById('go').onclick=function(){
 <p id="out" class="tool-feedback" role="status"></p>
 </div>
 <script>
-const today=new Date().toISOString().slice(0,10);
+const now=new Date();
+const today=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 document.getElementById('d1').value=today;
 document.getElementById('d2').value=today;
 document.getElementById('go').onclick=function(){
   const a=new Date(document.getElementById('d1').value+'T12:00:00');
   const b=new Date(document.getElementById('d2').value+'T12:00:00');
+  if(isNaN(a)||isNaN(b)){ document.getElementById('out').textContent='Choose both dates.'; return; }
   const days=Math.round(Math.abs(b-a)/86400000);
   document.getElementById('out').textContent=days+' days · '+(days/7).toFixed(2)+' weeks · about '+(days/30.44).toFixed(1)+' months';
   ${done}
@@ -404,9 +408,11 @@ document.getElementById('go').onclick=function(){
 document.getElementById('go').onclick=function(){
   const r=Number(document.getElementById('sex').value);
   const grams=Number(document.getElementById('drinks').value)*14;
-  const bac=(grams/(Number(document.getElementById('kg').value)*r*10))-Number(document.getElementById('hrs').value)*0.015;
+  const kg=Number(document.getElementById('kg').value);
+  if(!(kg>0)){ document.getElementById('out').textContent='Enter weight in kg.'; return; }
+  const bac=(grams/(kg*r*10))-Number(document.getElementById('hrs').value)*0.015;
   const b=Math.max(0,bac);
-  document.getElementById('out').textContent='Estimated BAC ≈ '+(b*100).toFixed(3)+'%';
+  document.getElementById('out').textContent='Estimated BAC ≈ '+b.toFixed(3)+'%';
   ${done}
 };
 </script>`,
@@ -534,16 +540,17 @@ document.getElementById('go').onclick=function(){
 <label for="cur">Currency</label><select id="cur"><option value="usd">USD</option><option value="eur">EUR</option><option value="gbp">GBP</option></select>
 <button type="button" class="primary" id="go">Etsy fees</button>
 <p id="out" class="tool-feedback" role="status"></p>
-<p class="tool-hint">Uses typical rates: $0.20 listing, 6.5% transaction on item+shipping, ~3% + $0.25 processing (US). Etsy changes fees—verify on Etsy.com.</p>
+<p class="tool-hint">Uses a $0.20 listing fee (converted to € or £), 6.5% transaction fee on item + shipping, and payment processing of 3% + $0.25 (US), 4% + €0.30 (euro countries) or 4% + £0.20 (UK). Etsy changes fees—verify on Etsy.com.</p>
 </div>
 <script>
 document.getElementById('go').onclick=function(){
   const price=Number(document.getElementById('price').value)||0;
   const ship=Number(document.getElementById('ship').value)||0;
   const sub=price+ship;
-  const listing=0.20;
+  const rates={usd:[0.20,0.03,0.25],eur:[0.19,0.04,0.30],gbp:[0.16,0.04,0.20]};
+  const [listing,procPct,procFix]=rates[document.getElementById('cur').value];
   const txn=sub*0.065;
-  const proc=sub*0.03+0.25;
+  const proc=sub*procPct+procFix;
   const fees=listing+txn+proc;
   document.getElementById('out').textContent='Fees ~'+fees.toFixed(2)+' · you keep ~'+(sub-fees).toFixed(2)+' on '+sub.toFixed(2)+' order';
   ${done}

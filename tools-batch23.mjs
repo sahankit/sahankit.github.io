@@ -77,8 +77,16 @@ document.getElementById('text').oninput=upd; upd();
 </div>
 <script>
 const LIM=280;
+// X weighted count: links = 23, emoji = 2, CJK and most other scripts = 2, Latin and similar = 1
+function weight(s){
+  s=s.normalize('NFC').replace(/https?:\\/\\/\\S+/gi,'x'.repeat(23));
+  s=s.replace(/\\p{RI}{2}|[0-9#*]\\uFE0F?\\u20E3|(?![\\u00A9\\u00AE])\\p{ExtPict}(?:\\uFE0F|\\p{EMod})?(?:\\u200D\\p{ExtPict}(?:\\uFE0F|\\p{EMod})?)*/gu,'xx');
+  let n=0;
+  for(const ch of s){ const c=ch.codePointAt(0); n+=(c<=4351||(c>=8192&&c<=8205)||(c>=8208&&c<=8223)||(c>=8242&&c<=8247))?1:2; }
+  return n;
+}
 function upd(){
-  const n=document.getElementById('text').value.length;
+  const n=weight(document.getElementById('text').value);
   const left=LIM-n;
   document.getElementById('stats').innerHTML=
     '<div class="stat"><strong>'+n+'</strong>Characters</div>'
@@ -261,6 +269,7 @@ L.oninput();
 document.getElementById('go').onclick=()=>{
   const v=document.getElementById('lmp').value; if(!v) return;
   const cycle=+document.getElementById('cycle').value||28;
+  if(cycle<21||cycle>45){ document.getElementById('out').textContent='Enter a cycle length from 21 to 45 days.'; return; }
   const lmp=new Date(v+'T12:00:00');
   const ov=new Date(lmp); ov.setDate(ov.getDate()+cycle-14);
   const start=new Date(ov); start.setDate(start.getDate()-5);
@@ -290,9 +299,13 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('go').onclick=()=>{
   const tdee=+document.getElementById('tdee').value;
   const lb=+document.getElementById('lb').value;
+  const out=document.getElementById('out');
+  if(!(tdee>0)||!(lb>0)){ out.className='error'; out.textContent='Enter maintenance calories and a weekly loss above zero.'; return; }
   const cut=Math.round(lb*3500/7);
-  const target=Math.max(800,tdee-cut);
-  document.getElementById('out').textContent='Eat about '+target+' kcal/day (−'+cut+' kcal/day deficit) to lose ~'+lb+' lb/week. Not for minors or medical conditions without professional guidance.';
+  const target=Math.round(tdee-cut);
+  if(target<1200){ out.className='error'; out.textContent='This goal needs a cut of '+cut+' kcal/day and leaves less than 1,200 kcal/day. Choose a slower loss or speak to a doctor or dietitian.'; return; }
+  out.className='ok';
+  out.textContent='Eat about '+target+' kcal/day (−'+cut+' kcal/day deficit) to lose ~'+lb+' lb/week. Not for minors or medical conditions without professional guidance.';
 };
 document.getElementById('go').click();
 </script>`,
@@ -324,6 +337,7 @@ document.getElementById('go').onclick=()=>{
   while(bal>0.01&&months<600){
     const int=bal*r; interest+=int; bal=bal+int-pmt; months++;
   }
+  if(bal>0.01){ document.getElementById('out').className='error'; document.getElementById('out').textContent='At this payment the balance lasts more than 50 years. Increase the monthly payment.'; return; }
   const yrs=(months/12).toFixed(1);
   document.getElementById('out').textContent='Pay off in ~'+months+' months ('+yrs+' years). Total interest ~ $'+interest.toFixed(0)+'.';
 };
@@ -355,6 +369,7 @@ document.getElementById('go').onclick=()=>{
   document.getElementById('out').className='ok';
   let m=0, int=0;
   while(bal>0.01&&m<600){ const i=bal*r; int+=i; bal=bal+i-pmt; m++; }
+  if(bal>0.01){ document.getElementById('out').className='error'; document.getElementById('out').textContent='At this payment the balance lasts more than 50 years. Increase the monthly payment.'; return; }
   document.getElementById('out').textContent='Debt-free in ~'+m+' months. Interest paid ~ $'+int.toFixed(0)+'. Pay more to finish sooner.';
 };
 document.getElementById('go').click();
@@ -396,7 +411,7 @@ document.getElementById('go').click();
       body: `<h1>Sleep calculator</h1>${ad}
 <div class="tool-panel">
 <label for="mode">I want to</label>
-<select id="mode"><option value="wake">Wake up at…</option><option value="sleep">Fall asleep at…</option></select>
+<select id="mode"><option value="wake">Wake up at…</option><option value="sleep">Go to bed at…</option></select>
 <label for="time">Time</label><input id="time" type="time" value="07:00" />
 <button type="button" class="primary" id="go">Suggest times</button>
 <ul id="list" class="prose"></ul>
@@ -404,6 +419,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const [h,m]=document.getElementById('time').value.split(':').map(Number);
+  if(!Number.isFinite(h)||!Number.isFinite(m)){ document.getElementById('list').textContent='Enter a time.'; return; }
   const base=new Date(); base.setHours(h,m,0,0);
   const wake=document.getElementById('mode').value==='wake';
   const cycles=[6,5,4,3];
@@ -412,7 +428,7 @@ document.getElementById('go').onclick=()=>{
     d.setMinutes(d.getMinutes()+(wake?-c*90-15:c*90+15));
     return '<li>'+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' ('+c+' cycles)</li>';
   });
-  document.getElementById('list').innerHTML=(wake?'Try falling asleep at:':'Try waking at:')+lis.join('');
+  document.getElementById('list').innerHTML=(wake?'Try going to bed at:':'Try waking at:')+lis.join('');
 };
 document.getElementById('go').click();
 </script>`,
@@ -440,7 +456,7 @@ function parse(s){
 }
 document.getElementById('go').onclick=()=>{
   const total=[document.getElementById('a').value,document.getElementById('b').value,document.getElementById('c').value]
-    .reduce((s,v)=>s+parse(v),0);
+    .reduce((s,v)=>s+Math.round(parse(v)),0);
   const h=Math.floor(total/60), m=total%60;
   document.getElementById('out').textContent='Total: '+h+' h '+m+' min ('+(total/60).toFixed(2)+' decimal hours)';
 };

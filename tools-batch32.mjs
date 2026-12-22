@@ -291,16 +291,25 @@ document.getElementById('go').click();
 const ones=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 function words(n){
-  n=Math.floor(Math.abs(n));
   if(n<20) return ones[n];
   if(n<100) return tens[Math.floor(n/10)]+(n%10?'-'+ones[n%10]:'');
-  if(n<1000) return words(Math.floor(n/100))+' hundred'+(n%100?' '+words(n%100):'');
-  if(n<1000000) return words(Math.floor(n/1000))+' thousand'+(n%1000?' '+words(n%1000):'');
-  return words(Math.floor(n/1000000))+' million'+(n%1000000?' '+words(n%1000000):'');
+  return words(Math.floor(n/100))+' hundred'+(n%100?' '+words(n%100):'');
+}
+const scale=['',' thousand',' million',' billion',' trillion',' quadrillion'];
+function whole(d){
+  d=d.replace(/^0+/,'');
+  const parts=[];
+  for(let i=0;d;i++,d=d.slice(0,-3)){ const g=+d.slice(-3); if(g) parts.unshift(words(g)+scale[i]); }
+  return parts.join(' ')||'zero';
 }
 document.getElementById('go').onclick=()=>{
-  const v=+document.getElementById('n').value;
-  document.getElementById('out').textContent=words(v).replace(/\\s+/g,' ').trim();
+  let v=document.getElementById('n').value.trim(); const out=document.getElementById('out');
+  if(/e/i.test(v)) v=Number(v).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:20});
+  const m=v.match(/^([+-]?)(\\d*)(?:\\.(\\d*))?$/);
+  if(!m||!(m[2]||m[3])){ out.textContent='Enter a number.'; return; }
+  if(m[2].replace(/^0+/,'').length>18){ out.textContent='Enter a number with up to 18 digits before the decimal point.'; return; }
+  const neg=m[1]==='-'&&/[1-9]/.test(v);
+  out.textContent=(neg?'minus ':'')+whole(m[2])+(m[3]?' point '+[...m[3]].map(c=>ones[c]||'zero').join(' '):'');
 };
 document.getElementById('go').click();
 </script>`,
@@ -310,7 +319,7 @@ document.getElementById('go').click();
       file: "json-to-xml-converter.html",
       category: "developer",
       title: "JSON to XML Converter — Simple Object to XML",
-      desc: "Convert flat JSON objects to a simple XML string in the browser. Not for deeply nested schemas.",
+      desc: "Convert JSON to a simple XML string in the browser. Nested objects and arrays are supported.",
       card: "JSON to XML",
       cardDesc: "Simple conversion.",
       body: `<h1>JSON to XML</h1>${ad}
@@ -320,13 +329,15 @@ document.getElementById('go').click();
 <pre id="out" class="ok" style="white-space:pre-wrap;font-size:0.85rem"></pre>
 </div>
 <script>
+function el(k,v){
+  if(Array.isArray(v)) return v.map(x=>el(k,x)).join('');
+  const t=String(k).replace(/[^\\p{L}\\p{N}_.-]/gu,'_').replace(/^(?![\\p{L}_])/u,'_');
+  return '<'+t+'>'+(v&&typeof v==='object'?Object.entries(v).map(([a,b])=>el(a,b)).join(''):String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;'))+'</'+t+'>';
+}
 document.getElementById('go').onclick=()=>{
   try{
     const o=JSON.parse(document.getElementById('json').value);
-    let x='<?xml version="1.0"?><root>';
-    for(const [k,v] of Object.entries(o)) x+='<'+k+'>'+String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</'+k+'>';
-    x+='</root>';
-    document.getElementById('out').textContent=x;
+    document.getElementById('out').textContent='<?xml version="1.0"?>'+el('root',Array.isArray(o)?{item:o}:o);
   }catch(e){ document.getElementById('out').textContent='Invalid JSON'; }
 };
 </script>`,
@@ -346,14 +357,20 @@ document.getElementById('go').onclick=()=>{
 <pre id="out" class="ok" style="white-space:pre-wrap;font-size:0.85rem"></pre>
 </div>
 <script>
+function val(n){
+  if(!n.children.length&&!n.attributes.length) return n.textContent;
+  const o={};
+  for(const a of n.attributes) o['@'+a.name]=a.value;
+  for(const c of n.children) o[c.tagName]=Object.hasOwn(o,c.tagName)?[].concat(o[c.tagName],[val(c)]):val(c);
+  const t=[...n.childNodes].filter(x=>x.nodeType===3||x.nodeType===4).map(x=>x.data).join('').trim();
+  if(t) o['#text']=t;
+  return o;
+}
 document.getElementById('go').onclick=()=>{
   try{
     const doc=new DOMParser().parseFromString(document.getElementById('xml').value,'application/xml');
     if(doc.querySelector('parsererror')) throw new Error('parse');
-    const root=doc.documentElement;
-    const o={};
-    [...root.children].forEach(c=>{ o[c.tagName]=c.textContent; });
-    document.getElementById('out').textContent=JSON.stringify(o,null,2);
+    document.getElementById('out').textContent=JSON.stringify(val(doc.documentElement),null,2);
   }catch(e){ document.getElementById('out').textContent='Could not parse XML'; }
 };
 </script>`,
@@ -373,12 +390,15 @@ document.getElementById('go').onclick=()=>{
 <textarea id="out" rows="8" readonly></textarea>
 </div>
 <script>
-const kw=['SELECT','FROM','WHERE','JOIN','LEFT','RIGHT','INNER','OUTER','ON','GROUP','ORDER','BY','HAVING','LIMIT','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','AND','OR'];
+const kw=['SELECT','FROM','WHERE','JOIN','LEFT','RIGHT','INNER','OUTER','FULL','CROSS','ON','GROUP','ORDER','BY','HAVING','LIMIT','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','AND','OR'];
 document.getElementById('go').onclick=()=>{
-  let s=document.getElementById('sql').value;
-  kw.forEach(k=>{ s=s.replace(new RegExp('\\\\b'+k+'\\\\b','gi'),k); });
-  s=s.replace(/\\b(FROM|WHERE|JOIN|GROUP BY|ORDER BY|HAVING|LIMIT|SET|VALUES)\\b/g,'\\n$1');
-  document.getElementById('out').value=s.trim();
+  // odd parts are quoted text and comments: leave them exactly as typed
+  const parts=document.getElementById('sql').value.split(/('(?:[^']|'')*'|"[^"]*"|\\x60[^\\x60]*\\x60|--[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)/);
+  document.getElementById('out').value=parts.map((s,i)=>{
+    if(i%2) return s;
+    kw.forEach(k=>{ s=s.replace(new RegExp('\\\\b'+k+'\\\\b','gi'),k); });
+    return s.replace(/\\s*\\b((?:(?:LEFT|RIGHT|INNER|OUTER|FULL|CROSS)\\s+)*JOIN|FROM|WHERE|GROUP\\s+BY|ORDER\\s+BY|HAVING|LIMIT|SET|VALUES)\\b/g,'\\n$1');
+  }).join('').trim();
 };
 </script>`,
     },

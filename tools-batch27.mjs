@@ -1,4 +1,5 @@
 /** Batch 27 — More high-search-intent tools. */
+import { PASSPHRASE_WORDS } from "./passphrase-words.mjs";
 
 export function batch27Tools(ad) {
   return [
@@ -58,7 +59,7 @@ document.getElementById('text').oninput=upd; upd();
 <div class="tool-panel">
 <label for="text">Listing title</label><textarea id="text" rows="3"></textarea>
 <div class="stats" id="stats"></div>
-<p class="prose" style="font-size:0.85rem">Etsy allows long titles; many sellers target readable length under ~140 characters.</p>
+<p class="prose" style="font-size:0.85rem">Etsy accepts titles of up to 140 characters; shorter titles are easier to read.</p>
 </div>
 <script>
 const G=140;
@@ -87,7 +88,7 @@ document.getElementById('text').oninput=upd; upd();
 const stop=new Set('the and for that with this from your have are was not but can will our you all any out about into than them they been their more also just like when what how who get has its new one two use using online free tool tools page site'.split(' '));
 document.getElementById('go').onclick=()=>{
   const map=new Map();
-  for(const w of (document.getElementById('text').value.toLowerCase().match(/[a-z0-9]{3,}/g)||[])){
+  for(const w of (document.getElementById('text').value.toLowerCase().match(/[\\p{L}\\p{M}\\p{N}]{3,}/gu)||[])){
     if(stop.has(w)) continue;
     map.set(w,(map.get(w)||0)+1);
   }
@@ -170,6 +171,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('cov').value>0)){ document.getElementById('out').textContent='Enter a roll coverage above 0.'; return; }
   const rolls=Math.ceil((+document.getElementById('sq').value*(1+(+document.getElementById('w').value/100)))/+document.getElementById('cov').value);
   document.getElementById('out').textContent='Order about '+rolls+' single rolls (check pattern repeat on label).';
 };
@@ -187,7 +189,7 @@ document.getElementById('go').click();
       body: `<h1>Brick calculator</h1>${ad}
 <div class="tool-panel">
 <label for="sq">Wall area (sq ft)</label><input id="sq" type="number" value="100" />
-<label for="brick">Brick face area (sq in)</label><input id="brick" type="number" value="32" />
+<label for="brick">Brick face area (sq in)</label><input id="brick" type="number" value="18" />
 <label for="joint">Mortar joint (in)</label><input id="joint" type="number" step="0.01" value="0.375" />
 <button type="button" class="primary" id="go">Estimate bricks</button>
 <p id="out" class="ok"></p>
@@ -195,7 +197,10 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const sqin=+document.getElementById('sq').value*144;
-  const eff=+document.getElementById('brick').value+ +document.getElementById('joint').value*2;
+  const face=+document.getElementById('brick').value, joint=+document.getElementById('joint').value;
+  if(!(face>0)){ document.getElementById('out').textContent='Enter the brick face area.'; return; }
+  // Only the face area is known, so assume standard brick proportions (8 x 2.25 in) to add the joint to each side.
+  const h=Math.sqrt(face*2.25/8), eff=(face/h+joint)*(h+joint);
   const n=Math.ceil(sqin/eff*1.05);
   document.getElementById('out').textContent='About '+n.toLocaleString()+' bricks (includes ~5% waste).';
 };
@@ -413,9 +418,11 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const v=document.getElementById('d').value; if(!v) return;
-  const birth=new Date(v+'T12:00:00');
-  const days=Math.floor((Date.now()-birth)/86400000);
-  document.getElementById('out').textContent=days.toLocaleString()+' days old (~'+(days/365.25).toFixed(2)+' years).';
+  const [y,m,d]=v.split('-').map(Number), now=new Date();
+  const days=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(y,m-1,d))/86400000);
+  if(days<0){ document.getElementById('out').textContent='Date of birth is in the future.'; return; }
+  const months=(now.getFullYear()-y)*12+now.getMonth()-(m-1)-(now.getDate()<d?1:0);
+  document.getElementById('out').textContent=days.toLocaleString()+' days old (~'+(days/365.25).toFixed(2)+' years). That is '+Math.floor(days/7).toLocaleString()+' full weeks or '+months.toLocaleString()+' full months.';
 };
 </script>`,
     },
@@ -484,6 +491,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
+  if(!(+document.getElementById('val').value>0)){ document.getElementById('out').textContent='Enter a property value above 0.'; return; }
   const cap=(+document.getElementById('noi').value/+document.getElementById('val').value)*100;
   document.getElementById('out').textContent='Cap rate: '+cap.toFixed(2)+'%';
 };
@@ -507,13 +515,17 @@ document.getElementById('go').click();
 <p id="out" class="ok"></p>
 </div>
 <script>
+let solved='';
+['v','i','r'].forEach(k=>document.getElementById(k).addEventListener('input',()=>{ if(solved===k) solved=''; }));
 document.getElementById('go').onclick=()=>{
   let v=document.getElementById('v').value, i=document.getElementById('i').value, r=document.getElementById('r').value;
-  const set=(id,val)=>document.getElementById(id).value=val.toFixed(4).replace(/\\.0000$/,'');
+  if(v&&i&&r){ if(solved==='v') v=''; if(solved==='i') i=''; if(solved==='r') r=''; }
+  if((v&&!i&&+r===0)||(v&&!r&&+i===0)){ document.getElementById('out').className='error'; document.getElementById('out').textContent='Cannot divide by zero.'; return; }
+  const set=(id,val)=>{ document.getElementById(id).value=String(+val.toPrecision(6)); solved=id; };
   if(!v&&i&&r) set('v',+i*+r);
   else if(v&&!i&&r) set('i',+v/+r);
   else if(v&&i&&!r) set('r',+v/+i);
-  else if(v&&i&&r) document.getElementById('out').textContent='V='+v+', I='+i+', R='+r+' (all filled)';
+  else if(v&&i&&r){ document.getElementById('out').className='ok'; document.getElementById('out').textContent='V='+v+', I='+i+', R='+r+' (all filled)'; return; }
   else { document.getElementById('out').className='error'; document.getElementById('out').textContent='Enter any two values; leave the third blank.'; return; }
   document.getElementById('out').className='ok';
   document.getElementById('out').textContent='Updated missing value using V = I × R.';
@@ -536,15 +548,20 @@ document.getElementById('go').click();
 <textarea id="out" rows="6" readonly></textarea>
 </div>
 <script>
-const small=new Set('a an the and but or for nor on at to from by of in out over with'.split(' '));
+const small=new Set('a an the and as but or for nor on at to from by of in out over per via with'.split(' '));
 document.getElementById('go').onclick=()=>{
-  const words=document.getElementById('text').value.toLowerCase().split(/\\s+/);
-  const out=words.map((w,i)=>{
-    if(!w) return w;
-    if(i>0&&small.has(w)) return w;
-    return w.charAt(0).toUpperCase()+w.slice(1);
-  }).join(' ');
-  document.getElementById('out').value=out;
+  const v=document.getElementById('text').value, keepCaps=/[a-z]/.test(v);
+  document.getElementById('out').value=v.split('\\n').map(line=>{
+    const total=(line.match(/\\S+/g)||[]).length; let k=0, start=true;
+    return line.replace(/\\S+/g,w=>{
+      k++; const edge=start||k===total; start=/[:.!?]$/.test(w);
+      const bare=w.replace(/[^\\p{L}]/gu,'');
+      if(keepCaps&&bare.length>1&&bare===bare.toUpperCase()&&bare!==bare.toLowerCase()) return w;
+      const l=w.toLowerCase();
+      if(!edge&&small.has(l)) return l;
+      return l.replace(/^([^\\p{L}\\p{N}]*)(\\p{L})/u,(m,p,c)=>p+c.toUpperCase());
+    });
+  }).join('\\n');
 };
 </script>`,
     },
@@ -581,18 +598,19 @@ syncFromPx();
       cardDesc: "Random word phrases.",
       body: `<h1>Passphrase generator</h1>${ad}
 <div class="tool-panel">
-<label for="n">Number of words</label><input id="n" type="number" min="3" max="8" value="4" />
+<label for="n">Number of words</label><input id="n" type="number" min="3" max="12" value="6" />
 <button type="button" class="primary" id="go">Generate</button>
-<p id="out" class="ok" style="font-family:monospace;font-size:1.05rem"></p>
+<p id="out" class="ok" style="font-family:monospace;font-size:1.05rem;overflow-wrap:anywhere"></p>
+<p id="bits" class="tool-hint"></p>
 <button type="button" class="primary rs-secondary" id="copy">Copy</button>
 </div>
 <script>
-const words='time year people way day man woman life child world school state family student group country problem hand part place case week company system program question work government number night point home water room mother area money story fact month lot right study book eye job word business issue side kind head house service friend father power hour game line end member law car city community name president team minute idea kid body information back parent face others level office door health person art war history party result change morning reason research girl guy moment air teacher force education foot boy age policy process music market sense nation plan college interest death experience effect use class control care field development role effort rate heart drug show leader light voice wife police mind price report decision son view relationship town road arm difference value building action model season society tax director position player record paper space ground form support event official whose matter center couple site project activity star table court produce eat teach oil half situation easy cost industry figure street image itself phone data picture clear practice piece land product doctor wall patient worker news test movie north love personal open support simply third technology catch step baby dog computer type attention film Republican tree source organization happy science join teach share fly wall'.split(' ');
+const words='${PASSPHRASE_WORDS.join(" ")}'.split(' ');
 document.getElementById('go').onclick=()=>{
-  const n=+document.getElementById('n').value||4;
+  const n=Math.min(12,Math.max(3,Math.round(+document.getElementById('n').value)||6));
   const arr=new Uint32Array(n); crypto.getRandomValues(arr);
-  const pick=arr.map(x=>words[x%words.length]);
-  document.getElementById('out').textContent=pick.join('-');
+  document.getElementById('out').textContent=Array.from(arr,x=>words[x%words.length]).join('-');
+  document.getElementById('bits').textContent=n+' words from a list of '+words.length+' · about '+Math.floor(n*Math.log2(words.length))+' bits of randomness';
 };
 document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(document.getElementById('out').textContent);
 document.getElementById('go').click();

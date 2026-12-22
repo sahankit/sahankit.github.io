@@ -26,9 +26,11 @@ export function batch45Tools(ad) {
 </div>
 <script>
 function parseEpoch(raw){
-  const n=Number(String(raw).replace(/\\s/g,''));
-  if(!Number.isFinite(n)) return null;
-  return Math.abs(n)>1e12? n : n*1000;
+  const s=String(raw).replace(/\\s/g,'');
+  const n=Number(s);
+  if(!s||!Number.isFinite(n)) return null;
+  const ms=Math.abs(n)>=1e11? n : n*1000;
+  return Math.abs(ms)>8.64e15? null : ms;
 }
 document.getElementById('toDate').onclick=function(){
   const ms=parseEpoch(document.getElementById('epoch').value);

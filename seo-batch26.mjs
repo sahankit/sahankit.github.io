@@ -99,7 +99,7 @@ export const batch26PageSeo = {
   },
   "amazon-title-character-counter.html": {
     metaTitle: "Amazon Title Character Counter — Product Listing Length",
-    metaDescription: "Count Amazon product title characters with ~200 char seller guidance. Free listing title counter.",
+    metaDescription: "Count Amazon product title characters against the 75-character limit, spaces included. Free listing title counter.",
     keywords: "amazon title character limit, amazon product title counter, amazon listing length",
     related: [{ href: "/serp-snippet-preview/", label: "SERP preview" }, { href: "/seo-lab/", label: "SEO lab" }],
   },

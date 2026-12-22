@@ -254,7 +254,7 @@ export const batch42PageSeo = {
   "eitc-calculator.html": {
     metaTitle: "EITC Calculator — Earned Income Tax Credit",
     metaDescription: "Rough earned income tax credit estimate by income and number of children.",
-    keywords: "eitc calculator, earned income tax credit calculator, eic calculator 2024",
+    keywords: "eitc calculator, earned income tax credit calculator, eic calculator 2026",
     sitemapPriority: "0.9",
     related: [
       { href: "/federal-income-tax-calculator/", label: "Federal tax" },
@@ -265,7 +265,7 @@ export const batch42PageSeo = {
   "child-tax-credit-calculator.html": {
     metaTitle: "Child Tax Credit Calculator — US CTC",
     metaDescription: "Estimate US child tax credit with phase-out by MAGI.",
-    keywords: "child tax credit calculator, ctc calculator, child tax credit 2024 calculator",
+    keywords: "child tax credit calculator, ctc calculator, child tax credit 2026 calculator",
     sitemapPriority: "0.85",
     related: [
       { href: "/eitc-calculator/", label: "EITC" },

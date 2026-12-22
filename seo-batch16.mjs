@@ -103,7 +103,7 @@ export const batch16PageSeo = {
   "gst-inclusive-calculator.html": {
     metaTitle: "GST Inclusive Price Calculator — Remove GST from MRP India",
     metaDescription:
-      "Split a GST-inclusive price into taxable value and GST amount. India rates 5%, 12%, 18%, 28%—reverse GST calculator for invoices.",
+      "Split a GST-inclusive price into taxable value and GST amount. India rates 5%, 18% and 40%—reverse GST calculator for invoices.",
     keywords: "gst inclusive calculator, reverse gst calculator, remove gst from price, mrp gst split india",
     directAnswer:
       "If MRP already includes GST, taxable value = inclusive ÷ (1 + rate%). Example: ₹1,180 inclusive @ 18% → about ₹1,000 taxable + ₹180 GST.",
@@ -112,9 +112,8 @@ export const batch16PageSeo = {
         h2: "Inclusive vs exclusive quick examples",
         list: [
           "₹1,050 inclusive @ 5% → taxable ≈ ₹1,000",
-          "₹1,120 inclusive @ 12% → taxable ≈ ₹1,000",
           "₹1,180 inclusive @ 18% → taxable ≈ ₹1,000",
-          "₹1,280 inclusive @ 28% → taxable ≈ ₹1,000",
+          "₹1,400 inclusive @ 40% → taxable ≈ ₹1,000",
         ],
       },
     ],

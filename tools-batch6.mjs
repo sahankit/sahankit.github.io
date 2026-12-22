@@ -21,8 +21,8 @@ export function batch6Tools(ad) {
   <ul id="laps"></ul>
 </div>
 <script>
-let t0=0, running=false, id=null, laps=[];
-function ms(){ return running?performance.now()-t0:0; }
+let t0=0, acc=0, running=false, id=null, laps=[];
+function ms(){ return running?performance.now()-t0:acc; }
 function fmt(x){
   const s=Math.floor(x/1000), m=Math.floor(s/60), r=s%60, d=Math.floor((x%1000)/100);
   return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')+'.'+d;
@@ -30,7 +30,7 @@ function fmt(x){
 function tick(){ document.getElementById('clock').textContent=fmt(ms()); }
 document.getElementById('start').onclick=()=>{
   if(!running){ t0=performance.now()-ms(); running=true; id=setInterval(tick,100); tick(); }
-  else{ running=false; clearInterval(id); }
+  else{ acc=ms(); running=false; clearInterval(id); tick(); }
   document.getElementById('start').textContent=running?'Pause':'Start';
 };
 document.getElementById('lap').onclick=()=>{
@@ -39,7 +39,7 @@ document.getElementById('lap').onclick=()=>{
   document.getElementById('laps').innerHTML=laps.map(x=>'<li>'+x+'</li>').join('');
 };
 document.getElementById('reset').onclick=()=>{
-  running=false; clearInterval(id); t0=0; laps=[]; document.getElementById('laps').innerHTML='';
+  running=false; clearInterval(id); t0=0; acc=0; laps=[]; document.getElementById('laps').innerHTML='';
   document.getElementById('start').textContent='Start'; document.getElementById('clock').textContent='00:00.0';
 };
 </script>`,
@@ -68,7 +68,7 @@ document.getElementById('go').onclick=()=>{
   const v=Number(document.getElementById('n').value);
   const from=Number(document.getElementById('from').value), to=Number(document.getElementById('to').value);
   const bytes=v*from;
-  document.getElementById('out').textContent=(bytes/to).toLocaleString(undefined,{maximumFractionDigits:6});
+  document.getElementById('out').textContent=(bytes/to).toLocaleString(undefined,bytes/to<0.001?{maximumSignificantDigits:4}:{maximumFractionDigits:6});
 };
 document.getElementById('go').click();
 </script>`,
@@ -178,14 +178,24 @@ document.getElementById('go').onclick=()=>{
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const A=document.getElementById('a').value.split(/\\n/), B=document.getElementById('b').value.split(/\\n/);
-  const n=Math.max(A.length,B.length); const lines=[];
-  for(let i=0;i<n;i++){
-    const a=A[i]??'', b=B[i]??'';
-    if(a===b) lines.push('  '+a);
-    else{ if(a) lines.push('- '+a); if(b) lines.push('+ '+b); }
+  const ta=document.getElementById('a').value, tb=document.getElementById('b').value, out=document.getElementById('out');
+  if(ta===tb){ out.textContent='(identical)'; return; }
+  const A=ta?ta.split(/\\n/):[], B=tb?tb.split(/\\n/):[];
+  let s=0, e=0;
+  while(s<A.length&&s<B.length&&A[s]===B[s]) s++;
+  while(e<A.length-s&&e<B.length-s&&A[A.length-1-e]===B[B.length-1-e]) e++;
+  const a=A.slice(s,A.length-e), b=B.slice(s,B.length-e), n=a.length, m=b.length;
+  // longest common subsequence, so an inserted line does not mark every later line as changed
+  const L=n*m<=2.5e7?Array.from({length:n+1},()=>new Uint16Array(m+1)):null;
+  if(L) for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const lines=A.slice(0,s).map(x=>'  '+x);
+  let i=0, j=0;
+  while(i<n||j<m){
+    if(L&&i<n&&j<m&&a[i]===b[j]){ lines.push('  '+a[i]); i++; j++; }
+    else if(j>=m||(i<n&&(!L||L[i+1][j]>=L[i][j+1]))) lines.push('- '+a[i++]);
+    else lines.push('+ '+b[j++]);
   }
-  document.getElementById('out').textContent=lines.join('\\n')||'(identical)';
+  out.textContent=lines.concat(A.slice(A.length-e).map(x=>'  '+x)).join('\\n');
 };
 </script>`,
     },
@@ -232,11 +242,11 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const a=document.getElementById('nums').value.split(/[\\s,]+/).map(Number).filter(n=>Number.isFinite(n)).sort((x,y)=>x-y);
+  const a=document.getElementById('nums').value.split(/[\\s,]+/).filter(Boolean).map(Number).filter(n=>Number.isFinite(n)).sort((x,y)=>x-y);
   if(!a.length){ document.getElementById('out').textContent='Enter numbers'; return; }
   const mid=Math.floor(a.length/2);
   const med=a.length%2?a[mid]:(a[mid-1]+a[mid])/2;
-  document.getElementById('out').textContent='Median: '+med;
+  document.getElementById('out').textContent='Median: '+Number(med.toPrecision(12));
 };
 document.getElementById('go').click();
 </script>`,
@@ -283,7 +293,7 @@ document.getElementById('go').click();
   <p id="out" class="ok"></p>
 </div>
 <script>
-const t=new Date().toISOString().slice(0,10);
+const now=new Date(), t=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 document.getElementById('a').value=t; document.getElementById('b').value=t;
 document.getElementById('go').onclick=()=>{
   let a=new Date(document.getElementById('a').value+'T00:00:00');
@@ -317,8 +327,8 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const km=Number(document.getElementById('km').value), min=Number(document.getElementById('min').value);
-  if(!km) return;
-  const pace=min/km, m=Math.floor(pace), s=Math.round((pace-m)*60);
+  if(!(km>0&&min>0)){ document.getElementById('out').textContent='Enter a distance and a time above 0.'; return; }
+  const total=Math.round(min/km*60), m=Math.floor(total/60), s=total%60;
   document.getElementById('out').textContent=m+':'+String(s).padStart(2,'0')+' min/km · '+(km/min*60).toFixed(2)+' km/h';
 };
 document.getElementById('go').click();
@@ -345,16 +355,17 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const n=document.getElementById('name').value.split(' ');
+  const esc=s=>s.trim().replace(/[\\\\;,]/g,'\\\\$&');
+  const name=document.getElementById('name').value.trim(), n=name.split(/\\s+/);
   const fn=n[0]||'', ln=n.slice(1).join(' ')||'';
-  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+document.getElementById('name').value,'N:'+ln+';'+fn+';;;',
-    'ORG:'+document.getElementById('org').value,'TEL:'+document.getElementById('phone').value,
+  const v=['BEGIN:VCARD','VERSION:3.0','FN:'+esc(name),'N:'+esc(ln)+';'+esc(fn)+';;;',
+    'ORG:'+esc(document.getElementById('org').value),'TEL:'+document.getElementById('phone').value,
     'EMAIL:'+document.getElementById('email').value,'END:VCARD'].join('\\n');
   document.getElementById('out').value=v;
 };
 document.getElementById('dl').onclick=()=>{
   document.getElementById('go').click();
-  const b=new Blob([document.getElementById('out').value],{type:'text/vcard'});
+  const b=new Blob([document.getElementById('out').value.replace(/\\n/g,'\\r\\n')+'\\r\\n'],{type:'text/vcard'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='contact.vcf'; a.click();
 };
 document.getElementById('go').click();
@@ -382,7 +393,7 @@ online: true</textarea>
 document.getElementById('go').onclick=()=>{
   try{
     const obj=jsyaml.load(document.getElementById('yaml').value);
-    document.getElementById('json').value=JSON.stringify(obj,null,2);
+    document.getElementById('json').value=JSON.stringify(obj??null,null,2);
   }catch(e){ document.getElementById('json').value='Error: '+e.message; }
 };
 document.getElementById('go').click();
@@ -405,13 +416,17 @@ document.getElementById('go').click();
   <p id="err" class="error" hidden></p>
 </div>
 <script>
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function fmt(node, indent){
-  if(node.nodeType===3) return node.textContent.trim()?indent+node.textContent.trim()+'\\n':'';
+  if(node.nodeType===3) return node.textContent.trim()?indent+esc(node.textContent.trim())+'\\n':'';
+  if(node.nodeType===4) return indent+'<![CDATA['+node.data+']]>\\n';
+  if(node.nodeType===8) return indent+'<!--'+node.data+'-->\\n';
   if(node.nodeType!==1) return '';
   let s=indent+'<'+node.nodeName;
-  for(const a of node.attributes||[]) s+=' '+a.name+'="'+a.value+'"';
+  for(const a of node.attributes||[]) s+=' '+a.name+'="'+esc(a.value).replace(/"/g,'&quot;')+'"';
   const kids=[...node.childNodes].filter(n=>n.nodeType!==3||n.textContent.trim());
   if(!kids.length) return s+'/>\\n';
+  if(kids.every(k=>k.nodeType===3)) return s+'>'+esc(node.textContent)+'</'+node.nodeName+'>\\n';
   s+='>\\n';
   for(const k of kids) s+=fmt(k, indent+'  ');
   return s+indent+'</'+node.nodeName+'>\\n';
@@ -421,7 +436,8 @@ document.getElementById('go').onclick=()=>{
   try{
     const doc=new DOMParser().parseFromString(document.getElementById('xml').value,'application/xml');
     if(doc.querySelector('parsererror')) throw new Error('Invalid XML');
-    document.getElementById('out').value=fmt(doc.documentElement,'');
+    const decl=(document.getElementById('xml').value.match(/^\\s*(<\\?xml[^>]*\\?>)/)||[])[1];
+    document.getElementById('out').value=(decl?decl+'\\n':'')+[...doc.childNodes].map(k=>fmt(k,'')).join('');
   }catch(e){ err.textContent=e.message; err.hidden=false; }
 };
 document.getElementById('go').click();

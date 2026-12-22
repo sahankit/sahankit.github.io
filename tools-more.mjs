@@ -21,6 +21,8 @@ export function moreTools(ad) {
 document.getElementById('go').onclick=()=>{
   let min=Number(document.getElementById('a').value), max=Number(document.getElementById('b').value);
   if(min>max){ const t=min; min=max; max=t; }
+  min=Math.ceil(min); max=Math.floor(max);
+  if(min>max){ document.getElementById('out').textContent='No whole number in this range'; return; }
   const n=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*(max-min+1))+min;
   document.getElementById('out').textContent=String(n);
 };
@@ -75,9 +77,9 @@ document.getElementById('go').click();
 document.getElementById('go').onclick=()=>{
   const c=Number(document.getElementById('cost').value), p=Number(document.getElementById('price').value);
   const profit=p-c;
-  const margin=p?((profit/p)*100).toFixed(2):'0';
-  const markup=c?((profit/c)*100).toFixed(2):'0';
-  document.getElementById('out').textContent='Profit '+profit.toFixed(2)+' · Margin '+margin+'% · Markup '+markup+'%';
+  const margin=p?((profit/p)*100).toFixed(2)+'%':'n/a';
+  const markup=c?((profit/c)*100).toFixed(2)+'%':'n/a';
+  document.getElementById('out').textContent='Profit '+profit.toFixed(2)+' · Margin '+margin+' · Markup '+markup;
 };
 document.getElementById('go').click();
 </script>`,
@@ -187,7 +189,7 @@ document.getElementById('go').onclick=()=>{
 const t=document.getElementById('text');
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
   const s=t.value;
-  t.value=b.dataset.m==='char'?s.split('').reverse().join(''):s.split(/\\s+/).reverse().join(' ');
+  t.value=b.dataset.m==='char'?(Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s]).reverse().join(''):s.trim().split(/\\s+/).reverse().join(' ');
 });
 </script>`,
     },
@@ -209,7 +211,7 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const m=new Map();
-  for(const w of document.getElementById('text').value.toLowerCase().match(/[a-z']+/g)||[]){
+  for(const w of document.getElementById('text').value.toLowerCase().replace(/’/g,"'").match(/[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*(?:'[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*)*/gu)||[]){
     m.set(w,(m.get(w)||0)+1);
   }
   const top=[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
@@ -265,7 +267,7 @@ md.oninput=upd; upd();
 function b64url(s){
   s=s.replace(/-/g,'+').replace(/_/g,'/');
   while(s.length%4) s+='=';
-  return JSON.parse(atob(s));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
 }
 document.getElementById('go').onclick=()=>{
   const parts=document.getElementById('jwt').value.trim().split('.');
@@ -331,9 +333,9 @@ document.getElementById('go').onclick=()=>{
   let t='User-agent: *\\n';
   if(document.getElementById('all').checked) t+='Allow: /\\n'; else t+='Disallow: /\\n';
   for(const line of document.getElementById('dis').value.split(/\\n/)){
-    const p=line.trim(); if(p) t+='Disallow: '+p+'\\n';
+    const p=line.trim(); if(p) t+='Disallow: '+(/^[/*]/.test(p)?p:'/'+p)+'\\n';
   }
-  t+='\\nSitemap: '+base+'/sitemap.xml\\n';
+  if(base) t+='\\nSitemap: '+base+'/sitemap.xml\\n';
   document.getElementById('out').value=t;
 };
 document.getElementById('go').click();
@@ -357,7 +359,7 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const s=Math.max(2,Number(document.getElementById('sides').value)||6);
+  const s=Math.max(2,Math.floor(Number(document.getElementById('sides').value))||6);
   const n=Math.min(20,Math.max(1,Number(document.getElementById('count').value)||1));
   const rolls=Array.from({length:n},()=>1+Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*s));
   const sum=rolls.reduce((a,b)=>a+b,0);
@@ -384,7 +386,8 @@ document.getElementById('go').onclick=()=>{
 <script>
 document.getElementById('go').onclick=()=>{
   const g=Number(document.getElementById('gain').value), c=Number(document.getElementById('cost').value);
-  const roi=c?(((g-c)/c)*100).toFixed(2):'0';
+  if(!(c>0)){ document.getElementById('out').textContent='Enter a cost above 0'; return; }
+  const roi=(((g-c)/c)*100).toFixed(2);
   document.getElementById('out').textContent='ROI: '+roi+'%';
 };
 document.getElementById('go').click();

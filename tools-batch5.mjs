@@ -58,7 +58,9 @@ document.getElementById('enc').onclick=()=>{
 };
 document.getElementById('dec').onclick=()=>{
   try{
-    const bytes=Uint8Array.from(document.getElementById('out').value.trim().split(/\\s+/).map(b=>parseInt(b,2)));
+    const parts=(document.getElementById('out').value.match(/\\S+/g)||[]).flatMap(b=>b.length>8&&b.length%8===0?b.match(/.{8}/g):[b]);
+    if(!parts.every(b=>/^[01]{1,8}$/.test(b))) throw new Error('binary');
+    const bytes=Uint8Array.from(parts,b=>parseInt(b,2));
     document.getElementById('text').value=new TextDecoder().decode(bytes);
   }catch(e){ alert('Invalid binary'); }
 };
@@ -90,7 +92,9 @@ document.getElementById('enc').onclick=()=>{
 };
 document.getElementById('dec').onclick=()=>{
   try{
-    const bytes=Uint8Array.from(document.getElementById('out').value.trim().split(/\\s+/).map(h=>parseInt(h,16)));
+    const h=document.getElementById('out').value.replace(/0x|\\s+/gi,'');
+    if(!/^([0-9a-f]{2})*$/i.test(h)) throw new Error('hex');
+    const bytes=Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
     document.getElementById('text').value=new TextDecoder().decode(bytes);
   }catch(e){ alert('Invalid hex'); }
 };
@@ -108,7 +112,7 @@ document.getElementById('enc').click();
       body: `
 <h1>Regex tester</h1>${ad}
 <div class="tool-panel">
-  <label for="re">Pattern</label><input id="re" value="\\\\w+" spellcheck="false" />
+  <label for="re">Pattern</label><input id="re" value="\\w+" spellcheck="false" />
   <label><input type="checkbox" id="g" checked /> global</label>
   <label><input type="checkbox" id="i" /> ignore case</label>
   <label for="text">Text</label><textarea id="text" rows="5">hello world 123</textarea>
@@ -122,7 +126,9 @@ document.getElementById('go').onclick=()=>{
   try{
     const re=new RegExp(document.getElementById('re').value, flags);
     const text=document.getElementById('text').value;
-    const m=[...text.matchAll(re)];
+    const first=re.global?null:re.exec(text);
+    const m=re.global?[...text.matchAll(re)]:first?[first]:[];
+    document.getElementById('msg').className='ok';
     document.getElementById('msg').textContent=m.length+' match(es)';
     document.getElementById('matches').textContent=m.map(x=>x[0]+' @'+x.index).join('\\n')||'(none)';
   }catch(e){
@@ -156,6 +162,7 @@ document.getElementById('p').oninput=()=>{
   if(/[a-z]/.test(s)&&/[A-Z]/.test(s)) score++; else tips.push('Mix upper & lower case');
   if(/\\d/.test(s)) score++; else tips.push('Add numbers');
   if(/[^A-Za-z0-9]/.test(s)) score++; else tips.push('Add symbols');
+  if(s.length<8) score=0;
   const labels=['Weak','Fair','Good','Strong','Very strong'];
   document.getElementById('out').className=score<2?'error':score<3?'':'ok';
   document.getElementById('out').textContent=labels[score]||labels[0];
@@ -181,21 +188,21 @@ document.getElementById('p').oninput=()=>{
   <p class="prose" style="font-size:0.85rem">Passes Luhn only—does not verify with issuers.</p>
 </div>
 <script>
-function luhn(s){
-  s=s.replace(/\\D/g,'');
-  let sum=0, alt=false;
+function sum(s,alt){
+  let t=0;
   for(let i=s.length-1;i>=0;i--){
     let d=+s[i];
     if(alt){ d*=2; if(d>9) d-=9; }
-    sum+=d; alt=!alt;
+    t+=d; alt=!alt;
   }
-  return sum%10===0&&s.length>=13;
+  return t;
 }
 document.getElementById('go').onclick=()=>{
-  const ok=luhn(document.getElementById('n').value);
-  const o=document.getElementById('out');
+  const s=document.getElementById('n').value.replace(/\\D/g,''), o=document.getElementById('out');
+  if(s.length<2){ o.className='error'; o.textContent='Enter at least 2 digits.'; return; }
+  const ok=sum(s,false)%10===0;
   o.className=ok?'ok':'error';
-  o.textContent=ok?'Luhn check passed.':'Failed Luhn check.';
+  o.textContent=ok?'Luhn check passed.':'Failed Luhn check. With the other digits unchanged, the last digit would need to be '+(10-sum(s.slice(0,-1),true)%10)%10+'.';
 };
 </script>`,
     },
@@ -271,8 +278,9 @@ document.getElementById('go').click();
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const a=document.getElementById('nums').value.split(/[\\s,]+/).map(Number).filter(n=>Number.isFinite(n));
-  const avg=a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  const a=document.getElementById('nums').value.split(/[\\s,]+/).filter(x=>x!=='').map(Number).filter(n=>Number.isFinite(n));
+  if(!a.length){ document.getElementById('out').textContent='Enter at least one number.'; return; }
+  const avg=Number((a.reduce((x,y)=>x+y,0)/a.length).toPrecision(15));
   document.getElementById('out').textContent='Average: '+avg+' (n='+a.length+')';
 };
 document.getElementById('go').click();
@@ -298,6 +306,7 @@ document.getElementById('go').click();
 function gcd(x,y){ while(y){ const t=y; y=x%y; x=t; } return Math.abs(x); }
 document.getElementById('go').onclick=()=>{
   const a=Number(document.getElementById('a').value), b=Number(document.getElementById('b').value);
+  if(!Number.isInteger(a)||!Number.isInteger(b)){ document.getElementById('out').textContent='Enter whole numbers.'; return; }
   const g=gcd(a,b);
   document.getElementById('out').textContent='GCD='+g+' · LCM='+(g?Math.abs(a*b)/g:0);
 };
@@ -322,7 +331,7 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   let n=Number(document.getElementById('n').value);
-  if(n<0||n>170){ document.getElementById('out').textContent='Use 0–170'; return; }
+  if(!Number.isInteger(n)||n<0||n>170){ document.getElementById('out').textContent='Use a whole number, 0–170'; return; }
   let r=1n;
   for(let i=2n;i<=BigInt(n);i++) r*=i;
   document.getElementById('out').textContent=String(r);
@@ -455,15 +464,16 @@ function paint(){
   document.getElementById('sw').style.background='rgb('+r+','+g+','+b+')';
 }
 document.getElementById('fromRgb').onclick=()=>{
-  const r=Math.min(255,Math.max(0,+document.getElementById('r').value));
-  const g=Math.min(255,Math.max(0,+document.getElementById('g').value));
-  const b=Math.min(255,Math.max(0,+document.getElementById('b').value));
+  const r=Math.min(255,Math.max(0,Math.round(+document.getElementById('r').value)));
+  const g=Math.min(255,Math.max(0,Math.round(+document.getElementById('g').value)));
+  const b=Math.min(255,Math.max(0,Math.round(+document.getElementById('b').value)));
   document.getElementById('hex').value='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
   paint();
 };
 document.getElementById('fromHex').onclick=()=>{
-  const h=document.getElementById('hex').value.replace('#','');
-  if(h.length!==6) return;
+  let h=document.getElementById('hex').value.trim().replace('#','');
+  if(/^[0-9a-f]{3}$/i.test(h)) h=h.replace(/./g,'$&$&');
+  if(!/^[0-9a-f]{6}$/i.test(h)) return;
   document.getElementById('r').value=parseInt(h.slice(0,2),16);
   document.getElementById('g').value=parseInt(h.slice(2,4),16);
   document.getElementById('b').value=parseInt(h.slice(4,6),16);

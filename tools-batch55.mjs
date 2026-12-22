@@ -136,7 +136,7 @@ document.getElementById('go').onclick=function(){
   if(!(P>0)){ clearT(); out.textContent='Enter the purchase amount.'; return; }
   if(!(rate>=0 && rate<=48)){ clearT(); out.textContent='Enter an interest rate between 0% and 48% a year.'; return; }
   if(!(feeIn>=0) || (ft==='pct' && feeIn>10)){ clearT(); out.textContent='Enter a valid processing fee (0–10% or a ₹ amount).'; return; }
-  if(!(gst>=0 && gst<=0.28)){ clearT(); out.textContent='Enter GST between 0% and 28%.'; return; }
+  if(!(gst>=0 && gst<=0.4)){ clearT(); out.textContent='Enter GST between 0% and 40%.'; return; }
   const r=rate/1200;
   const emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
   let bal=P, ti=0, tg=0, rows='';
