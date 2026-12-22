@@ -346,15 +346,18 @@ document.getElementById('go').click();
   <p id="out" class="ok"></p>
 </div>
 <script>
-function isPrime(n){
-  if(n<2) return false;
-  if(n%2===0) return n===2;
-  for(let i=3;i*i<=n;i+=2) if(n%i===0) return false;
-  return true;
+function smallestFactor(n){
+  if(n%2===0) return 2;
+  for(let i=3;i*i<=n;i+=2) if(n%i===0) return i;
+  return n;
 }
 document.getElementById('go').onclick=()=>{
-  const n=Number(document.getElementById('n').value);
-  document.getElementById('out').textContent=isPrime(n)?n+' is prime.':n+' is not prime.';
+  const v=document.getElementById('n').value, n=Number(v), out=document.getElementById('out');
+  if(v===''||!Number.isInteger(n)){ out.textContent='Enter a whole number.'; return; }
+  if(n>1e14){ out.textContent='Enter a number up to 100,000,000,000,000.'; return; }
+  if(n<2){ out.textContent=n+' is not prime. Primes start at 2.'; return; }
+  const f=smallestFactor(n);
+  out.textContent=f===n?n+' is prime.':n+' is not prime: '+f+' × '+(n/f)+' = '+n+'.';
 };
 document.getElementById('go').click();
 </script>`,

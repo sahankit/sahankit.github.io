@@ -97,10 +97,12 @@ document.getElementById('go').click();
 <script>
 document.getElementById('go').onclick=()=>{
   const y=+document.getElementById('dog').value;
-  let human=16*Math.log(y+1)+31;
-  if(document.getElementById('size').value==='s') human*=0.95;
-  if(document.getElementById('size').value==='l') human*=1.05;
-  document.getElementById('out').textContent='About '+Math.round(human)+' human years (estimate, not veterinary advice).';
+  const out=document.getElementById('out');
+  if(!(y>0)){ out.textContent='Enter an age above 0.'; return; }
+  const rate={s:4,m:5,l:6}[document.getElementById('size').value];
+  const human=y<=1?15*y:y<=2?15+9*(y-1):24+rate*(y-2);
+  const dna=y>=1?' DNA-based formula: about '+Math.round(16*Math.log(y)+31)+'.':'';
+  out.textContent='About '+Math.round(human)+' human years (estimate, not veterinary advice).'+dna;
 };
 document.getElementById('go').click();
 </script>`,
