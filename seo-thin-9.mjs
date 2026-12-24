@@ -275,7 +275,7 @@ export const thinPageDepth9 = {
     sections: [
       {
         h2: "VAT at 16% on common amounts",
-        paragraphs: ["To add VAT, multiply by 1.16. To take it out of a price that includes VAT, divide by 1.16. Do not subtract 16%, because the tax was not calculated on the full price."],
+        paragraphs: ["VAT in Kenya is 16%. To add it, multiply by 1.16. To take it out of a price that includes VAT, divide by 1.16. Do not subtract 16%, because the tax was not calculated on the full price."],
         table: {
           headers: ["Amount (KES)", "VAT if the amount excludes VAT", "Total", "VAT inside if the amount includes it"],
           rows: [500, 1000, 5000, 10000, 50000, 116000].map((a) => [f(a), f(a * 0.16, 2), f(a * 1.16, 2), f(a - a / 1.16, 2)]),
@@ -662,7 +662,7 @@ export const thinPageDepth9 = {
     sections: [
       {
         h2: "State rates and average combined rates",
-        paragraphs: ["The state rate is only one part. Counties and cities often add their own. These are the rates on 1 July 2026 from the Tax Foundation, with the tax on a $100 purchase."],
+        paragraphs: ["Add US sales tax to a price, or see how much tax is due. The state rate is only one part, because counties and cities often add their own. The rates below are those of 1 July 2026 from the Tax Foundation."],
         table: {
           headers: ["State", "State rate", "Average with local tax", "Tax on $100 at the average"],
           rows: [["California", 7.25, 9.03], ["Texas", 6.25, 8.2], ["Florida", 6, 6.98], ["New York", 4, 8.54], ["Illinois", 6.25, 8.98], ["Pennsylvania", 6, 6.34], ["Washington", 6.5, 9.57], ["Ohio", 5.75, 7.29], ["Tennessee", 7, 9.61], ["Oregon", 0, 0]].map(([s, a, b]) => [s, `${f(a, 2)}%`, `${f(b, 2)}%`, `$${f(b, 2)}`]),
@@ -695,7 +695,7 @@ export const thinPageDepth9 = {
     sections: [
       {
         h2: "Take-home pay by salary",
-        paragraphs: ["The table uses the England, Wales and Northern Ireland bands for the 2026–27 tax year and employee National Insurance at 8%, then 2% above £50,270."],
+        paragraphs: ["See what is left of a UK salary after income tax and National Insurance. We use the 2026–27 bands for England, Wales and Northern Ireland, and National Insurance at 8%, then 2% above £50,270."],
         table: {
           headers: ["Salary", "Income tax", "National Insurance", "Take home a year", "A month"],
           rows: [20000, 30000, 42000, 50270, 60000, 80000, 100000, 125140].map((s) => {
@@ -732,7 +732,7 @@ export const thinPageDepth9 = {
     sections: [
       {
         h2: "Standard and reduced rates in the EU",
-        paragraphs: ["The last column shows what a net price of €100 becomes at the standard rate."],
+        paragraphs: ["VAT is added to the net price: multiply it by 1 plus the rate. At 20%, a net price of €100 becomes €120. To remove VAT from a full price, divide by the same number."],
         table: {
           headers: ["Country", "Standard rate", "Reduced rates", "€100 net becomes"],
           rows: [["Luxembourg", 17, "8% and 3%"], ["Germany", 19, "7%"], ["Austria", 20, "10% and 13%"], ["France", 20, "5.5%, 10% and 2.1%"], ["Spain", 21, "10% and 4%"], ["Netherlands", 21, "9%"], ["Italy", 22, "5%, 10% and 4%"], ["Ireland", 23, "9% and 13.5%"], ["Poland", 23, "5% and 8%"], ["Finland", 25.5, "10% and 13.5%"], ["Hungary", 27, "5% and 18%"]].map(([c, r, red]) => [c, `${r}%`, red, `€${f(100 + r, 2)}`]),
