@@ -174,9 +174,10 @@ export async function ensureTranslations(stringsFor) {
       console.log(`i18n: ${locale} cache hit (100%)`);
       continue;
     }
-    // The deploy server only tops up small gaps; big batches are translated locally and committed.
-    if (process.env.CI && missing > 300) {
-      console.log(`i18n: ${locale} ${missing} missing, too many for the deploy build; untranslated guide text is left out`);
+    // The deploy build never calls the translation service: it is often blocked there, and each blocked
+    // language waits 45 seconds. Translations are written locally and committed.
+    if (process.env.CI) {
+      console.log(`i18n: ${locale} ${missing} missing; untranslated guide text is left out`);
       continue;
     }
     console.log(`i18n: ${locale} filling ${missing} missing (${Math.round(coverage * 100)}% cached)`);
