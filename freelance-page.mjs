@@ -36,7 +36,7 @@ export function buildFreelancePage({ toolCount, localeCount, formUrl = FREELANCE
   ).join("\n");
 
   const contact = form
-    ? `<p>Fill in the short form below. If it does not load, <a href="${form}" target="_blank" rel="noopener">open the form in a new tab</a>.</p>
+    ? `<p>Fill in the short form below. If it does not load, <a href="${form}" target="_blank" rel="noopener">open the form in a new tab</a> or email <a href="${mailto}">${contactEmail}</a>.</p>
 <iframe class="fl-form" src="${form}?embedded=true" title="Project enquiry form" loading="lazy">Loading the form…</iframe>
 <p class="fl-note">The form is hosted by Google Forms. Your answers go only to ${founder} and are used to reply to you. See the <a href="/privacy/">privacy policy</a>.</p>`
     : `<p>Email <a href="${mailto}">${contactEmail}</a> with what you need, your deadline and your budget range.</p>

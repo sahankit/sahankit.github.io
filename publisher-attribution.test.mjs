@@ -19,15 +19,15 @@ assert(
 assert(SITE_PUBLISHER.company === "Sah Technologies", "company must be Sah Technologies");
 assert(SITE_PUBLISHER.locality === "Bangalore", "locality must be Bangalore");
 assert(
-  SITE_PUBLISHER.contactEmail === "contact@thetoolhq.com",
-  "contact email must be contact@thetoolhq.com",
+  SITE_PUBLISHER.contactEmail === "ankitkumarsah88@gmail.com",
+  "contact email must be ankitkumarsah88@gmail.com",
 );
 
 const owner = siteOwnerLine();
 assert(/Ankit Kumar Sah/.test(owner), `siteOwnerLine missing founder: ${owner}`);
 assert(/Sah Technologies/.test(owner), `siteOwnerLine missing company: ${owner}`);
 assert(/Bangalore/.test(owner), `siteOwnerLine missing city: ${owner}`);
-assert(/contact@thetoolhq\.com/.test(owner), `siteOwnerLine missing email: ${owner}`);
+assert(/ankitkumarsah88@gmail\.com/.test(owner), `siteOwnerLine missing email: ${owner}`);
 
 const pages = buildInfoPages({ siteName: "ToolHQ", toolCount: 591 });
 const about = pages.find((p) => p.slug === "about");
@@ -40,13 +40,13 @@ if (about) {
   assert(/Useless Engineer/.test(about.body), "about missing paired persona");
   assert(/Sah Technologies/.test(about.body), "about missing Sah Technologies");
   assert(/Bangalore/.test(about.body), "about missing Bangalore");
-  assert(/mailto:contact@thetoolhq\.com/.test(about.body), "about missing mailto");
+  assert(/mailto:ankitkumarsah88@gmail\.com/.test(about.body), "about missing mailto");
   assert(/href="\/contact\/"/.test(about.body), "about missing /contact/ link");
 }
 if (contact) {
   assert(/Ankit Kumar Sah/.test(contact.body), "contact missing founder name");
   assert(/Useless Engineer/.test(contact.body), "contact missing paired persona");
-  assert(/mailto:contact@thetoolhq\.com/.test(contact.body), "contact missing mailto");
+  assert(/mailto:ankitkumarsah88@gmail\.com/.test(contact.body), "contact missing mailto");
   assert(/Sah Technologies/.test(contact.body), "contact missing publisher");
 }
 

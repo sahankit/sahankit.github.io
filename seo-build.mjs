@@ -18,7 +18,7 @@ export const SITE_PUBLISHER = {
   company: "Sah Technologies",
   locality: "Bangalore",
   country: "IN",
-  contactEmail: "contact@thetoolhq.com",
+  contactEmail: "ankitkumarsah88@gmail.com",
 };
 
 export function siteOwnerLine() {
