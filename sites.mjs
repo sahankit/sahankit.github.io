@@ -1031,7 +1031,7 @@ function hubToolCard(t) {
   return toolCardHtml({ href: canonicalFromFile(t.file), title: t.card, desc: t.cardDesc, category: t.category });
 }
 
-export function micrositeMain(def, ad, tools, guides) {
+export function micrositeMain(def, ad, tools, guides, categoryTools = []) {
   const byPath = (p) => tools.find((t) => t.path === p);
   const seen = new Set();
   const resolvePaths = (paths) =>
@@ -1067,6 +1067,12 @@ export function micrositeMain(def, ad, tools, guides) {
         .join("")
     : "";
   const rest = resolvePaths(def.toolPaths);
+  // Every tool needs a plain link from its category hub, or crawlers only find it in the sitemap.
+  const others = categoryTools.filter((t) => !seen.has(t.file));
+  const othersSection = others.length
+    ? `<section class="home-section"${rest.length ? "" : ' aria-labelledby="hub-tools-heading"'}>
+${rest.length ? "" : '<h2 id="hub-tools-heading">More tools</h2>\n'}<ul class="hub-link-list">${others.map((t) => `<li><a href="${canonicalFromFile(t.file)}">${t.card}</a></li>`).join("")}</ul></section>`
+    : "";
   const restSection = rest.length
     ? `<section class="home-section" aria-labelledby="hub-tools-heading">
 <h2 id="hub-tools-heading">${groups ? "More tools" : "Tools in this hub"}</h2>
@@ -1076,13 +1082,14 @@ export function micrositeMain(def, ad, tools, guides) {
       : "";
   const tone = (HUB_ICON[def.slug] || ["book", "violet"])[1];
   return `<header class="page-hero hub-hero">
-<span class="eyebrow tone-${tone}">${iconSvg((HUB_ICON[def.slug] || ["book"])[0])}Topic hub · ${new Set(def.toolPaths || []).size} tools</span>
+<span class="eyebrow tone-${tone}">${iconSvg((HUB_ICON[def.slug] || ["book"])[0])}Topic hub · ${new Set([...(def.toolPaths || []), ...others.filter((t) => t.category).map((t) => t.path)]).size} tools</span>
 <h1>${def.hero}</h1>
 <p class="page-lead">${def.blurb}</p>
 </header>
 ${ad}
 ${groups}
 ${restSection}
+${othersSection}
 ${gcards ? `<section class="home-section" aria-labelledby="hub-guides-heading"><h2 id="hub-guides-heading">Guides</h2><div class="grid grid--compact">${gcards}</div></section>` : ""}`;
 }
 

@@ -660,6 +660,19 @@ main.wrap > h2 { font-size: 1.25rem; margin: 0 0 6px; color: var(--brand-700); }
   .grid--compact .icon-tile svg { width: 19px; height: 19px; }
 }
 
+.hub-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 20px;
+}
+.hub-link-list a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .hub-link-list { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+}
+
 .catalog { margin-top: 40px; }
 
 .category-panel {

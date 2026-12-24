@@ -2775,7 +2775,10 @@ for (const def of micrositeDefs) {
   const bc = breadcrumbHtml([{ name: "Home", url: "/" }, { name: def.hero }]);
   const hubAds = adsAllowedForMicrosite(def);
   const hubAd = hubAds ? ad : "";
-  const body = micrositeMain(def, hubAd, tools, guides);
+  const categoryTools = tools.filter((x) => CATEGORY_HUB[x.category]?.href === `/${def.slug}/`);
+  const presets = def.slug === "india" ? LPA_TAX_PRESETS : def.slug === "design" ? IMAGE_KB_PRESETS : [];
+  categoryTools.push(...presets.map((p) => ({ file: p.file, path: p.path, card: p.h1 })));
+  const body = micrositeMain(def, hubAd, tools, guides, categoryTools);
   const seo = enrichContentSeo(pageSeo[file], {
     title: def.title,
     desc: def.desc,

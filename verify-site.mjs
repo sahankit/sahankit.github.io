@@ -109,6 +109,7 @@ const scriptWarnings = [];
 let pages = 0;
 let scriptsChecked = 0;
 
+const linkedPaths = new Set();
 for (const loc of locs) {
   const rel = urlToFile(loc);
   const full = path.join(ROOT, rel);
@@ -147,6 +148,12 @@ for (const loc of locs) {
     if (!html.includes('id="cookieyes"')) errors.push(`${rel}: missing CookieYes consent script`);
   }
 
+  const ownPath = loc.replace(BASE, "");
+  for (const m of html.matchAll(/<a\b[^>]*?href=["']([^"'#?]+)/g)) {
+    const p = new URL(m[1], loc).href.replace(BASE, "");
+    if (p !== ownPath) linkedPaths.add(p);
+  }
+
   for (const href of collectInternalHrefs(html)) {
     const target = resolveHref(href);
     if (!target) continue;
@@ -162,6 +169,11 @@ for (const loc of locs) {
     const err = checkScriptSyntax(code, rel);
     if (err) scriptWarnings.push(`${rel}: script syntax — ${err}`);
   }
+}
+
+for (const loc of locs) {
+  const p = loc.replace(BASE, "");
+  if (!linkedPaths.has(p)) errors.push(`${p}: in the sitemap but no page links to it`);
 }
 
 const assetFiles = [

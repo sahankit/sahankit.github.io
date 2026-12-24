@@ -406,18 +406,18 @@ export function enrichToolSeo(seo, tool, { allTools = [], categoryHub = {} } = {
     ...r,
     href: normalizeHref(r.href),
   }));
-  const hasWorkflow = workflow.links.length > 0;
-  const hasExplicitRelated = Boolean(seo?.related?.length);
   const related = [...workflow.links];
   const hub = categoryHub[tool.category];
   if (hub && !related.some((r) => r.href === hub.href)) related.push({ href: hub.href, label: hub.label });
-  if (!hasExplicitRelated && !hasWorkflow) {
-    for (const t of allTools) {
-      if (t.file === tool.file) continue;
-      if (t.category !== tool.category) continue;
-      related.push({ href: canonicalFromFile(t.file), label: t.card });
-      if (related.length >= 6) break;
-    }
+  // Start after this tool and wrap round, so links spread over the category instead of
+  // every page pointing at the same first few tools.
+  const peers = allTools.filter((t) => t.category === tool.category);
+  const at = peers.findIndex((t) => t.file === tool.file);
+  for (let i = 1; i < peers.length && i <= 8; i++) {
+    const t = peers[(at + i) % peers.length];
+    if (t.file === tool.file) continue;
+    const href = canonicalFromFile(t.file);
+    if (!related.some((r) => normalizeHref(r.href) === href)) related.push({ href, label: t.card });
   }
 
   if (!base.related?.length) {
@@ -435,11 +435,9 @@ export function enrichToolSeo(seo, tool, { allTools = [], categoryHub = {} } = {
     for (const r of guideLinks) push(r);
     for (const r of workflow.links) push(r);
     for (const r of base.related) push(r);
-    if (!hasExplicitRelated && !hasWorkflow) {
-      for (const r of related) {
-        if (merged.length >= 6) break;
-        push(r);
-      }
+    for (const r of related) {
+      if (merged.length >= 6) break;
+      push(r);
     }
     base.related = merged.slice(0, 6);
     base.relatedWorkflow =
