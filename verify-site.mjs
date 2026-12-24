@@ -242,11 +242,23 @@ const loveHtml = pageHtml("love-calculator/index.html");
 if (loveHtml && !loveHtml.includes("noindex")) {
   errors.push("love-calculator/index.html: must be noindex");
 }
-// Translated tool pages are indexed in every language (seo-index-policy shouldIndexLocaleToolPage).
-for (const rel of ["hi/salary-calculator/index.html", "de/salary-calculator/index.html"]) {
+// Only translated pages with proven search demand are indexed (seo-locale-keep.mjs).
+for (const [rel, want] of [
+  ["index.html", "index"],
+  ["bmi-calculator/index.html", "index"],
+  ["ru/index.html", "index"],
+  ["ru/webcam-test/index.html", "index"],
+  ["zh/bmi-calculator/index.html", "index"],
+  ["ko/salary-calculator/index.html", "noindex"],
+]) {
   const html = pageHtml(rel);
-  if (html && !/<meta name="robots" content="index,/.test(html)) errors.push(`${rel}: translated tool must be indexable`);
+  if (html && !html.includes(`<meta name="robots" content="${want},`)) errors.push(`${rel}: expected ${want}`);
 }
+const localeListed = fs
+  .readdirSync(ROOT)
+  .filter((f) => /^sitemap-locale-[a-z]{2}\.xml$/.test(f))
+  .reduce((n, f) => n + (fs.readFileSync(path.join(ROOT, f), "utf8").match(/<loc>/g) || []).length, 0);
+if (localeListed < 500 || localeListed > 1500) errors.push(`${localeListed} translated pages in the sitemaps, expected 500 to 1500`);
 const localeLove = pageHtml("de/love-calculator/index.html");
 if (localeLove && !localeLove.includes("noindex")) {
   errors.push("de/love-calculator/index.html: noindex English tool stays noindex in translation");

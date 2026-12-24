@@ -146,22 +146,25 @@ async function fillLocale(locale, strings) {
   return filled;
 }
 
-export async function ensureTranslations(strings) {
-  const unique = [...new Set(strings.filter(Boolean))];
+/** @param {(locale: string) => string[]} stringsFor English strings a language needs */
+export async function ensureTranslations(stringsFor) {
+  const uniqueFor = (locale) => [...new Set(stringsFor(locale).filter(Boolean))];
   const locales = process.env.I18N_LOCALES
     ? process.env.I18N_LOCALES.split(",").map((s) => s.trim()).filter((s) => PREFIX_LOCALES.includes(s))
     : PREFIX_LOCALES;
-  console.log(`i18n: ${unique.length} unique English strings × ${locales.length} locales`);
+  console.log(`i18n: ${locales.length} locales`);
   if (process.env.SKIP_TRANSLATE === "1") {
     for (const locale of locales) {
+      const unique = uniqueFor(locale);
       const map = loadCache(locale);
       const phrases = phraseDict(locale);
       const cached = unique.filter((s) => map[s] || phrases[s]).length;
-      console.log(`i18n: ${locale} skip-fill (${Math.round((cached / Math.max(unique.length, 1)) * 100)}% cached)`);
+      console.log(`i18n: ${locale} skip-fill (${unique.length - cached} of ${unique.length} missing, ${Math.round((cached / Math.max(unique.length, 1)) * 100)}% cached)`);
     }
     return;
   }
   for (const locale of locales) {
+    const unique = uniqueFor(locale);
     const map = loadCache(locale);
     const phrases = phraseDict(locale);
     const cached = unique.filter((s) => map[s] || phrases[s]).length;

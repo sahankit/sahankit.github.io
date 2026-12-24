@@ -157,8 +157,8 @@ export function shouldIndexEnglishTool(tool, wordCount) {
 }
 
 /**
- * Translated tool pages are indexed in every language: Search Console shows translated pages
- * earning about half the site's impressions. A copy is still noindex when its English tool is
+ * Languages whose translated tool pages may be indexed at all. Which pages in them actually are is
+ * decided page by page in seo-locale-keep.mjs. A copy is also noindex when its English tool is
  * noindex or its title was never translated (build-site.mjs). List a locale here to withhold it.
  */
 export const NOINDEX_TOOL_LOCALES = new Set([]);

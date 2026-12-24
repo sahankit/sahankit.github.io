@@ -206,6 +206,7 @@ import {
 
 import { extractTextStrings, localizeHtml } from "./i18n-html.mjs";
 import { ensureTranslations, dictFor } from "./i18n-translate.mjs";
+import { keepTranslation } from "./seo-locale-keep.mjs";
 
 const pageSeo = {
   ...corePageSeo,
@@ -2255,7 +2256,7 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
         ogLocale: meta.ogLocale,
         hreflangPath: englishPath,
         pagePath: englishPath,
-        noindex: baseNoindex || untranslated,
+        noindex: baseNoindex || untranslated || !keepTranslation(code, englishPath),
         appName: opts.seoLabel ? trDict(dict, opts.seoLabel) : undefined,
         keywords: "",
       }),
@@ -2266,7 +2267,8 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
   }
 }
 
-function collectTranslatableStrings() {
+/** Text a language needs: names and summaries of every tool, full text only for pages kept in search. */
+function collectTranslatableStrings(locale) {
   const bag = new Set();
   const add = (s) => {
     if (typeof s !== "string") return;
@@ -2282,6 +2284,7 @@ function collectTranslatableStrings() {
     add(tool.title);
     add(tool.desc);
     add(titleKey(tool.title));
+    if (!keepTranslation(locale, canonicalFromFile(tool.file)) || !shouldIndexEnglishTool(tool)) continue;
     addHtml(fullMain(tool.file, tool));
     const seo = resolveSeo(tool.file, tool);
     add(seo?.metaTitle);
@@ -2314,6 +2317,10 @@ function collectTranslatableStrings() {
     add(s.title);
     add(s.desc);
     add(s.blurb);
+    if (s.skipHubPage || !keepTranslation(locale, `/${s.slug}/`)) continue;
+    addHtml(micrositeMain(s, "", tools, guides));
+    const hubSeo = enrichContentSeo(pageSeo[`${s.slug}/index.html`], { title: s.title, desc: s.desc, keywords: s.keywords, faqs: s.faqs });
+    addHtml(renderSeoHtml(hubSeo));
   }
   for (const p of infoPages) {
     add(p.name);
@@ -2343,7 +2350,7 @@ function collectTranslatableStrings() {
   return [...bag];
 }
 
-await ensureTranslations(collectTranslatableStrings());
+await ensureTranslations(collectTranslatableStrings);
 write("assets/india-tax.js", `${indiaTaxEngineJs()}\n`);
 
 const hubCards = tools.map((t) =>
