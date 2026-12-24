@@ -3158,8 +3158,12 @@ const FRESH_LASTMOD = new Set([
   INDIA_INCOME_TAX_FY.slabsGuidePath,
 ]);
 
+/** Pages without a content fingerprint: change the date by hand when the text changes. */
+const PAGE_LASTMOD = { "/freelance/": "2026-12-24", "/hiring-signals/": "2026-12-24" };
+
 function lastmodFor(loc) {
   const path = stripLocalePrefix(loc).split("?")[0] || "/";
+  if (PAGE_LASTMOD[path]) return PAGE_LASTMOD[path];
   if (contentDateByPath.has(path)) return contentDateByPath.get(path);
   if (
     FRESH_LASTMOD.has(path) ||
@@ -3210,6 +3214,8 @@ const sitemapEntries = [
   ...infoPages.map((p) => ({ loc: `/${p.slug}/`, bucket: "hubs" })),
   { loc: "/embed/", bucket: "hubs", category: "embed" },
   { loc: "/freelance/", bucket: "hubs", category: "freelance" },
+  // Hand-written static page: hiring-signals/index.html
+  { loc: "/hiring-signals/", bucket: "hubs", category: "hiring-signals" },
   ...IMAGE_KB_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),
   ...LPA_TAX_PRESETS.map((p) => ({ loc: p.path, bucket: "india" })),
   ...EXAM_PORTAL_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),

@@ -72,6 +72,7 @@ ${services}
 <div class="prose prose--page">
 <h2>Work you can try now</h2>
 <p>The best sample is the site you are on. ToolHQ has ${toolCount}+ working tools and pages in ${localeCount} languages, and most tools run fully in the browser. Test any of them on your phone or computer before you write to me.</p>
+<p>I also run <a href="/hiring-signals/">Security Hiring Signals</a>, a weekly list of companies that just opened security roles.</p>
 <p>My public code is on <a href="https://github.com/sahankit" rel="noopener">GitHub</a>.</p>
 <h2>How it works</h2>
 <ol>
