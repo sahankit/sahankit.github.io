@@ -54,6 +54,7 @@ export function buildInfoPages({ siteName, toolCount }) {
 <p>A few tools (for example the resume builder) can save drafts in your browser's local storage so you don't lose work. That data stays on your device; clear it any time from your browser settings.</p>
 <h2>Accounts</h2>
 <p>The calculators need no account and collect no names or email addresses on this site. Y-Chat is a separate chat product with its own <a href="/y-chat/">terms</a>.</p>
+<p>The optional project enquiry form on the freelance work page is a Google Form that asks for your name and email address. Google stores your answers and may set cookies when the form loads. Only the site owner reads the answers, to reply to you.</p>
 <h2>Changes</h2>
 <p>If this policy changes, the updated version will be posted on this page with a revised date.</p>
 <p>Related: <a href="/terms/">Terms of use</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/contact/">Contact</a></p>
@@ -124,6 +125,7 @@ export function buildInfoPages({ siteName, toolCount }) {
 <div class="prose prose--page">
 <h2>Email</h2>
 <p>Write to <a href="mailto:${mail}">${mail}</a>. Include the page URL and, if relevant, a screenshot or the inputs you used (no need to send PAN, Aadhaar, or other sensitive IDs).</p>
+<p>Want to hire the developer for a project? See <a href="/freelance/">freelance work</a>.</p>
 <h2>What to send</h2>
 <ul>
 <li><strong>Calculator bug:</strong> tool name, expected vs actual result, FY or rate you expected.</li>

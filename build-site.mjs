@@ -159,6 +159,7 @@ const GAME_HINT_ACTION_FILES = new Set([
 ]);
 import { micrositeDefs, micrositeMain, quizSiteBody, briefSiteBody } from "./sites.mjs";
 import { buildInfoPages } from "./site-legal.mjs";
+import { buildFreelancePage } from "./freelance-page.mjs";
 import {
   shouldIndexEnglishTool,
   shouldIndexLocaleToolPage,
@@ -485,6 +486,7 @@ function footerHtml(locale = DEFAULT_LOCALE) {
       ["/guides/writing-tools/", t(locale, "guides")],
       ["/blog/", "Blog"],
       ["/embed/", "Free widgets for your site"],
+      ["/freelance/", "Hire the developer"],
       ["/about/", t(locale, "about")],
       ["/terms/", t(locale, "terms")],
       ["/privacy/", t(locale, "privacy")],
@@ -3087,6 +3089,26 @@ for (const f of buildEmbedPages({ BASE })) write(f.file, f.html);
   );
 }
 
+// English-only page for freelance enquiries. No ads: visitors here are possible clients.
+{
+  const freelance = buildFreelancePage({ toolCount: tools.length, localeCount: PREFIX_LOCALES.length + 1 });
+  const urlPath = `/${freelance.slug}/`;
+  const bc = breadcrumbHtml([{ name: "Home", url: "/" }, { name: freelance.name }]);
+  write(
+    `${freelance.slug}/index.html`,
+    page(urlPath, freelance.title, freelance.desc, freelance.body, bc, {
+      canonical: urlPath,
+      softwareApp: false,
+      noAds: true,
+      pagePath: urlPath,
+      breadcrumbs: [
+        { name: "Home", url: "/" },
+        { name: freelance.name, url: urlPath },
+      ],
+    }),
+  );
+}
+
 const notFound = page(
   "/404.html",
   "Page not found — Tools",
@@ -3187,6 +3209,7 @@ const sitemapEntries = [
   ...guides.map((g) => ({ loc: canonicalFromFile(g.file), bucket: "guides" })),
   ...infoPages.map((p) => ({ loc: `/${p.slug}/`, bucket: "hubs" })),
   { loc: "/embed/", bucket: "hubs", category: "embed" },
+  { loc: "/freelance/", bucket: "hubs", category: "freelance" },
   ...IMAGE_KB_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),
   ...LPA_TAX_PRESETS.map((p) => ({ loc: p.path, bucket: "india" })),
   ...EXAM_PORTAL_PRESETS.map((p) => ({ loc: p.path, bucket: "tools" })),
