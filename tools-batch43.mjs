@@ -79,10 +79,10 @@ document.getElementById('go').onclick=function(){
 <option value="25">Sweden (25%)</option>
 <option value="27">Hungary (27%)</option>
 <option value="23">Poland (23%)</option>
-<option value="21">Portugal (21%)</option>
-<option value="24">Finland (24%)</option>
-<option value="21">Austria (21%)</option>
-<option value="19">Romania (19%)</option>
+<option value="23">Portugal (23%)</option>
+<option value="25.5">Finland (25.5%)</option>
+<option value="20">Austria (20%)</option>
+<option value="21">Romania (21%)</option>
 </select>
 <button type="button" class="primary" id="go">Calculate</button>
 <p id="out" class="tool-feedback" role="status"></p>
@@ -531,7 +531,7 @@ document.getElementById('go').onclick=function(){
       cardDesc: "German tax estimate.",
       body: `<h1>Germany income tax calculator</h1>${ad}
 <div class="tool-panel">
-<label for="inc">Annual gross income (€)</label><input id="inc" type="number" value="55000" />
+<label for="inc">Taxable income (€ / year)</label><input id="inc" type="number" value="55000" />
 <button type="button" class="primary" id="go">Estimate tax</button>
 <p id="out" class="tool-feedback" role="status"></p>
 <p class="tool-hint">Uses the 2026 tariff for one person (tax class not considered); ignores church tax, deductions, and social contributions.</p>

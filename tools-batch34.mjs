@@ -346,14 +346,14 @@ $('zip').onclick=async()=>{
 <input id="minKb" type="number" min="0" max="5000" step="1" value="0" inputmode="numeric" />
 <details class="schedule" open><summary>1-click India exam &amp; portal presets</summary>
 <div class="chips" id="exam-presets">
-<button type="button" class="chip" data-preset="upsc-photo" data-kb="300" data-min="20" data-w="350" data-h="350">UPSC photo 350×350</button>
-<button type="button" class="chip" data-preset="ssc-photo" data-kb="50" data-min="20" data-w="413" data-h="531">SSC 3.5×4.5 cm</button>
+<button type="button" class="chip" data-preset="upsc-photo" data-kb="200" data-min="20">UPSC photo</button>
+<button type="button" class="chip" data-preset="ssc-sign" data-kb="20" data-min="10" data-w="709" data-h="236">SSC signature 6×2 cm</button>
 <button type="button" class="chip" data-preset="ibps-photo" data-kb="50" data-min="20" data-w="200" data-h="230">IBPS/SBI photo</button>
 <button type="button" class="chip" data-preset="ibps-thumb" data-kb="50" data-min="20" data-w="240" data-h="240">IBPS thumb 240×240</button>
 <button type="button" class="chip" data-preset="neet-photo" data-kb="200" data-min="10" data-w="413" data-h="531">NEET/JEE passport</button>
 <button type="button" class="chip" data-preset="neet-postcard" data-kb="500" data-min="50" data-w="1200" data-h="1800">Postcard 4×6 in</button>
-<button type="button" class="chip" data-preset="pan-photo" data-kb="50" data-min="20" data-w="413" data-h="295">PAN NSDL/UTI photo</button>
-<button type="button" class="chip" data-preset="pan-sign" data-kb="20" data-min="10" data-w="472" data-h="177">PAN signature</button>
+<button type="button" class="chip" data-preset="pan-photo" data-kb="20" data-min="0" data-w="197" data-h="276">PAN NSDL/UTI photo</button>
+<button type="button" class="chip" data-preset="pan-sign" data-kb="10" data-min="0" data-w="354" data-h="157">PAN signature</button>
 </div>
 <p class="tool-hint">Presets set max KB, min KB, and pixels. Confirm the live form — portals change limits. <a href="/upsc-photo-signature-resizer/">UPSC</a> · <a href="/ssc-photo-resizer/">SSC</a> · <a href="/ibps-sbi-photo-thumb-resizer/">IBPS/SBI</a> · <a href="/neet-jee-photo-postcard-converter/">NEET/JEE</a> · <a href="/pan-card-photo-signature-resizer/">PAN</a>.</p>
 </details>

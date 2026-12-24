@@ -178,7 +178,7 @@ qInp.oninput=syncQ; syncQ();
 (async()=>{
   const c=document.createElement('canvas'); c.width=1; c.height=1;
   for(const mime of ['image/avif','image/webp']){
-    const ok=await new Promise(r=>c.toBlob(b=>r(!!b),mime,0.8));
+    const ok=await new Promise(r=>c.toBlob(b=>r(!!b&&b.type===mime),mime,0.8));
     if(!ok){
       const o=fmtSel.querySelector('option[value="'+mime+'"]');
       if(o){ o.disabled=true; o.textContent+= ' (unsupported)'; }

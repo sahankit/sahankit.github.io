@@ -1681,6 +1681,12 @@ span.ok { color: #047857; font-weight: 700; }
   vertical-align: top;
 }
 .page-guide .ref-table th { background: var(--surface-2, var(--surface)); }
+/* Wide tables scroll inside themselves on a phone instead of widening the page. */
+@media (max-width: 640px) {
+  .page-guide .ref-table,
+  article.prose table { display: block; overflow-x: auto; }
+  main p, main li, main p code, main li code { overflow-wrap: anywhere; }
+}
 
 .faq { margin-top: 28px; }
 .faq > h2 { font-size: 1.3rem; margin: 0 0 12px; }

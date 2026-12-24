@@ -295,7 +295,7 @@ export const sitePageSeo = {
       {
         h2: "Short news cards — News, Sports, Business",
         paragraphs: [
-          "News brief shows latest India headlines in a quick, card-style feed similar to short-news apps. Switch tabs for general news, sports, or business. Each card summarizes the story in a few lines and links to the original publisher.",
+          "News brief shows latest India headlines in a quick, card-style feed similar to short-news apps. Switch tabs for general news, sports, or business. Each card shows the headline with a short text from the feed and links to the original publisher.",
         ],
       },
       {

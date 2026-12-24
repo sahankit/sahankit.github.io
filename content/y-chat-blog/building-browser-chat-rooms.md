@@ -40,6 +40,24 @@ The interesting product work wasn’t “how do WebSockets work?” — it was:
 3. **Safety framing** — age gate and ignore tools beat pretend “we’re a safe social network”
 4. **Discovery** — sitemaps, Search Console, IndexNow, and human posts
 
+## Decisions that shaped the product
+
+| Question | What we chose | What it costs |
+| --- | --- | --- |
+| Keep old messages? | No. You see only what arrives while you are in the room | New people enter a quiet room and cannot read back |
+| Who owns a nickname? | Nobody. It is free again when the guest leaves | You cannot prove who somebody is by the name |
+| Send to people who are offline? | No | You must both be online |
+| How long can a message be? | 500 characters | Long texts need several messages |
+| How many private windows? | Up to three on a wide screen, one on a phone | You close one to open a fourth |
+
+Each answer makes the system smaller. With no stored messages there is less to lose, to search or to explain. It also means that the product cannot help somebody who wants yesterday’s conversation.
+
+## The empty-room problem
+
+Ten rooms with one person each feel dead. One room with ten people feels alive. That is why everybody meets first in the Welcome Lobby. A helper called LobbyBot is there too. It is marked as a bot, because a machine that acts like a person destroys trust the first time somebody notices.
+
+We also learned that a topic helps more than a feature. “Game Day” gives strangers something to say. An empty room called “General” does not.
+
 ## SEO lesson from shipping this
 
 If you migrate hosts, fix **canonicals, OG tags, sitemap, and robots** in one pass. Search consoles will keep fetching the old host if HTML still points there.

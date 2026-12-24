@@ -26,6 +26,9 @@ import { thinPageDepth5 } from "./seo-thin-5.mjs";
 import { thinPageDepth6 } from "./seo-thin-6.mjs";
 import { thinPageDepth7 } from "./seo-thin-7.mjs";
 import { thinPageDepth8 } from "./seo-thin-8.mjs";
+import { thinPageDepth9 } from "./seo-thin-9.mjs";
+import { hubPageDepth } from "./seo-thin-10.mjs";
+import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
 import { sitePageSeo } from "./seo-sites.mjs";
@@ -295,7 +298,7 @@ for (const [file, depth] of Object.entries(demandPageDepth)) {
 let gateDict = null;
 
 // Guides for the remaining thin tool pages, one group per file.
-for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8]) {
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, guidePageDepth]) {
   for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
@@ -384,8 +387,6 @@ function updatedLineHtml(date, lang) {
   }
   return `<p class="page-updated">${UPDATED_LABEL[lang] || UPDATED_LABEL.en} <time datetime="${date}">${label}</time></p>`;
 }
-/** CookieYes consent banner — load before analytics/ads (configure tags in CookieYes dashboard). */
-const COOKIEYES_SCRIPT = "https://cdn-cookieyes.com/client_data/dc1fa4cdfcacd6155e83e1e8/script.js";
 const ANALYTICS_CONFIG_PATH = path.join(ROOT, "assets/analytics.json");
 
 /** Optional: GA_MEASUREMENT_ID env overrides analytics.json at build time (CI-friendly). */
@@ -524,7 +525,6 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <meta name="theme-color" content="#0f766e" />
   <meta name="color-scheme" content="light" />
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-  <link rel="dns-prefetch" href="https://cdn-cookieyes.com" />
   <link rel="preload" href="/assets/site.css" as="style" />
   <link rel="stylesheet" href="/assets/site.css" />
   <title>${safeTitle}</title>
@@ -553,7 +553,6 @@ const headCommon = (title, desc, canonicalPath, keywords = "", opts = {}) => {
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${d}" />
   <meta name="twitter:image" content="${ogImage}" />
-  <script id="cookieyes" type="text/javascript" src="${COOKIEYES_SCRIPT}" defer></script>
   <script src="/assets/analytics.js" defer></script>
   ${opts.noAds || opts.noindex ? "" : '<script src="/assets/ads.js" defer></script>\n  '}
   <script src="/assets/tool-busy.js" defer></script>
@@ -2606,6 +2605,7 @@ function kbPresetToolHref(p) {
   if (p.toolHref) return p.toolHref;
   const qs = new URLSearchParams();
   if (p.kb) qs.set("kb", String(p.kb));
+  if (p.minKb) qs.set("minKb", String(p.minKb));
   if (p.w) qs.set("w", String(p.w));
   if (p.h) qs.set("h", String(p.h));
   const q = qs.toString();
@@ -2615,7 +2615,7 @@ function kbPresetToolHref(p) {
 function kbPresetMain(p) {
   const toolHref = kbPresetToolHref(p);
   const dim = p.w && p.h ? `, ${p.w}×${p.h} px` : "";
-  const cta = p.kb ? `Open compressor (${p.kb} KB${dim} preset)` : "Open tool";
+  const cta = p.kb ? `Open compressor (${p.minKb ? `${p.minKb}–` : ""}${p.kb} KB${dim} preset)` : "Open tool";
   return `<header class="page-hero"><h1>${p.h1}</h1><p class="page-lead">${p.lead}</p></header>
 ${ad}
 <div class="tool-panel">
@@ -2810,7 +2810,9 @@ for (const def of micrositeDefs) {
   };
   const mTitle = formatDocumentTitle(def.title);
   const mDesc = buildMetaDescription(def.desc, def.hero);
-  write(file, page(urlPath, mTitle, mDesc, main, bc, opts));
+  // The extra guidance has no translations yet, so only the English page gets it.
+  const enSeo = hubPageDepth[file] ? enrichContentSeo(withMoneyDepth(seo, hubPageDepth[file]), {}) : seo;
+  write(file, page(urlPath, mTitle, mDesc, body + renderSeoHtml(enSeo), bc, { ...opts, faqs: enSeo.faqs }));
   writeLocaleCopies(urlPath, mTitle, mDesc, main, bc, {
     ...opts,
     noAds: !hubAds,
@@ -2889,6 +2891,20 @@ ${ad}
 <h2 id="blog-list-heading">Posts</h2>
 <div class="grid grid--compact">${blogCardsHtml(blogPosts) || "<p>No posts yet.</p>"}</div>
 </section>
+<section class="home-section prose" aria-labelledby="blog-start-heading">
+<h2 id="blog-start-heading">Where to start</h2>
+<p>Each post answers one practical question and links to the tool that does the work. The posts are short, and most have a table or a worked example that you can copy.</p>
+<ul>
+<li><strong>You write invoices or quotes in India:</strong> read <a href="/blog/gst-inclusive-vs-exclusive-calculator/">GST inclusive or exclusive</a>. It shows what happens to your income when a quote does not mention tax.</li>
+<li><strong>You write for the web:</strong> the <a href="/blog/free-online-word-counter-for-seo-writers/">word counter post</a> explains why two programs count differently and how to cut a draft.</li>
+<li><strong>You work with APIs:</strong> the <a href="/blog/json-formatter-online-pretty-print-validate/">JSON post</a> lists five common errors with the correct form next to each one.</li>
+<li><strong>You cook or travel with foreign units:</strong> see <a href="/blog/oz-to-ml-and-kmh-to-mph-converters/">ounces and speed limits</a>, with the three kinds of ounce.</li>
+</ul>
+<h2>Blog, guide or tool page?</h2>
+<p>A <strong>tool page</strong> gives you the result and explains the formula. A <a href="/guides/">guide</a> covers a rule that changes, such as a tax rate, and we update it when the rule changes. A <strong>blog post</strong> looks at one situation and the mistakes that people make in it. If you only need a number, go to the tool.</p>
+<h2>How we check a post</h2>
+<p>Every worked example is calculated again before we publish it. Tax figures are compared with the official source for the year. If you find a mistake, tell us on the <a href="/contact/">contact page</a>, with the address of the post and the number that looks wrong.</p>
+</section>
 <p>Chat rooms &amp; messenger notes live on the <a href="/y-chat/blog/">Y-Chat blog</a>. Also see <a href="/guides/">guides</a> and the <a href="/">tool directory</a>.</p>`;
   const opts = {
     canonical: urlPath,
@@ -2946,6 +2962,24 @@ ${ad}
 <section class="home-section" aria-labelledby="chat-blog-list-heading">
 <h2 id="chat-blog-list-heading">Posts</h2>
 <div class="grid grid--compact">${blogCardsHtml(chatBlogPosts) || "<p>No posts yet.</p>"}</div>
+</section>
+<section class="home-section prose" aria-labelledby="chat-blog-about-heading">
+<h2 id="chat-blog-about-heading">What you will find here</h2>
+<p>Y-Chat is a small chat site with public rooms and private windows, in the style of the late 1990s. These posts explain why it works the way it does. They are for people who use it and for people who want to build something similar.</p>
+<ul>
+<li><a href="/y-chat/blog/guest-chat-without-signup/">Guest chat without signup</a> compares a nickname with an account and shows what happens to your messages.</li>
+<li><a href="/y-chat/blog/building-browser-chat-rooms/">Building browser chat rooms</a> lists the decisions behind the product and what each one costs.</li>
+</ul>
+<h2>Y-Chat in short</h2>
+<ul>
+<li>It is only for people aged 18 or older, and you accept the terms before you enter.</li>
+<li>You choose a nickname and start. An account is optional.</li>
+<li>Rooms have a topic, such as music, live sport or gadgets. Welcome Lobby is the best place to begin.</li>
+<li>Old messages are not kept, so you see only what is written while you are there.</li>
+<li>You can ignore a person. After that, you no longer see each other’s messages.</li>
+</ul>
+<h2>New to chat rooms?</h2>
+<p>Read for a minute before you write. Then answer something that another person said, or ask a question about the topic of the room. Do not share your phone number, address or money details with somebody you met there. If a room is empty, go back to the lobby or try again in the evening.</p>
 </section>
 <p>Also see the <a href="/guides/y-chat-guide/">Y-Chat guide</a>, <a href="/y-chat/chat-rooms.html">chat rooms</a>, and <a href="/y-chat/messenger.html">messenger</a>. Tool how-tos: <a href="/blog/">ToolHQ blog</a>.</p>`;
   const opts = {
@@ -3019,7 +3053,8 @@ ${blogPostCta(post)}
     };
   const briefTitle = title;
   const briefDesc = buildMetaDescription(desc, "news brief");
-  write(file, page(urlPath, briefTitle, briefDesc, main, bc, briefOpts));
+  const briefEn = enrichContentSeo(withMoneyDepth(briefSeo, hubPageDepth[file]), {});
+  write(file, page(urlPath, briefTitle, briefDesc, briefSiteBody(ad) + renderSeoHtml(briefEn), bc, { ...briefOpts, faqs: briefEn.faqs }));
   writeLocaleCopies(urlPath, briefTitle, briefDesc, main, bc, briefOpts);
 }
 

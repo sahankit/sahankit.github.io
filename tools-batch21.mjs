@@ -142,7 +142,7 @@ function run(){
   if(!src){ msg.textContent='Enter a pattern.'; return; }
   try{
     const re=new RegExp(src, flags());
-    const matches=[...text.matchAll(re)];
+    const matches=re.global?[...text.matchAll(re)]:[text.match(re)].filter(Boolean);
     msg.className='ok';
     msg.textContent=matches.length+' match(es)';
     if(!matches.length){

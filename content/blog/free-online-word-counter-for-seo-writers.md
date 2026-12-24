@@ -37,6 +37,35 @@ For reading-time alone, use the **[reading time calculator](/reading-time/)**. F
 3. **Body copy** — hit the brief’s word target, then edit for scannability  
 4. **Snippets** — check how a result may look with the **[SERP snippet preview](/serp-snippet-preview/)**
 
+## Why two counters disagree
+
+Our counter splits the text at spaces. Other programs use other rules, so a small difference is normal.
+
+| Text | Our counter | Another program may say |
+| --- | --- | --- |
+| well-known author | 2 words | 3 words |
+| 24 / 7 support | 4 words | 3 words, without the slash |
+| e.g. this one | 3 words | 4 words |
+
+If a client pays by the word, agree on the program before you start. For a school essay, use the count from the program your teacher uses.
+
+## How long should an article be?
+
+There is no word count that Google rewards. A page that answers “how many ml in a cup” needs two sentences and a table. A guide to choosing a home loan needs much more. A simple method works well:
+
+1. Write down the questions that the reader has.
+2. Answer each one completely, once.
+3. Count the words only now. Use the number to plan the next article, not to stretch this one.
+
+If the brief asks for 1,500 words and you have 1,100, look for a missing question. Do not add longer sentences.
+
+## A worked edit
+
+- **Draft, 21 words:** Due to the fact that many people do not have enough time, it is important to make your articles short.
+- **Edit, 7 words:** Readers are busy, so keep articles short.
+
+The meaning is the same. Do this in every paragraph and a draft of 1,200 words often becomes a better one of 900.
+
 ## Privacy note
 
 Client-side tools mean your draft isn’t uploaded to finish a count. That’s the right default for unpublished posts and client copy.

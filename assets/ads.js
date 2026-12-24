@@ -19,11 +19,6 @@
     } catch {
       return false;
     }
-    try {
-      if (document.cookie.includes("cookieyes-advertisement=no")) return false;
-    } catch {
-      /* ignore */
-    }
     return true;
   }
 

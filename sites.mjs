@@ -1206,7 +1206,7 @@ function renderCards(list){
     p.textContent=it.summary;
     const meta=document.createElement('div');
     meta.className='brief-meta';
-    meta.innerHTML='<span>'+(it.source?it.source:'News')+'</span><span>'+timeAgo(it.pub)+'</span>';
+    for(const t of [it.source||'News',timeAgo(it.pub)]){ const s=document.createElement('span'); s.textContent=t; meta.appendChild(s); }
     const a=document.createElement('a');
     a.className='brief-read';
     a.href=it.link;

@@ -276,6 +276,7 @@ ${ad}
 <option value="16" selected>Kenya — 16%</option>
 <option value="15">South Africa — 15%</option>
 <option value="15g">Ghana — 15%</option>
+<option value="20g">Ghana — 20%</option>
 <option value="14">Egypt — 14%</option>
 <option value="custom">Custom %</option>
 </select>
@@ -292,7 +293,7 @@ ${ad}
 <p id="out" class="prose" style="margin-top:12px;font-size:0.9rem"></p>
 </div>
 <script>
-const map={'7.5':7.5,'16':16,'15':15,'15g':15,'14':14};
+const map={'7.5':7.5,'16':16,'15':15,'15g':15,'20g':20,'14':14};
 document.getElementById('country').onchange=function(){
   if(this.value!=='custom') document.getElementById('rate').value=map[this.value];
 };
@@ -342,7 +343,7 @@ function fmt(n){ return 'KES '+Math.round(n).toLocaleString('en-KE'); }
 function feeFor(a){
   const tiers=[
     [49,0],[100,0],[500,7],[1000,13],[1500,23],[2500,33],[3500,53],[5000,57],
-    [7500,78],[10000,90],[15000,108],[20000,105],[35000,108],[50000,108],[70000,108],[150000,108]
+    [7500,78],[10000,90],[15000,100],[20000,105],[35000,108],[50000,108],[250000,108]
   ];
   for(const [max,fee] of tiers){ if(a<=max) return fee; }
   return 108;

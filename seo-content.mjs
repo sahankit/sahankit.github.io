@@ -483,7 +483,7 @@ export const pageSeo = {
   "pan-format.html": {
     keywords: "PAN format check, PAN validator pattern, PAN card format India",
     directAnswer:
-      "A valid PAN has 10 characters: five letters, four digits, one letter (e.g. ABCDE1234F). This checker validates format only—not Income Tax database status.",
+      "A valid PAN has 10 characters: five letters, four digits, one letter (e.g. ABCPE1234F). This checker validates format only—not Income Tax database status.",
     sections: [
       {
         h2: "Permanent Account Number layout",

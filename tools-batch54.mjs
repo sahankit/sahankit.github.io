@@ -217,7 +217,7 @@ document.getElementById('go').onclick=function(){
   const out=document.getElementById('out');
   if(!(s>=0)){ out.textContent='Enter compensation.'; return; }
   const ee=s<=1500?s*0.01:Math.min(200,Math.min(s,10000)*0.02);
-  const er=ee; // typical match illustration
+  const er=Math.min(200,Math.min(s,10000)*0.02); // employer pays 2% even when the employee pays 1%
   document.getElementById('ee').textContent=fmt(ee);
   document.getElementById('er').textContent=fmt(er);
   document.getElementById('total').textContent=fmt(ee+er);

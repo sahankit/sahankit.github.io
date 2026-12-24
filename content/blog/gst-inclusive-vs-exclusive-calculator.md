@@ -43,6 +43,30 @@ Formula: `base = inclusive ÷ (1 + rate/100)`.
 | Checking a vendor bill | Inclusive split to verify base + GST |
 | Comparing rates | Same rate list: [GST rates reference](/guides/india-gst-rates-reference/) |
 
+## Discounts: before or after GST?
+
+A discount that is written on the invoice lowers the taxable value. Take it off first and then add GST.
+
+| Step | Amount |
+| --- | --- |
+| Price without GST | ₹10,000 |
+| 10% discount on the invoice | −₹1,000 |
+| Taxable value | ₹9,000 |
+| GST at 18% | ₹1,620 |
+| **Customer pays** | **₹10,620** |
+
+A discount given later, for example for early payment, is different. It reduces the GST only if it was agreed before the sale and is linked to the invoice. In that case the seller sends a credit note.
+
+## Selling below MRP
+
+MRP already includes GST. If a product with an MRP of ₹590 is sold for ₹531, split the ₹531 and not the MRP. At 18% the taxable value is ₹450 and the GST is ₹81. A shop cannot add GST on top of the MRP.
+
+## Three mistakes that cost money
+
+1. **Quoting “₹50,000” with no other words.** The client thinks that tax is inside. You planned to add it. If the client is right, your income is ₹42,372.88 and not ₹50,000.
+2. **Taking 18% off an inclusive price.** On ₹1,180 this gives ₹967.60. The correct base is ₹1,000.
+3. **Charging GST without registration.** A business that is not registered must not collect it or show it on a bill.
+
 ## Common rates you’ll type
 
 The main rates since 22 September 2025 are 0%, 5%, 18%, and 40%. The older 12% and 28% rates ended for most items on that date. Confirm the HSN/SAC rate for your product—don’t guess from memory on compliance work.

@@ -145,7 +145,8 @@ for (const loc of locs) {
       if (!html.includes("ad-slot--below")) errors.push(`${rel}: missing below-tool ad slot`);
     }
     if (!html.includes("/assets/analytics.js")) errors.push(`${rel}: missing analytics.js`);
-    if (!html.includes('id="cookieyes"')) errors.push(`${rel}: missing CookieYes consent script`);
+    // The CookieYes account is gone (its script returns 403); European consent comes from AdSense's own message.
+    if (html.includes("cookieyes")) errors.push(`${rel}: loads the retired CookieYes script`);
   }
 
   const ownPath = loc.replace(BASE, "");
