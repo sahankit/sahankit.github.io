@@ -351,6 +351,14 @@ function boostThinToolSeo(base, tool) {
 }
 
 /** Fill gaps in per-tool SEO (FAQs, related links, keywords, HowTo). */
+const TOPIC_STOP = new Set("calculator converter generator checker finder tool tools free online from with your into that this and the for per rate value cost total time number text calc format".split(" "));
+/** Words that say what a tool is about, from its name and address. */
+function topicWords(tool) {
+  return new Set(
+    `${tool.card} ${tool.file.replace(".html", "")}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !TOPIC_STOP.has(w)),
+  );
+}
+
 export function enrichToolSeo(seo, tool, { allTools = [], categoryHub = {} } = {}) {
   const base = { ...(seo || fallbackToolSeo(tool)) };
   const card = tool.card;
@@ -411,10 +419,16 @@ export function enrichToolSeo(seo, tool, { allTools = [], categoryHub = {} } = {
   if (hub && !related.some((r) => r.href === hub.href)) related.push({ href: hub.href, label: hub.label });
   // Start after this tool and wrap round, so links spread over the category instead of
   // every page pointing at the same first few tools.
+  // Tools that share a topic word come first; unrelated neighbours only fill a nearly empty list.
   const peers = allTools.filter((t) => t.category === tool.category);
   const at = peers.findIndex((t) => t.file === tool.file);
-  for (let i = 1; i < peers.length && i <= 8; i++) {
-    const t = peers[(at + i) % peers.length];
+  const ring = [...peers.slice(at + 1), ...peers.slice(0, Math.max(at, 0))];
+  const own = topicWords(tool);
+  const shared = (t) => [...topicWords(t)].filter((w) => own.has(w)).length;
+  const alike = ring.map((t) => [shared(t), t]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).map(([, t]) => t);
+  const have = new Set([...(base.related || []), ...workflow.links, ...guideLinks].map((r) => normalizeHref(r.href))).size;
+  const picks = [...alike.slice(0, 5), ...(have + alike.length < 4 ? ring.slice(0, 4) : [])];
+  for (const t of picks) {
     if (t.file === tool.file) continue;
     const href = canonicalFromFile(t.file);
     if (!related.some((r) => normalizeHref(r.href) === href)) related.push({ href, label: t.card });

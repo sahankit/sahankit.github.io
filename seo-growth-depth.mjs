@@ -81,6 +81,10 @@ const employeeNi = (s) => 0.08 * Math.max(0, Math.min(s, UEL) - PT) + 0.02 * Mat
 const employerNi = (s) => 0.15 * Math.max(0, s - ST);
 const class4Ni = (p) => 0.06 * Math.max(0, Math.min(p, UEL) - PT) + 0.02 * Math.max(0, p - UEL);
 
+/** Two speed columns side by side; plain numbers, so nothing needs translating. */
+const speedRows = (left, right, factor) =>
+  left.map((v, i) => [v, right[i]].flatMap((x) => [x.toLocaleString("en-US"), (x * factor).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })]));
+
 export const growthPageDepth = {
   "kph-to-mph-converter.html": {
     meta: {
@@ -91,6 +95,16 @@ export const growthPageDepth = {
         "To convert km/h to mph, multiply by 0.621371 (or divide by 1.609344). For example, 100 km/h = 62.14 mph and 120 km/h = 74.56 mph.",
     },
     sections: [
+      {
+        h2: "Quick table: 1 to 300 km/h in mph",
+        paragraphs: [
+          "Look up a speed without typing it. For example, 20 kph to mph is 12.43, 30 kph is 18.64 mph and 250 kph is 155.34 mph.",
+        ],
+        table: {
+          headers: ["km/h", "mph", "km/h", "mph"],
+          rows: speedRows([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 18, 20, 25, 30, 35, 40, 45], [50, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 180, 200, 250, 300], 1 / 1.609344),
+        },
+      },
       {
         h2: "km/h to mph chart for speed limits",
         paragraphs: [
@@ -175,6 +189,16 @@ export const growthPageDepth = {
         "To convert mph to km/h, multiply by 1.609344. For example, 60 mph = 96.56 km/h and 70 mph = 112.65 km/h.",
     },
     sections: [
+      {
+        h2: "Quick table: 1 to 1,000 mph in km/h",
+        paragraphs: [
+          "Look up a speed without typing it. For example, 20 mph to kph is 32.19, 40 mph is 64.37 km/h and 90 mph is 144.84 km/h.",
+        ],
+        table: {
+          headers: ["mph", "km/h", "mph", "km/h"],
+          rows: speedRows([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20, 25, 30, 35, 40, 45, 50], [55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 180, 200, 250, 500, 1000], 1.609344),
+        },
+      },
       {
         h2: "mph to km/h chart",
         paragraphs: [

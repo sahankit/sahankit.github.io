@@ -96,9 +96,9 @@ export const batch30PageSeo = {
   },
   "car-depreciation-calculator.html": {
     metaTitle: "Car Depreciation Calculator — Vehicle Value Over Time",
-    metaDescription: "Estimate car value after years with annual depreciation percent. Free vehicle depreciation calculator.",
-    keywords: "car depreciation calculator, vehicle depreciation, car value calculator",
-    related: [{ href: "/car-loan-calculator/", label: "Car loan EMI" }, { href: "/finance/", label: "Finance hub" }],
+    metaDescription: "Work out what a car will be worth after a few years and what depreciation costs per km or mile, from the price, yearly rate and distance driven.",
+    keywords: "car depreciation calculator, car depreciation per km, depreciation per mile, vehicle depreciation, car value calculator",
+    related: [{ href: "/car-loan-calculator/", label: "Car loan EMI" }, { href: "/car-lease-calculator/", label: "Car lease calculator" }, { href: "/gas-mileage-calculator/", label: "Gas mileage" }, { href: "/eu-fuel-cost-calculator/", label: "Fuel trip cost" }, { href: "/finance/", label: "Finance hub" }],
   },
   "feet-inches-to-cm-converter.html": {
     metaTitle: "Feet & Inches to CM Converter — Height Calculator",

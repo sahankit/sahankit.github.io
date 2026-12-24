@@ -392,20 +392,30 @@ document.getElementById('go').click();
       title: "Car Depreciation Calculator — Value Over Years",
       desc: "Estimate car value decline with straight-line percent per year. Free vehicle depreciation calculator.",
       card: "Car depreciation",
-      cardDesc: "Value after N years.",
+      cardDesc: "Value after N years and cost per km.",
       body: `<h1>Car depreciation calculator</h1>${ad}
 <div class="tool-panel">
 <label for="price">Purchase price</label><input id="price" type="number" value="800000" />
 <label for="rate">Depreciation (% per year)</label><input id="rate" type="number" value="15" />
 <label for="years">Years</label><input id="years" type="number" value="5" />
+<label for="dist">Distance driven per year (km or miles)</label><input id="dist" type="number" min="0" value="15000" />
 <button type="button" class="primary" id="go">Calculate</button>
-<p id="out" class="ok"></p>
+<div id="out" class="ok" aria-live="polite"><table class="ref-table"><tbody>
+<tr><th scope="row">Value at the end</th><td id="val"></td></tr>
+<tr><th scope="row">Total depreciation</th><td id="lost"></td></tr>
+<tr><th scope="row">Depreciation per month</th><td id="month"></td></tr>
+<tr><th scope="row">Depreciation per 1 km (or mile)</th><td id="perkm"></td></tr>
+</tbody></table></div>
 </div>
 <script>
 document.getElementById('go').onclick=()=>{
-  const p=+document.getElementById('price').value, r=+document.getElementById('rate').value/100, y=+document.getElementById('years').value;
-  const val=p*Math.pow(1-r,y);
-  document.getElementById('out').textContent='Est. value after '+y+' years: '+val.toFixed(0)+' (lost '+(p-val).toFixed(0)+')';
+  const n=id=>+document.getElementById(id).value, show=(id,t)=>{document.getElementById(id).textContent=t;};
+  const p=n('price'), r=n('rate')/100, y=n('years'), d=n('dist');
+  const f=(x,k)=>x.toLocaleString(document.documentElement.lang||'en',{minimumFractionDigits:k,maximumFractionDigits:k});
+  const bad=!(p>0&&r>=0&&r<=1&&y>0&&d>=0);
+  const val=p*Math.pow(1-r,y), lost=p-val;
+  show('val',bad?'—':f(val,0)); show('lost',bad?'—':f(lost,0)); show('month',bad?'—':f(lost/(y*12),0));
+  show('perkm',bad||!d?'—':f(lost/(y*d),2));
 };
 document.getElementById('go').click();
 </script>`,

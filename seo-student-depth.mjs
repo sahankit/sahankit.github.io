@@ -254,6 +254,21 @@ export const studentPageDepth = {
     meta: { directAnswer: "Car value after n years = price × (1 − yearly depreciation)^n. A car bought for 800,000 that loses 15% a year is worth about 354,964 after 5 years." },
     sections: [
       {
+        h2: "Car depreciation per km or mile",
+        paragraphs: [
+          "Depreciation per km = (purchase price − value at the end) ÷ total distance driven. A car bought for 800,000 that loses 15% a year is down 445,036 after 5 years. At 15,000 km a year that is 75,000 km, so depreciation costs 5.93 per km. Use miles in the distance field to get the cost per mile.",
+          "The more you drive, the lower the cost per km, because the same loss is spread over more distance. Very high mileage also lowers the resale price, so raise the yearly rate if you drive far more than average.",
+        ],
+        table: { headers: ["Distance per year", "Distance in 5 years", "Depreciation per km"], rows: [5000, 10000, 15000, 20000, 30000].map((d) => [num(d), num(d * 5), ((800000 - carValue(800000, 15, 5)) / (d * 5)).toFixed(2)]) },
+      },
+      {
+        h2: "Full cost of a trip, including depreciation",
+        paragraphs: [
+          "Fuel is only part of what a trip costs. Add fuel per km, servicing and tyres per km, and depreciation per km, then multiply by the distance. With the example above, a 200 km trip uses up about 1,187 of the car's value before fuel.",
+          "This figure helps when you split costs with passengers, set a price for deliveries, or compare driving with a taxi or train. An employer or tax office may use its own fixed rate per km, so check that before you claim expenses.",
+        ],
+      },
+      {
         h2: "Share of the price left each year",
         table: { headers: ["After", "10% a year", "15% a year", "20% a year"], rows: [1, 2, 3, 5, 7, 10].map((y) => [y === 1 ? "1 year" : `${y} years`, ...[10, 15, 20].map((r) => pc(carValue(100, r, y)))]) },
         paragraphs: ["The loss is largest in money terms at the start, because each year's percentage applies to a smaller value. At 15%, a car costing 800,000 loses 120,000 in the first year and " + num(carValue(800000, 15, 4) - carValue(800000, 15, 5)) + " in the fifth."],
@@ -272,6 +287,7 @@ export const studentPageDepth = {
     ],
     faqs: [
       { q: "How do I work out the yearly rate from two prices?", a: "Rate = 1 − (current value ÷ purchase price)^(1 ÷ years). A car that falls from 800,000 to 500,000 in 3 years lost about 14.5% a year." },
+      { q: "How do I calculate car depreciation per km?", a: "Subtract the expected resale value from the purchase price, then divide by the distance you will drive in that time. A loss of 445,036 over 75,000 km is 5.93 per km." },
       { q: "Is it cheaper to buy a used car?", a: "Often, because the first owner takes the steepest loss. Set the saving against higher repair costs and a shorter warranty." },
     ],
   },
