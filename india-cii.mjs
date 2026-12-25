@@ -1,6 +1,6 @@
 /** Cost Inflation Index (CII) and property LTCG option compare (India). */
 
-/** Official CII with 2001–02 = 100. FY 2026–27 is not yet notified — omit until CBDT circular. */
+/** Official CII with 2001–02 = 100. FY 2026–27: CBDT Notification 85/2026. */
 export const CII_BY_FY = {
   "2001-02": 100,
   "2002-03": 105,
@@ -27,6 +27,7 @@ export const CII_BY_FY = {
   "2023-24": 348,
   "2024-25": 363,
   "2025-26": 376,
+  "2026-27": 384,
 };
 
 export const CII_YEARS = Object.keys(CII_BY_FY);

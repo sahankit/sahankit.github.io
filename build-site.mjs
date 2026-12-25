@@ -30,6 +30,8 @@ import { thinPageDepth9 } from "./seo-thin-9.mjs";
 import { hubPageDepth } from "./seo-thin-10.mjs";
 import { thinPageDepth11 } from "./seo-thin-11.mjs";
 import { thinPageDepth12 } from "./seo-thin-12.mjs";
+import { thinPageDepth13 } from "./seo-thin-13.mjs";
+import { thinPageDepth14 } from "./seo-thin-14.mjs";
 import { extraRelated, hasEnglishOnlyLinks } from "./seo-link-boost.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
@@ -301,7 +303,7 @@ for (const [file, depth] of Object.entries(demandPageDepth)) {
 let gateDict = null;
 
 // Guides for the remaining thin tool pages, one group per file.
-for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, thinPageDepth12, guidePageDepth]) {
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, thinPageDepth12, thinPageDepth13, thinPageDepth14, guidePageDepth]) {
   for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).

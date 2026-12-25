@@ -92,7 +92,7 @@ ${ad}
 <label for="fyBuy">CII year of purchase (property)</label>
 <select id="fyBuy">${Object.keys(CII_BY_FY).map((y) => `<option value="${y}"${y === "2014-15" ? " selected" : ""}>${y} (CII ${CII_BY_FY[y]})</option>`).join("")}</select>
 <label for="fySell">CII year of transfer</label>
-<select id="fySell">${Object.keys(CII_BY_FY).map((y) => `<option value="${y}"${y === "2025-26" ? " selected" : ""}>${y} (CII ${CII_BY_FY[y]})</option>`).join("")}</select>
+<select id="fySell">${Object.keys(CII_BY_FY).map((y) => `<option value="${y}"${y === "2026-27" ? " selected" : ""}>${y} (CII ${CII_BY_FY[y]})</option>`).join("")}</select>
 <label for="slab">Income-tax slab if debt/STCG as income (%)</label><input id="slab" type="number" value="30" min="0" max="40" />
 <button type="button" class="primary" id="go">Compare tax</button>
 <div class="stats" id="stats" style="margin-top:12px"></div>
@@ -126,7 +126,7 @@ document.getElementById('go').onclick=()=>{
     const taxFlat=gainFlat*0.125*cess, taxIdx=gainIdx*0.20*cess;
     const better=taxIdx<taxFlat?'20% with indexation':'12.5% without indexation';
     stats.innerHTML='<div class="stat"><strong>'+fmt(taxFlat)+'</strong>12.5% without indexation</div><div class="stat"><strong>'+fmt(taxIdx)+'</strong>20% with CII</div><div class="stat"><strong>'+fmt(costIdx)+'</strong>Indexed cost</div><div class="stat"><strong>'+better+'</strong>Lower tax path</div>';
-    out.textContent='Indexed cost = purchase × CII(sale) ÷ CII(purchase). Eligible pre-23 Jul 2024 property for resident individuals/HUF — confirm with a CA. CII for FY 2026–27 is not used until notified.';
+    out.textContent='Indexed cost = purchase × CII(sale) ÷ CII(purchase). Eligible pre-23 Jul 2024 property for resident individuals/HUF — confirm with a CA.';
   }
   ${done}
 };
@@ -138,13 +138,13 @@ document.getElementById('go').click();
       file: "fd-vs-liquid-fund-calculator.html",
       category: "india",
       title: "FD vs Liquid / Arbitrage Fund Post-Tax Return — India",
-      desc: "Compare post-tax maturity for a bank FD taxed at slab rate vs a liquid/arbitrage fund with equity-style capital gains (illustration).",
+      desc: "Compare a bank FD with a liquid or arbitrage fund after tax. FD interest and liquid fund gains are taxed at your slab rate, arbitrage funds at the lower rates for shares.",
       card: "FD vs liquid fund",
       cardDesc: "Post-tax yield compare.",
       body: `<h1>FD vs liquid / arbitrage fund (post-tax)</h1>
-<p class="prose" style="font-size:0.9rem">FD interest taxed at slab; many liquid/arbitrage funds may qualify for equity-style LTCG—confirm fund category with your advisor.</p>
 ${ad}
 <div class="tool-panel" data-share-calc data-copy-summary data-compare-calc>
+<label for="kind">Fund type</label><select id="kind"><option value="liquid" selected>Liquid fund (taxed at your slab)</option><option value="arb">Arbitrage fund (taxed like shares)</option></select>
 <label><input type="checkbox" id="compare" /> Compare two scenarios (A vs B)</label>
 <div class="compare-grid">
 <div>
@@ -172,9 +172,12 @@ function fmt(n){ return '₹'+Math.round(n).toLocaleString('en-IN'); }
 function net(P,r,lf,y,slab){
   const fdGross=P*Math.pow(1+r,y), fdNet=P+(fdGross-P)*(1-slab*1.04);
   const liqGross=P*Math.pow(1+lf,y), liqGain=liqGross-P;
-  const liqNet=P+liqGain-Math.max(0,liqGain-125000)*0.125*1.04;
+  // Liquid funds bought since April 2023: slab rate. Arbitrage funds: 20% up to 12 months, then 12.5% above ₹1.25 lakh.
+  const arb=document.getElementById('kind').value==='arb';
+  const liqNet=P+liqGain-(arb?(y>1?Math.max(0,liqGain-125000)*0.125:liqGain*0.2):liqGain*slab)*1.04;
   return {fdNet, liqNet, diff:liqNet-fdNet};
 }
+document.getElementById('kind').onchange=()=>document.getElementById('go').click();
 document.getElementById('compare').onchange=()=>{ document.getElementById('scene-b').hidden=!document.getElementById('compare').checked; document.getElementById('go').click(); };
 document.getElementById('go').onclick=()=>{
   const A=net(+document.getElementById('principal').value,+document.getElementById('rate').value/100,+document.getElementById('lf').value/100,+document.getElementById('years').value,+document.getElementById('slab').value/100);

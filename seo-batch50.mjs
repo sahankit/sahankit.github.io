@@ -202,7 +202,7 @@ export const batch50PageSeo = {
             ["Professional / technical fees", "194J", "10% / 2% (as applicable)"],
             ["Contractor (individual)", "194C", "1%"],
             ["Contractor (others)", "194C", "2%"],
-            ["Commission / brokerage", "194H", "5%"],
+            ["Commission / brokerage", "194H", "2%"],
             ["Rent (land/building)", "194-I", "10%"],
           ],
         },
@@ -234,7 +234,7 @@ export const batch50PageSeo = {
       "car emi calculator, car loan emi calculator, auto loan calculator india, vehicle emi calculator, car loan calculator online",
     sitemapPriority: "0.91",
     directAnswer:
-      "EMI = P × r × (1+r)^n / ((1+r)^n − 1), where P is loan amount (price − down payment), r monthly rate, n months. Example: ₹8 lakh loan at 10% for 5 years ≈ ₹16,992 EMI.",
+      "EMI = P × r × (1+r)^n / ((1+r)^n − 1), where P is loan amount (price − down payment), r monthly rate, n months. Example: ₹8 lakh loan at 10% for 5 years ≈ ₹16,998 EMI.",
     sections: [
       {
         h2: "Car loan vs personal loan EMI",

@@ -27,7 +27,17 @@ The calculator shows **total invested**, **estimated gains**, and **maturity val
 - 12% expected return  
 - 15 years  
 
-You invest ₹18 lakh of principal. Compounding on monthly instalments can push the projected corpus well above that—use the live tool to see the exact split for your inputs.
+| Return a year | You pay in | Growth | Value after 15 years |
+| --- | --- | --- | --- |
+| 8% | ₹18 lakh | ₹16.8 lakh | ₹34.8 lakh |
+| 10% | ₹18 lakh | ₹23.8 lakh | ₹41.8 lakh |
+| 12% | ₹18 lakh | ₹32.5 lakh | ₹50.5 lakh |
+
+Two points more or less of return change the result by several lakh rupees. So plan with the lower figure and see the rest as a bonus.
+
+### What waiting costs
+
+If you start five years later and save for only 10 years at 12%, the same ₹10,000 a month grows to about ₹23.2 lakh. You pay in ₹6 lakh less, but you end with ₹27.2 lakh less, because the early payments have the most time to grow.
 
 ## SIP vs lumpsum (when to use which)
 

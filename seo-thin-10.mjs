@@ -3,6 +3,8 @@
  * the tables point to, and every worked figure is calculated here with the same formulas.
  */
 
+import { seoLabDepth } from "./seo-thin-14.mjs";
+
 const n0 = (n, loc = "en-US") => Math.round(n).toLocaleString(loc);
 const n2 = (n, loc = "en-US") => n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -61,6 +63,7 @@ const courseGrade = (78 * 40 + 85 * 20 + 70 * 40) / 100;
 const bits = (len, pool) => (len * Math.log2(pool)).toFixed(0);
 
 export const hubPageDepth = {
+  "seo-lab/index.html": seoLabDepth,
   "africa/index.html": {
     sections: [
       {

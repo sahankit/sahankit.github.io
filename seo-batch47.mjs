@@ -43,11 +43,11 @@ export const batch47PageSeo = {
   "fd-vs-liquid-fund-calculator.html": {
     metaTitle: "FD vs Liquid Fund Post-Tax Return Calculator India",
     metaDescription:
-      "Compare bank FD after slab tax vs liquid/arbitrage fund with LTCG-style tax on gains. Illustration for surplus cash parking.",
+      "Compare a bank FD with a liquid or arbitrage fund after tax. FD interest and liquid fund gains are taxed at your slab rate, arbitrage funds at the lower rates for shares.",
     directAnswer:
-      "FD interest is taxed at your income slab (plus 4% cess). Liquid or arbitrage funds may qualify for equity capital gains rules depending on fund classification—post-tax return can beat FDs for higher slabs when holding >1 year.",
+      "Compare a bank FD with a liquid or arbitrage fund after tax. FD interest and liquid fund gains are taxed at your slab rate, arbitrage funds at the lower rates for shares.",
     geoFormula:
-      "FD post-tax ≈ principal + interest × (1 − slab × 1.04). Liquid fund post-tax ≈ principal + gain − max(0, gain − ₹1.25L) × 12.5% × 1.04 (simplified equity LTCG path).",
+      "FD or liquid fund after tax = amount + gain × (1 − slab × 1.04). Arbitrage fund after tax = amount + gain − tax, with 20% up to 12 months and 12.5% above ₹1.25 lakh after that, plus 4% cess.",
     keywords: "fd vs liquid fund calculator, fd vs arbitrage fund tax, post tax fd return india",
     related: [
       { href: "/fd-calculator/", label: "FD calculator" },

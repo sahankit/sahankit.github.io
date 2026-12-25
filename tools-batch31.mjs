@@ -149,7 +149,7 @@ ${ad}
 <option value="2">194J technical / call centre — 2%</option>
 <option value="1">194C contractor (individual/HUF) — 1%</option>
 <option value="2c">194C contractor (others) — 2%</option>
-<option value="5">194H commission / brokerage — 5%</option>
+<option value="2h">194H commission / brokerage — 2%</option>
 <option value="10r">194-I rent (land/building) — 10%</option>
 <option value="2r">194-I rent (plant/machinery) — 2%</option>
 <option value="custom">Custom rate</option>
@@ -164,7 +164,7 @@ ${ad}
 <p id="out" class="prose" style="margin-top:12px;font-size:0.9rem"></p>
 </div>
 <script>
-const map={ '10':10,'2':2,'1':1,'2c':2,'5':5,'10r':10,'2r':2 };
+const map={ '10':10,'2':2,'1':1,'2c':2,'2h':2,'10r':10,'2r':2 };
 document.getElementById('sec').onchange=function(){
   const v=this.value;
   if(v!=='custom') document.getElementById('rate').value=map[v];
