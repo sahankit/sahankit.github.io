@@ -3,7 +3,7 @@
 const done =
   "window.__toolCompleteFired=true;document.dispatchEvent(new CustomEvent('tool:complete'));";
 
-function vatTool({ path, file, title, desc, card, cardDesc, h1, currency, rate, rateLabel, note, fmtLocale }) {
+function vatTool({ path, file, title, desc, card, cardDesc, h1, currency, rate, rateLabel, note, fmtLocale, decimals = 2 }) {
   return {
     path,
     file,
@@ -18,7 +18,7 @@ function vatTool({ path, file, title, desc, card, cardDesc, h1, currency, rate, 
 <div class="tool-panel" data-share-calc data-copy-summary>
 <label for="mode">Amount type</label>
 <select id="mode"><option value="ex" selected>Amount excludes VAT</option><option value="in">Amount includes VAT</option></select>
-<label for="amt">Amount (${currency})</label><input id="amt" type="number" min="0" step="0.01" value="1000" />
+<label for="amt">Amount (${currency})</label><input id="amt" type="number" min="0" step="${decimals === 3 ? "0.001" : "0.01"}" value="1000" />
 <button type="button" class="primary" id="go">Calculate VAT</button>
 <div class="stats" style="margin-top:12px">
 <div class="stat"><strong id="base">—</strong>Net (excl. VAT)</div>
@@ -28,7 +28,7 @@ function vatTool({ path, file, title, desc, card, cardDesc, h1, currency, rate, 
 <p id="out" class="prose" style="margin-top:12px;font-size:0.9rem"></p>
 </div>
 <script>
-function fmt(n){ return '${currency} '+n.toLocaleString('${fmtLocale}',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmt(n){ return '${currency} '+n.toLocaleString('${fmtLocale}',{minimumFractionDigits:${decimals},maximumFractionDigits:${decimals}}); }
 document.getElementById('go').onclick=function(){
   const raw=+document.getElementById('amt').value;
   const inc=document.getElementById('mode').value==='in';
@@ -67,6 +67,7 @@ export function batch53Tools(ad) {
         rateLabel: "10%",
         note: "Bahrain’s standard VAT rate is <strong>10%</strong> (raised from 5% in January 2022). Illustration only—confirm with the National Bureau for Revenue.",
         fmtLocale: "en-BH",
+        decimals: 3,
       })
     ),
     inject(
@@ -83,6 +84,7 @@ export function batch53Tools(ad) {
         rateLabel: "5%",
         note: "Oman’s standard VAT rate is <strong>5%</strong>. Add or remove VAT for quotes and invoices—confirm with the Tax Authority.",
         fmtLocale: "en-OM",
+        decimals: 3,
       })
     ),
     inject(
@@ -113,7 +115,7 @@ export function batch53Tools(ad) {
         currency: "₦",
         rate: 0.075,
         rateLabel: "7.5%",
-        note: "Nigeria’s standard VAT rate is <strong>7.5%</strong>. Zero-rated and exempt supplies differ—confirm with FIRS / your state.",
+        note: "Nigeria’s standard VAT rate is <strong>7.5%</strong>. Zero-rated and exempt supplies differ—confirm with the Nigeria Revenue Service (NRS).",
         fmtLocale: "en-NG",
       })
     ),
@@ -313,8 +315,8 @@ ${ad}
 <script>
 function fmt(n){ return 'GHS '+Math.round(n).toLocaleString('en-GH'); }
 function ghanaMonthly(m){
-  // Common GRA-style monthly chargeable income bands (verify live)
-  const bands=[[490,0],[110,0.05],[130,0.10],[3500,0.175],[16000,0.25],[36000,0.30],[Infinity,0.35]];
+  // GRA monthly bands from 1 September 2026 (Act 1178)
+  const bands=[[588,0],[80,0.05],[100,0.10],[2900,0.175],[16000,0.25],[30332,0.30],[Infinity,0.35]];
   let left=m, tax=0;
   for(const [w,r] of bands){ const slice=Math.min(Math.max(left,0),w); tax+=slice*r; left-=slice; if(left<=0) break; }
   return tax;

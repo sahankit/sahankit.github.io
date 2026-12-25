@@ -29,6 +29,7 @@ import { thinPageDepth8 } from "./seo-thin-8.mjs";
 import { thinPageDepth9 } from "./seo-thin-9.mjs";
 import { hubPageDepth } from "./seo-thin-10.mjs";
 import { thinPageDepth11 } from "./seo-thin-11.mjs";
+import { thinPageDepth12 } from "./seo-thin-12.mjs";
 import { extraRelated, hasEnglishOnlyLinks } from "./seo-link-boost.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
@@ -300,7 +301,7 @@ for (const [file, depth] of Object.entries(demandPageDepth)) {
 let gateDict = null;
 
 // Guides for the remaining thin tool pages, one group per file.
-for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, guidePageDepth]) {
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, thinPageDepth12, guidePageDepth]) {
   for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
@@ -1044,6 +1045,20 @@ function languagesPageHtml() {
 <section class="home-section" aria-labelledby="languages-grid">
 <h2 id="languages-grid" class="sr-only">${t(DEFAULT_LOCALE, "languagesHeading")}</h2>
 <div class="grid grid--compact languages-grid">${cards}</div>
+</section>
+<section class="prose prose--page">
+<h2>What is translated</h2>
+<p>ToolHQ has ${LOCALES.length} languages. In each language you find a home page, the category pages and the tools. Buttons, field names and results are translated. Some longer guides exist only in English, and a page leaves out a part that has no translation yet.</p>
+<h2>How to change the language</h2>
+<ul>
+<li>Use the language menu at the top of any page. It opens the same tool in the other language, if there is a translation.</li>
+<li>Or add the language code to the address. The English age calculator is at <code>/age-calculator/</code>, and the Hindi one is at <a href="/hi/age-calculator/"><code>/hi/age-calculator/</code></a>.</li>
+</ul>
+<h2>How good the translations are</h2>
+<p>Most translations were made with software, so some sentences can sound unnatural. The calculation behind the tool is the same in every language. If a word on a tax or loan page is not clear, compare it with the English page. Arabic pages are laid out from right to left.</p>
+<h2>Language and country are different things</h2>
+<p>A translated tax tool still uses the rules of its own country. The Hindi and the German page of the <a href="/income-tax-calculator/">income tax calculator</a> both work out Indian tax. For other countries, open the tools for <a href="/uk-income-tax-calculator/">the UK</a>, <a href="/germany-income-tax-calculator/">Germany</a>, <a href="/africa/">Africa</a>, <a href="/middle-east/">the Middle East</a> or <a href="/philippines/">the Philippines</a>.</p>
+<p>Did you find a wrong or strange translation? Send us the address of the page and a better version through the <a href="/contact/">contact page</a>.</p>
 </section>`;
 }
 

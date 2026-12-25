@@ -68,6 +68,13 @@ export function buildInfoPages({ siteName, toolCount }) {
       body: `<header class="page-hero"><h1>Terms of use</h1>
 <p class="page-lead">By using ${siteName} you agree to these terms. If you do not agree, please do not use the site.</p></header>
 <div class="prose prose--page">
+<h2>In short</h2>
+<ul>
+<li>The tools are free and need no account.</li>
+<li>Results are estimates. Check important ones with an expert or the official source.</li>
+<li>Use the tools only for legal purposes and with data that you may use.</li>
+<li>The full terms are below. They count if this summary and the terms differ.</li>
+</ul>
 <h2>Service</h2>
 <p>${siteName} provides free browser-based calculators, converters, and reference pages. We may change, add, or remove tools without notice.</p>
 <h2>No professional advice</h2>
@@ -110,6 +117,15 @@ export function buildInfoPages({ siteName, toolCount }) {
 <p>Validators and generators check format—they do not prove that a PAN, IFSC, GSTIN, or other ID is valid, active, or issued to a particular person or business.</p>
 <h2>Third-party links and services</h2>
 <p>Some tools open or call external sites (RDAP, ipify, chat, OSINT search helpers). We do not control those services and are not responsible for their content or policies.</p>
+<h2>Before you use a result</h2>
+<ul>
+<li><strong>Look at the year:</strong> tax rates change. The page names the tax year or the date of its last update.</li>
+<li><strong>Look at the country:</strong> many tools are made for one country only.</li>
+<li><strong>Read what is left out:</strong> the text next to the tool names the cases that it does not cover.</li>
+<li><strong>Try a number you know:</strong> compare the tool with an old payslip, bill or bank letter.</li>
+<li><strong>Ask before you sign or pay:</strong> for a loan, a tax return or a health decision, use the figures of your bank, tax adviser or doctor.</li>
+</ul>
+<p>If a result looks wrong, <a href="/contact/">tell us</a>. We correct mistakes.</p>
 <h2>No endorsement</h2>
 <p>${siteName} is not affiliated with Google, Yahoo, any bank, or any government. Trademarks belong to their owners.</p>
 <p>Related: <a href="/terms/">Terms of use</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a></p>
@@ -133,6 +149,19 @@ export function buildInfoPages({ siteName, toolCount }) {
 <li><strong>Privacy or ads:</strong> describe the issue; see also <a href="/privacy/">privacy policy</a>.</li>
 <li><strong>Abuse:</strong> report unlawful use of embedded tools or impersonation of ${siteName}.</li>
 </ul>
+<h2>A report that we can act on</h2>
+<p>With these four lines we can repeat the problem at once:</p>
+<ul>
+<li>Page: thetoolhq.com/vat-calculator/</li>
+<li>I entered: 100, rate 20%</li>
+<li>I got: 125. I expected: 120</li>
+<li>Browser: Chrome on an Android phone</li>
+</ul>
+<h2>Ideas for a new tool</h2>
+<p>Tell us what you want to work out, which numbers you have and which result you need. An example with the correct answer helps most, because we can test the tool with it. For a tax or fee tool, add the country and a link to the official rule.</p>
+<p>Please do not send passwords, bank details, ID numbers or private documents. We do not need them to find a problem.</p>
+<h2>Questions we cannot answer</h2>
+<p>We cannot tell you which tax option to choose, look up a PAN, a parcel or a bank account, or change a record at a government office. For those, contact your adviser, the bank or the office itself.</p>
 <h2>Publisher</h2>
 <p><strong>${founderLine}</strong><br /><strong>${company}</strong> (${brand})<br />${locality}, India<br /><a href="mailto:${mail}">${mail}</a></p>
 <p>We do not offer phone support. Response times vary; critical security issues are prioritised.</p>

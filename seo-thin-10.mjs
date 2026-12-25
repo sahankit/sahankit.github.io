@@ -72,7 +72,7 @@ export const hubPageDepth = {
             ['<a href="/nigeria-paye-calculator/">Nigeria</a>', "0% on the first ₦800,000 a year, then 15% to 25%", "7.5%"],
             ['<a href="/kenya-paye-calculator/">Kenya</a>', "10% to 35% a month, less KES 2,400 relief", "16%"],
             ['<a href="/south-africa-paye-calculator/">South Africa</a>', "18% to 45% a year, less an age rebate", "15%"],
-            ['<a href="/ghana-paye-calculator/">Ghana</a>', "0% on the first GHS 490 a month, then 5% to 35%", "15%, plus 5% in levies"],
+            ['<a href="/ghana-paye-calculator/">Ghana</a>', "0% on the first GHS 588 a month, then 5% to 35%", "15%, plus 5% in levies"],
             ['<a href="/egypt-income-tax-calculator/">Egypt</a>', "0% on the first EGP 40,000 a year, then 10% to 27.5%", "14%"],
           ],
         },

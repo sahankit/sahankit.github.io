@@ -31,7 +31,7 @@ ${ad}
 </div>
 <script>
 function fmt(n){ return '₱'+n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-function sssEmp(g){ const msc=Math.min(35000,Math.max(5000,g)); return Math.min(1750,msc*0.05); }
+function sssEmp(g){ const msc=Math.min(35000,Math.max(5000,Math.floor((g+250)/500)*500)); return Math.min(1750,msc*0.05); }
 function philhealthEmp(b){ const base=Math.min(100000,Math.max(10000,b)); return base*0.025; }
 function pagibigEmp(g){ if(g<=1500) return g*0.01; return Math.min(200,Math.min(g,10000)*0.02); }
 function birMonthly(t){
@@ -135,14 +135,14 @@ document.getElementById('go').onclick=function(){
   const s=+document.getElementById('salary').value;
   const out=document.getElementById('out');
   if(!(s>=0)){ out.textContent='Enter salary.'; return; }
-  const msc=Math.min(35000,Math.max(s>0?5000:0,s));
+  const msc=s>0?Math.min(35000,Math.max(5000,Math.floor((s+250)/500)*500)):0;
   const ee=Math.min(1750,msc*0.05);
-  const er=msc*0.10;
+  const er=msc*0.10+(msc?(msc<15000?10:30):0); // with Employees' Compensation
   document.getElementById('msc').textContent=fmt(msc);
   document.getElementById('ee').textContent=fmt(ee);
   document.getElementById('er').textContent=fmt(er);
   document.getElementById('total').textContent=fmt(ee+er);
-  out.textContent='Use the official SSS contribution table for your exact MSC bracket and WISP. Self-employed / voluntary rates differ.';
+  out.textContent='The employer amount includes ₱10 or ₱30 for Employees\\' Compensation. Self-employed and voluntary members pay both shares.';
   ${done}
 };
 document.getElementById('go').click();
