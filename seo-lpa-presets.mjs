@@ -208,7 +208,7 @@ const TOPICS = {
             return [label, fmt(o), o < taxNew(1_500_000) ? "Old" : "New"];
           }),
         },
-        paragraphs: ["You need high rent and a home loan together, for example a house in your home town and a rented flat where you work. Most people at this salary do not have both."],
+        paragraphs: ["You need high rent and a home loan together, for example a house in your home town and a rented flat where you work. Most people at this salary do not have both.", "One rule changed in April 2026. Bengaluru, Hyderabad, Pune and Ahmedabad now count as metro cities for HRA. The limit there is 50% of basic pay, no longer 40%."],
       },
       {
         h2: "Comparing an offer of 15 with one of 17",
@@ -295,8 +295,8 @@ const TOPICS = {
           `Your real tax for ₹25 lakh is ${fmt(taxNew(2_500_000))}. The standard deduction and the rebate count only once. You then have to pay ${fmt(taxNew(2_500_000) - twoJobs)} yourself, with interest for paying late.`,
         ],
         list: [
-          "Give your new employer the details of your earlier salary and TDS when you join.",
-          "Collect Form 16 from both companies.",
+          "Give your new employer the details of your earlier salary and TDS when you join. The new Form 122 has a place for them.",
+          "Collect the TDS certificate from both companies. For this tax year it is Form 130, the new name of Form 16.",
           "If tax is still missing, pay it as advance tax by 15 March.",
         ],
       },

@@ -37,8 +37,24 @@ export const batch16PageSeo = {
           ],
         },
       },
+      {
+        h2: "Which cities count as metro in 2026–27",
+        paragraphs: [
+          "The list grew from four cities to eight on 1 April 2026. Tick the metro box if you live in one of these.",
+          "Example for Bengaluru: basic pay ₹9,00,000, HRA ₹4,50,000 and rent ₹5,40,000. At the old 40% limit, ₹3,60,000 was exempt. At 50%, ₹4,50,000 is exempt. In the 30% slab this saves another ₹28,080 of tax.",
+        ],
+        table: {
+          headers: ["City", "Limit until March 2026", "Limit from April 2026"],
+          rows: [
+            ["Delhi, Mumbai, Kolkata, Chennai", "50% of basic pay", "50% of basic pay"],
+            ["Bengaluru, Hyderabad, Pune, Ahmedabad", "40% of basic pay", "50% of basic pay"],
+            ["All other places", "40% of basic pay", "40% of basic pay"],
+          ],
+        },
+      },
     ],
     faqs: [
+      { q: "Are Noida, Gurugram and Thane metro cities for HRA?", a: "No. Only the eight named cities have the 50% limit. For other places the limit is 40%, even when they are next to a metro." },
       { q: "Does HRA apply in the new tax regime?", a: "Generally no—HRA exemption is not available under the new regime. This tool is for old-regime planning." },
       { q: "Is rent receipt mandatory?", a: "Employers and the tax department may require rent agreements and receipts for claimed HRA—this page only estimates math." },
     ],

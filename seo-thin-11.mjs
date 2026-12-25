@@ -71,13 +71,23 @@ export const thinPageDepth11 = {
         table: {
           headers: ["Counts", "Does not count"],
           rows: [
-            ["Train, bus or economy air fare", "Hotel and food"],
+            ["Train, bus or air fare, up to the limits below", "Hotel and food"],
             ["Travel inside India", "Any part of a trip abroad"],
             ["Fare by the shortest route to the farthest place", "Taxi rides and sightseeing at the place"],
             ["You, spouse, children, and dependent parents, brothers and sisters", "Friends and other relatives"],
           ],
         },
         paragraphs: ["You must be on leave from work and travel yourself. A trip that only your family makes does not qualify. For children born after 1 October 1998, only two children count, with an exception for twins after the first child."],
+      },
+      {
+        h2: "How much fare is allowed",
+        list: [
+          "<strong>By air:</strong> the fare for the class that your employer's travel policy gives you.",
+          "<strong>By train, or by road where a train runs:</strong> up to the first-class AC train fare.",
+          "<strong>No train on the route:</strong> the first-class or deluxe bus fare.",
+          "<strong>No public transport at all:</strong> ₹30 for each kilometre, unless the state has its own rate.",
+        ],
+        paragraphs: ["These limits are in rule 278 of the Income-tax Rules, 2026. They always use the shortest route."],
       },
       {
         h2: "Worked example",
@@ -88,7 +98,7 @@ export const thinPageDepth11 = {
       {
         h2: "The block of four years",
         paragraphs: [
-          "Blocks are fixed calendar years and do not start with your job. The present one is 2026 to 2029, and it allows two journeys. If you do not use one, you can carry one journey into the first year of the next block, 2030.",
+          "Blocks are fixed calendar years and do not start with your job. The present one is 2026 to 2029, and it allows two journeys. If you made no claim in a block, you can carry one journey into the first year of the next one. For the block 2022 to 2025 that year is 2026, so the last day to travel is 31 December 2026.",
           "If husband and wife both receive LTA, they cannot both claim the same trip, but each can claim a different one.",
         ],
       },

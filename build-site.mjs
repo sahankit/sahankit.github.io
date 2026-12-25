@@ -29,6 +29,7 @@ import { thinPageDepth8 } from "./seo-thin-8.mjs";
 import { thinPageDepth9 } from "./seo-thin-9.mjs";
 import { hubPageDepth } from "./seo-thin-10.mjs";
 import { thinPageDepth11 } from "./seo-thin-11.mjs";
+import { extraRelated, hasEnglishOnlyLinks } from "./seo-link-boost.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
@@ -794,9 +795,13 @@ function breadcrumbHtml(items) {
   return `<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${lis}</ol></nav>`;
 }
 
+const toolCardName = (slug) => tools.find((x) => x.file === `${slug}.html`)?.card || "";
+
 function relatedCardsHtml(related, self, locale, { workflow = false } = {}) {
   const cards = [];
-  for (const r of related || []) {
+  const main = (related || []).filter((r) => r?.href && r.href !== "/" && r.href !== self).slice(0, 6);
+  const extra = extraRelated(self.replace(/^\/|\/$/g, ""), main, toolCardName, { translated: Boolean(gateDict) });
+  for (const r of [...main, ...extra]) {
     if (!r?.href || r.href === "/" || r.href === self) continue;
     const t = tools.find((x) => canonicalFromFile(x.file) === r.href);
     const hub = micrositeDefs.find((s) => `/${s.slug}/` === r.href);
@@ -809,7 +814,7 @@ function relatedCardsHtml(related, self, locale, { workflow = false } = {}) {
     } else {
       cards.push(toolCardHtml({ href: r.href, title: t?.card || r.label, desc: t?.cardDesc || "", category: t?.category }));
     }
-    if (cards.length >= 6) break;
+    if (cards.length >= 10) break;
   }
   if (!cards.length) return "";
   const loc = locale || DEFAULT_LOCALE;
@@ -2470,7 +2475,8 @@ function translatedOnly(seo, dict) {
 
 /** Page body and options for one locale, or null when everything is translated and the shared ones will do. */
 function gatedLocaleParts(file, entity, dict) {
-  if (!pageSeo[file] || translatedOnly(pageSeo[file], dict) === pageSeo[file]) return null;
+  const allTranslated = !pageSeo[file] || translatedOnly(pageSeo[file], dict) === pageSeo[file];
+  if (allTranslated && !hasEnglishOnlyLinks(file)) return null;
   gateDict = dict;
   try {
     return { main: fullMain(file, entity), opts: pageOpts(file, entity) };
@@ -2706,6 +2712,7 @@ function writeLandingPreset(preset, raw, main) {
     keywords: raw.keywords,
     faqs: raw.faqs,
   });
+  seo.related = [...(seo.related || []), ...extraRelated(preset.file, seo.related, toolCardName)];
   const howTo = raw.howTo?.steps?.length ? raw.howTo : landingPresetHowTo(preset);
   const title = formatDocumentTitle(preset.metaTitle);
   const desc = buildMetaDescription(preset.metaDescription, preset.h1);

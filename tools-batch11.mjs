@@ -134,7 +134,7 @@ ${ad}
   <label for="rent">Rent paid per month (₹, 0 if not renting)</label>
   <input id="rent" type="number" value="25000" step="500" />
 
-  <label><input id="metro" type="checkbox" checked /> Metro city (Delhi, Mumbai, Kolkata, Chennai)</label>
+  <label><input id="metro" type="checkbox" checked /> Metro city (Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad)</label>
 
   <label for="c80d">80D — health insurance (annual ₹)</label>
   <input id="c80d" type="number" value="25000" />
