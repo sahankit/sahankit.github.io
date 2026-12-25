@@ -931,6 +931,11 @@ button.primary {
 }
 
 button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+/* Main link of the preset pages, drawn like the button. */
+a.primary { color: #fff; font-weight: 700; background: linear-gradient(180deg, #0f766e, #115e59); border-radius: var(--radius-sm); }
+a.primary:hover { color: #fff; filter: brightness(1.08); }
+/* Label and value tables: let the label wrap so the value stays on a phone screen. */
+.tool-panel .ref-table td:first-child { white-space: normal; }
 button.primary:active:not(:disabled) { transform: translateY(1px); }
 button.primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
 

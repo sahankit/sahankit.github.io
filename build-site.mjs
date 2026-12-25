@@ -28,6 +28,7 @@ import { thinPageDepth7 } from "./seo-thin-7.mjs";
 import { thinPageDepth8 } from "./seo-thin-8.mjs";
 import { thinPageDepth9 } from "./seo-thin-9.mjs";
 import { hubPageDepth } from "./seo-thin-10.mjs";
+import { thinPageDepth11 } from "./seo-thin-11.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
@@ -298,7 +299,7 @@ for (const [file, depth] of Object.entries(demandPageDepth)) {
 let gateDict = null;
 
 // Guides for the remaining thin tool pages, one group per file.
-for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, guidePageDepth]) {
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, guidePageDepth]) {
   for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
@@ -1524,7 +1525,7 @@ function calc(){
   if(!b||!n){ out.className='error'; out.textContent='Pick a valid date of birth and target date.'; return; }
   if(b>n){ out.className='error'; out.textContent='Date of birth must be on or before the target date.'; return; }
   let y=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), d=n.getDate()-b.getDate();
-  if(d<0){ m--; d+=new Date(n.getFullYear(),n.getMonth(),0).getDate(); }
+  if(d<0){ m--; d=Math.max(0,new Date(n.getFullYear(),n.getMonth(),0).getDate()-b.getDate())+n.getDate(); }
   if(m<0){ y--; m+=12; }
   out.className='';
   out.textContent=plural(y,'year')+', '+plural(m,'month')+', '+plural(d,'day');
@@ -1746,7 +1747,7 @@ function eventDate(events,action){
 function ageFrom(d){
   const n=new Date();
   let y=n.getFullYear()-d.getFullYear(), m=n.getMonth()-d.getMonth(), day=n.getDate()-d.getDate();
-  if(day<0){ m--; day+=new Date(n.getFullYear(),n.getMonth(),0).getDate(); }
+  if(day<0){ m--; day=Math.max(0,new Date(n.getFullYear(),n.getMonth(),0).getDate()-d.getDate())+n.getDate(); }
   if(m<0){ y--; m+=12; }
   const days=Math.floor((n-d)/864e5);
   return {y,m,day,days};

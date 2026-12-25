@@ -100,7 +100,7 @@ export function oldRegimeBreakeven(gross, fixed = { d80d: 25000, nps: 0, other: 
     if (evalExtra(mid).total <= neu.total) hi = mid;
     else lo = mid;
   }
-  const extra = Math.ceil(hi);
+  const extra = Math.ceil(hi - 0.01); // the search ends a hair above the exact amount
   const c80c = Math.min(extra, 150000);
   const hra = Math.max(0, extra - 150000);
   return { possible: true, needed80c: c80c, neededHra: hra, extra, neu, old: evalExtra(extra) };

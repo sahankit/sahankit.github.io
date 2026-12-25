@@ -97,7 +97,7 @@ document.getElementById('go').onclick=function(){
   let years=d2.getFullYear()-d1.getFullYear();
   let months=d2.getMonth()-d1.getMonth();
   let days=d2.getDate()-d1.getDate();
-  if(days<0){ months--; const prev=new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); days+=prev; }
+  if(days<0){ months--; const prev=new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); days=Math.max(0,prev-d1.getDate())+d2.getDate(); }
   if(months<0){ years--; months+=12; }
   const total=Math.round((d2-d1)/86400000);
   document.getElementById('out').textContent=years+' years, '+months+' months, '+days+' days · '+total.toLocaleString('en-IN')+' days in total';
