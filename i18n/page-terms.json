@@ -38,8 +38,30 @@
   "currency-converter": {
    "Markup": "هامش السعر"
   },
+  "daily-compound-interest-calculator": {
+   "Principal": "أصل المبلغ"
+  },
+  "days-between-dates": {
+   "End": "النهاية",
+   "Start": "البداية"
+  },
+  "discord-character-counter": {
+   "Message": "الرسالة"
+  },
+  "english-number-to-words": {
+   "Number": "الرقم"
+  },
+  "feet-inches-to-cm-converter": {
+   "Height": "الطول"
+  },
   "gpa-calculator": {
    "Letter": "الدرجة بالحرف"
+  },
+  "guitar-tuner": {
+   "Stop": "إيقاف"
+  },
+  "hash-generator": {
+   "Text": "النص"
   },
   "ideal-weight-calculator": {
    "Height": "الطول"
@@ -115,14 +137,37 @@
    "Estimate": "হিসাব করুন",
    "Press Estimate . Results update on the page and recalculate as you edit values.": "“হিসাব করুন” চাপুন। ফলাফল পৃষ্ঠাতেই আপডেট হয় এবং মান বদলালে আবার গণনা হয়।"
   },
+  "cooking-converter": {
+   "Enter your details. Fill in Amount , From and To .": "আপনার তথ্য লিখুন। “পরিমাণ”, “যে একক থেকে” ও “যে এককে” ঘর পূরণ করুন।",
+   "Fill in Amount , From and To .": "“পরিমাণ”, “যে একক থেকে” ও “যে এককে” ঘর পূরণ করুন।",
+   "From": "যে একক থেকে",
+   "To": "যে এককে"
+  },
+  "days-between-dates": {
+   "Enter your details. Fill in Start and End .": "আপনার তথ্য লিখুন। “শুরু” ও “শেষ” ঘর পূরণ করুন।",
+   "Fill in Start and End .": "“শুরু” ও “শেষ” ঘর পূরণ করুন।",
+   "Start": "শুরু"
+  },
   "days-between-dates-calculator": {
    "Use": "কোনটি ব্যবহার করবেন"
+  },
+  "final-grade-calculator": {
+   "Weight": "ওয়েটেজ"
   },
   "gpa-calculator": {
    "Letter": "লেটার গ্রেড"
   },
+  "grade-calculator": {
+   "Weight": "ওয়েটেজ"
+  },
+  "guitar-tuner": {
+   "Stop": "থামান"
+  },
   "ideal-weight-calculator": {
    "Height": "উচ্চতা"
+  },
+  "image-cropper": {
+   "Free": "মুক্ত অনুপাত"
   },
   "percentage-calculator": {
    "% of": "%, যদি মোট হয়",
@@ -176,6 +221,21 @@
   "crypto-tax-calculator": {
    "A": "Zudem werden"
   },
+  "ebay-title-character-counter": {
+   "Left of 80": "Übrig von 80"
+  },
+  "english-number-to-words": {
+   "Convert": "Umwandeln"
+  },
+  "final-grade-calculator": {
+   "Weight": "Gewichtung"
+  },
+  "gold-jewellery-price-calculator": {
+   "Enter": "Geben Sie den"
+  },
+  "high-school-gpa-calculator": {
+   "Class": "Kurs"
+  },
   "ideal-weight-calculator": {
    "Height": "Größe"
   },
@@ -183,6 +243,40 @@
    "Format": "Formatieren",
    "Get the result. Press Format . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Formatieren“. Die Ergebnisse werden auf der Seite aktualisiert.",
    "Press Format . Results update on the page.": "Klicken Sie auf „Formatieren“. Die Ergebnisse werden auf der Seite aktualisiert."
+  },
+  "json-to-csv": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
+  "json-to-xml-converter": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
+  "json-to-yaml": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
+  "jwt-decoder": {
+   "Subject": "Subjekt"
+  },
+  "levenshtein-distance": {
+   "Distance": "Distanz berechnen",
+   "First": "Erstes Wort",
+   "Get the result. Press Distance . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Distanz berechnen“. Die Ergebnisse werden auf der Seite aktualisiert.",
+   "Press Distance . Results update on the page.": "Klicken Sie auf „Distanz berechnen“. Die Ergebnisse werden auf der Seite aktualisiert.",
+   "Second": "Zweites Wort",
+   "from": "from"
+  },
+  "loan-comparison": {
+   "Principal": "Kreditbetrag"
+  },
+  "mailto-link-builder": {
+   "Enter your details. Fill in To , Subject and Body .": "Geben Sie Ihre Daten ein. Füllen Sie An, Betreff und Nachrichtentext aus.",
+   "Fill in To , Subject and Body .": "Füllen Sie An, Betreff und Nachrichtentext aus.",
+   "To": "An"
   },
   "percentage-calculator": {
    "What is": "Wie viel sind",
@@ -249,19 +343,44 @@
    "Amount": "Importe",
    "Rate": "Tipo de cambio"
   },
+  "dms-to-decimal": {
+   "S / W": "sur/oeste"
+  },
+  "dog-age-calculator": {
+   "Medium": "Mediano"
+  },
   "emi-calculator": {
    "tool.": "."
   },
   "gpa-calculator": {
    "Letter": "Letra"
   },
+  "headline-analyzer": {
+   "Weak": "Flojo"
+  },
   "ideal-weight-calculator": {
    "Height": "Estatura"
+  },
+  "image-cropper": {
+   "Free": "Libre"
   },
   "json-formatter": {
    "Fix": "Solución",
    "Format": "Formatear",
    "Press Format . Results update on the page.": "Pulse «Formatear». Los resultados se actualizan en la página."
+  },
+  "jwt-decoder": {
+   "Subject": "Sujeto"
+  },
+  "levenshtein-distance": {
+   "from": "from"
+  },
+  "life-insurance-calculator": {
+   "age": "la edad",
+   "health": "la salud"
+  },
+  "margin-calculator": {
+   "None": "Ninguna"
   },
   "percentage-calculator": {
    "What is": "Cuánto es",
@@ -325,14 +444,45 @@
   "fd-calculator": {
    "Tax:": "Impôt :"
   },
+  "fd-vs-liquid-fund-calculator": {
+   "Tax": "Impôt"
+  },
+  "high-school-gpa-calculator": {
+   "Class": "Cours"
+  },
+  "html-formatter": {
+   "Tabs": "Tabulations"
+  },
   "ideal-weight-calculator": {
    "Height": "Taille"
+  },
+  "image-cropper": {
+   "Free": "Libre"
   },
   "json-formatter": {
    "Fix": "Correction"
   },
+  "jwt-decoder": {
+   "Audience": "Audience"
+  },
+  "levenshtein-distance": {
+   "from": "from"
+  },
+  "love-calculator": {
+   "Enter your details. Fill in Your name and Their name .": "Saisissez vos données. Remplissez Votre prénom et Son prénom.",
+   "Fill in Your name and Their name .": "Remplissez Votre prénom et Son prénom.",
+   "Your name": "Votre prénom"
+  },
+  "mean-median-mode-calculator": {
+   "Get the result. Press Summarize . Results update on the page.": "Obtenez le résultat. Appuyez sur « Calculer ». Les résultats s’actualisent sur la page.",
+   "Press Summarize . Results update on the page.": "Appuyez sur « Calculer ». Les résultats s’actualisent sur la page.",
+   "Summarize": "Calculer"
+  },
   "mortgage-calculator": {
    "Down payment ($)": "Apport ($)"
+  },
+  "mulch-calculator": {
+   "Depth (inches)": "Épaisseur (pouces)"
   },
   "percentage-calculator": {
    "What is": "Combien font",
@@ -376,11 +526,28 @@
   "compress-pdf": {
    "Original": "मूल"
   },
+  "cooking-converter": {
+   "From": "किससे",
+   "To": "किसमें"
+  },
   "countdown-timer": {
    "Done!": "हो गया!"
   },
+  "days-between-dates": {
+   "End": "अंत की तारीख",
+   "Start": "शुरू की तारीख"
+  },
   "days-between-dates-calculator": {
    "Use": "क्या लें"
+  },
+  "ebay-title-character-counter": {
+   "Leave out:": "ये न लिखें:"
+  },
+  "fd-vs-liquid-fund-calculator": {
+   "Product": "प्रोडक्ट"
+  },
+  "final-grade-calculator": {
+   "Weight": "वेटेज"
   },
   "gpa-calculator": {
    "Letter": "लेटर ग्रेड"
@@ -465,11 +632,23 @@
   "emi-calculator": {
    "tool.": "ini."
   },
+  "etsy-fee-calculator": {
+   "Listing": "Biaya listing"
+  },
+  "final-grade-calculator": {
+   "Weight": "Bobot"
+  },
   "gpa-calculator": {
    "Statistics": "Statistika"
   },
+  "gradient-generator": {
+   "Right": "Kanan"
+  },
   "ideal-weight-calculator": {
    "Height": "Tinggi badan"
+  },
+  "image-cropper": {
+   "Free": "Bebas"
   },
   "image-to-text": {
    "Gujarati": "Bahasa Gujarati",
@@ -477,6 +656,9 @@
    "Marathi": "Bahasa Marathi",
    "Tamil": "Bahasa Tamil",
    "Telugu": "Bahasa Telugu"
+  },
+  "levenshtein-distance": {
+   "from": "from"
   },
   "mortgage-calculator": {
    "Insurance:": "Insurance (asuransi):",
@@ -640,13 +822,28 @@
    "Size": "体の大きさ",
    "Small": "小型"
   },
+  "em-to-px-converter": {
+   "Em": "em"
+  },
   "emi-calculator": {
    "Years": "年"
+  },
+  "feet-inches-to-cm-converter": {
+   "Height": "身長"
+  },
+  "gold-jewellery-price-calculator": {
+   "Enter": "入力するのは、"
   },
   "gpa-calculator": {
    "Course": "科目",
    "Grade": "成績",
    "Letter": "評価"
+  },
+  "grade-calculator": {
+   "score weight": "点数 比重"
+  },
+  "hindi-chat": {
+   "Use": "チャットには"
   },
   "ideal-weight-calculator": {
    "Height": "身長"
@@ -659,6 +856,40 @@
    "Minify": "圧縮",
    "Press Format . Results update on the page.": "「整形」を押します。結果はページ上で更新されます。",
    "Press Minify . Results update on the page.": "「圧縮」を押します。結果はページ上で更新されます。"
+  },
+  "jwt-decoder": {
+   "Claim": "クレーム",
+   "Subject": "主体（Subject）"
+  },
+  "levenshtein-distance": {
+   "First": "1つ目",
+   "Second": "2つ目",
+   "from": "from"
+  },
+  "life-insurance-calculator": {
+   "health": "健康状態"
+  },
+  "line-numbers": {
+   "alpha": "alpha",
+   "beta": "beta",
+   "gamma": "gamma"
+  },
+  "llms-txt-generator": {
+   "For": "対象",
+   "Job": "役割",
+   "file.": "ファイルを使ってください。"
+  },
+  "mailto-link-builder": {
+   "To": "宛先"
+  },
+  "margin-calculator": {
+   ". The": "。"
+  },
+  "mean-median-mode-calculator": {
+   "Get the result. Press Summarize . Results update on the page.": "結果を表示します。「計算する」を押します。結果はページ上で更新されます。",
+   "Mode:": "最頻値：",
+   "Press Summarize . Results update on the page.": "「計算する」を押します。結果はページ上で更新されます。",
+   "Summarize": "計算する"
   },
   "mortgage-calculator": {
    "Insurance:": "保険料（Insurance）:",
@@ -747,13 +978,27 @@
   "days-between-dates-calculator": {
    "Use": "사용할 값"
   },
+  "gold-jewellery-price-calculator": {
+   "Weight": "무게"
+  },
   "ideal-weight-calculator": {
    "Height": "키"
+  },
+  "image-cropper": {
+   "Free": "자유"
+  },
+  "ipv4-to-decimal": {
+   "Decimal": "10진수",
+   "Enter your details. Fill in IPv4 and Decimal .": "세부 정보를 입력하세요. IPv4와 10진수를 입력하세요.",
+   "Fill in IPv4 and Decimal .": "IPv4와 10진수를 입력하세요."
   },
   "json-formatter": {
    "Comments": "주석",
    "Fix": "해결 방법",
    "Mistake": "오류"
+  },
+  "jwt-decoder": {
+   "Subject": "주체(Subject)"
   },
   "mortgage-calculator": {
    "Rate": "금리"
@@ -771,9 +1016,21 @@
   "protein-intake-calculator": {
    "Activity": "활동량"
   },
+  "resume-builder": {
+   "Headline": "직함"
+  },
+  "summariser": {
+   "Headline": "헤드라인"
+  },
   "tdee-calculator": {
    "Activity": "활동량",
    "Height": "키"
+  },
+  "tds-calculator": {
+   "Net payable": "공제 후 지급액"
+  },
+  "text-summarizer": {
+   "Headline": "헤드라인"
   },
   "tip-calculator": {
    "People": "인원수"
@@ -812,15 +1069,48 @@
   "compress-pdf": {
    "Original": "Original"
   },
+  "ebay-title-character-counter": {
+   "Left of 80": "Restantes de 80"
+  },
   "emi-calculator": {
    "tool.": "do site."
+  },
+  "etsy-title-character-counter": {
+   "Left of 140": "Restantes de 140"
+  },
+  "facebook-character-counter": {
+   "Long": "Longa",
+   "Short": "Curta"
   },
   "ideal-weight-calculator": {
    "Height": "Altura"
   },
+  "image-cropper": {
+   "Free": "Livre"
+  },
   "json-formatter": {
    "Format": "Formatar",
    "Press Format . Results update on the page.": "Pressione “Formatar”. Os resultados são atualizados na página."
+  },
+  "json-to-csv": {
+   "true": "true"
+  },
+  "json-to-yaml": {
+   "true": "true"
+  },
+  "jwt-decoder": {
+   "Subject": "Titular (subject)"
+  },
+  "languages": {
+   "hi": "hi"
+  },
+  "levenshtein-distance": {
+   "form": "form",
+   "from": "from"
+  },
+  "md5-hash": {
+   "hello": "hello",
+   "password": "password"
   },
   "percentage-calculator": {
    "What is": "Quanto é",
@@ -882,14 +1172,89 @@
    "≈ ₹8,430": "≈ ₹8430",
    "≈ ₹85,000": "≈ ₹85 000"
   },
+  "fence-calculator": {
+   "Estimate": "Рассчитать",
+   "Get the result. Press Estimate . Results update on the page and recalculate as you edit values.": "Получите результат. Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений.",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений."
+  },
+  "gold-jewellery-price-calculator": {
+   "24 months": "24 месяцев"
+  },
   "gpa-calculator": {
    "Credits": "Кредиты"
+  },
+  "haversine-distance": {
+   "Distance": "Рассчитать расстояние",
+   "Get the result. Press Distance . Results update on the page.": "Получите результат. Нажмите «Рассчитать расстояние». Результаты обновляются на странице.",
+   "Press Distance . Results update on the page.": "Нажмите «Рассчитать расстояние». Результаты обновляются на странице."
   },
   "ideal-weight-calculator": {
    "Height": "Рост"
   },
   "json-formatter": {
    "Format": "Форматировать"
+  },
+  "jwt-decoder": {
+   "Subject": "Субъект"
+  },
+  "levenshtein-distance": {
+   "Distance": "Рассчитать расстояние",
+   "Get the result. Press Distance . Results update on the page.": "Получите результат. Нажмите «Рассчитать расстояние». Результаты обновляются на странице.",
+   "Press Distance . Results update on the page.": "Нажмите «Рассчитать расстояние». Результаты обновляются на странице.",
+   "from": "from"
+  },
+  "life-insurance-calculator": {
+   "Uses the": "Используется"
+  },
+  "llms-txt-generator": {
+   "For": "Для кого"
+  },
+  "loan-comparison": {
+   "Principal": "Сумма кредита"
+  },
+  "mailto-link-builder": {
+   "Build": "Создать ссылку",
+   "Enter your details. Fill in To , Subject and Body .": "Введите свои данные. Заполните поля «Кому», «Тема» и «Текст письма».",
+   "Fill in To , Subject and Body .": "Заполните поля «Кому», «Тема» и «Текст письма».",
+   "Get the result. Press Build . Results update on the page.": "Получите результат. Нажмите «Создать ссылку». Результаты обновляются на странице.",
+   "Press Build . Results update on the page.": "Нажмите «Создать ссылку». Результаты обновляются на странице.",
+   "To": "Кому"
+  },
+  "margin-calculator": {
+   "Cost": "Себестоимость",
+   "Enter your details. Fill in Cost and Selling price .": "Введите свои данные. Заполните поля «Себестоимость» и «Цена продажи».",
+   "Fill in Cost and Selling price .": "Заполните поля «Себестоимость» и «Цена продажи».",
+   "Margin": "Маржа"
+  },
+  "markup-calculator": {
+   "Margin": "Маржа"
+  },
+  "mean-median-mode-calculator": {
+   "Get the result. Press Summarize . Results update on the page.": "Получите результат. Нажмите «Рассчитать». Результаты обновляются на странице.",
+   "Mean": "Среднее",
+   "Mode": "Мода",
+   "Press Summarize . Results update on the page.": "Нажмите «Рассчитать». Результаты обновляются на странице.",
+   "Range": "Размах",
+   "Summarize": "Рассчитать"
+  },
+  "meta-length-checker": {
+   "Enter your details. Fill in Title and Meta description .": "Введите свои данные. Заполните поля «Заголовок» и «Метаописание».",
+   "Fill in Title and Meta description .": "Заполните поля «Заголовок» и «Метаописание».",
+   "Title": "Заголовок"
+  },
+  "meta-tag-generator": {
+   "Enter your details. Fill in Title , Description and Canonical URL .": "Введите свои данные. Заполните поля «Заголовок», «Описание» и «Канонический URL-адрес».",
+   "Fill in Title , Description and Canonical URL .": "Заполните поля «Заголовок», «Описание» и «Канонический URL-адрес».",
+   "Title": "Заголовок"
+  },
+  "mutual-fund-returns-calculator": {
+   "Enter your details. Fill in Investment (₹) , Expected return (% p.a.) and Years .": "Введите свои данные. Заполните поля «Сумма инвестиций (₹)», «Ожидаемая доходность (% годовых)» и «Срок (лет)».",
+   "Fill in Investment (₹) , Expected return (% p.a.) and Years .": "Заполните поля «Сумма инвестиций (₹)», «Ожидаемая доходность (% годовых)» и «Срок (лет)».",
+   "Years": "Срок (лет)"
+  },
+  "password-strength": {
+   "Good": "Хороший",
+   "Strong": "Надежный"
   },
   "percentage-calculator": {
    "to": "→"
@@ -981,11 +1346,22 @@
   "fraction-calculator": {
    "Decimal": "Ondalık sayı"
   },
+  "hex-encoder": {
+   "Hello": "Hello"
+  },
+  "hindi-chat": {
+   "Use": "Sohbet için"
+  },
   "ideal-weight-calculator": {
    "Height": "Boy"
   },
   "json-formatter": {
    "Format": "Biçimlendir"
+  },
+  "levenshtein-distance": {
+   "Distance": "Uzaklık",
+   "Press Distance . Results update on the page.": "“Uzaklık” düğmesine basın. Sonuçlar sayfada güncellenir.",
+   "from": "from"
   },
   "mortgage-calculator": {
    "Rate": "Faiz oranı"
@@ -1075,8 +1451,39 @@
   "days-between-dates-calculator": {
    "Use": "Nên dùng"
   },
+  "epoch-converter": {
+   "Digits": "Số chữ số"
+  },
+  "final-grade-calculator": {
+   "Weight": "Trọng số"
+  },
+  "flappy-bird-game": {
+   "Restart": "Chơi lại"
+  },
+  "gcd-lcm-calculator": {
+   "Division": "Phép chia"
+  },
+  "grade-calculator": {
+   "Weight": "Trọng số"
+  },
   "ideal-weight-calculator": {
    "Height": "Chiều cao"
+  },
+  "jwt-decoder": {
+   "Subject": "Chủ thể"
+  },
+  "languages": {
+   "hi": "hi"
+  },
+  "levenshtein-distance": {
+   "from": "from"
+  },
+  "life-insurance-calculator": {
+   "A": "Người"
+  },
+  "list-shuffler": {
+   "Press Shuffle . Results update on the page.": "Nhấn “Xáo trộn”. Kết quả được cập nhật trên trang.",
+   "Shuffle": "Xáo trộn"
   },
   "percentage-calculator": {
    "What is": "Tính",
@@ -1219,12 +1626,55 @@
   "ebay-title-character-counter": {
    "Left of 80": "距 80 还剩"
   },
+  "emergency-fund-calculator": {
+   "exp": "exp"
+  },
+  "english-number-to-words": {
+   "four": "four",
+   "one": "one",
+   "three": "three",
+   "two": "two"
+  },
+  "feet-inches-to-cm-converter": {
+   "Height": "身高",
+   "hi": "hi",
+   "ja": "ja"
+  },
+  "gold-jewellery-price-calculator": {
+   "Fill in 24K (999) gold rate per 10 g (₹) , Jewellery purity , Weight , Weight unit and Making charges as .": "填写“每 10 克 24K (999) 金价（₹）”、“首饰纯度”、“重量”、“重量单位”和“加工费计算方式”。",
+   "Weight": "重量"
+  },
+  "heart-rate-zone-calculator": {
+   "Max": "最大心率"
+  },
+  "hindi-chat": {
+   "Use": "进入"
+  },
   "ideal-weight-calculator": {
    "Height": "身高"
   },
   "json-formatter": {
    "Format": "格式化",
    "Press Format . Results update on the page.": "点击“格式化”。结果会在页面上更新。"
+  },
+  "jwt-decoder": {
+   "Subject": "主体"
+  },
+  "love-calculator": {
+   "Your name": "您的名字"
+  },
+  "mailto-link-builder": {
+   "Body": "正文",
+   "To": "收件人"
+  },
+  "mean-median-mode-calculator": {
+   "Mean": "平均数",
+   "Mode": "众数",
+   "Range": "极差"
+  },
+  "median-calculator": {
+   "Mean": "平均数",
+   "Mode": "众数"
   },
   "percentage-calculator": {
    "% of": "% ×",
