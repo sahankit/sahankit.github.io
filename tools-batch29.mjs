@@ -22,7 +22,7 @@ ${AI_HINT}${ad}
 <div class="row">
 <div style="flex:1;min-width:120px"><label for="src">From</label>
 <select id="src"><option value="en" selected>English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="hi">Hindi</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="pt">Portuguese</option><option value="ar">Arabic</option></select></div>
-<div style="flex:1;min-width:120px"><label for="tgt">To</label>
+<div style="flex:1;min-width:120px"><label for="tgt">To language</label>
 <select id="tgt"><option value="en">English</option><option value="es" selected>Spanish</option><option value="fr">French</option><option value="de">German</option><option value="hi">Hindi</option><option value="ja">Japanese</option><option value="zh">Chinese</option><option value="pt">Portuguese</option><option value="ar">Arabic</option></select></div>
 </div>
 <button type="button" class="primary" id="go">Translate</button>

@@ -253,7 +253,7 @@ document.getElementById('go').click();
 <h1>Prime factorization</h1>${ad}
 <div class="tool-panel">
   <label for="n">Number</label><input id="n" type="number" value="360" min="2" />
-  <button type="button" class="primary" id="go">Factor</button>
+  <button type="button" class="primary" id="go">Factorize</button>
   <p id="out" class="ok"></p>
 </div>
 <script>

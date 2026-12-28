@@ -41,6 +41,12 @@ assert.match(code, /<pre>\.btn \{ color: red; \}<\/pre>/);
 assert.match(code, />गणना करें</);
 
 const andOnly = localizeHtml(`<p>and</p>`, "hi", new Map([["and", "और"]]));
-assert.match(andOnly, />and</);
+assert.match(andOnly, />और</);
+
+const small = localizeHtml(`<label>To</label><p>the</p>`, "hi", new Map([["To", "तक"], ["the", "x"]]));
+assert.equal(small, `<label>तक</label><p>the</p>`);
+
+const besideCode = localizeHtml(`<p>Enter <code>a.com</code> now</p>`, "hi", new Map([["Enter", "लिखें"], ["now", "अभी"]]));
+assert.equal(besideCode, `<p>लिखें <code>a.com</code> अभी</p>`);
 
 console.log("i18n-html tests passed");

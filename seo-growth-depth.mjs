@@ -477,14 +477,14 @@ export const growthPageDepth = {
       {
         h2: "NI and your State Pension",
         paragraphs: [
-          "You need <strong>35 qualifying years</strong> on your NI record for the full new State Pension and at least <strong>10 years</strong> to get any. A year qualifies if you earn above the Lower Earnings Limit (£6,500 a year in 2025/26), even when your pay is too low to actually pay NI, or if you get credits, for example while claiming Child Benefit for a child under 12 or certain benefits. You can check your record and fill gaps with voluntary Class 3 contributions through your online HMRC account.",
+          "You need <strong>35 qualifying years</strong> on your NI record for the full new State Pension and at least <strong>10 years</strong> to get any. A year qualifies if you earn above the Lower Earnings Limit (£6,708 a year in 2026/27), even when your pay is too low to actually pay NI, or if you get credits, for example while claiming Child Benefit for a child under 12 or certain benefits. You can check your record and fill gaps with voluntary Class 3 contributions through your online HMRC account.",
         ],
       },
     ],
     faqs: [
       { q: "How much National Insurance do I pay on £30,000?", a: "£1,394.40 a year, or £116.20 a month: 8% of the £17,430 between £12,570 and £30,000. Your employer pays a further £3,750." },
       { q: "What is the National Insurance rate for 2026/27?", a: "The employee rate is 8% between £12,570 and £50,270 and 2% above; employers pay 15% above £5,000; the self-employed pay 6% and 2% under Class 4. The thresholds are the same as 2025/26." },
-      { q: "Do I pay National Insurance on a salary under £12,570?", a: "No employee NI is due on earnings up to £12,570 a year (£1,048 a month), but earnings above the Lower Earnings Limit (£6,500 in 2025/26) still give you a qualifying year for the State Pension." },
+      { q: "Do I pay National Insurance on a salary under £12,570?", a: "No employee NI is due on earnings up to £12,570 a year (£1,048 a month), but earnings above the Lower Earnings Limit (£6,708 in 2026/27) still give you a qualifying year for the State Pension." },
       { q: "Why is my NI different every month?", a: "NI is charged on each pay period on its own. Overtime, bonuses or a pay rise in one month change that month's NI, and nothing is averaged out at the end of the tax year." },
       { q: "Do pensioners pay National Insurance?", a: "Not employee NI: it stops at State Pension age, even if you keep working. Employers still pay their share." },
       { q: "How much National Insurance do I pay on £50,000?", a: "£3,014.40 a year, or £251.20 a month, all at 8% because £50,000 is below the £50,270 upper limit." },

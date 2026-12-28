@@ -569,7 +569,7 @@ $('print').onclick=()=>{
       cardDesc: "Draw or type, transparent PNG.",
       body: `<h1>Signature maker</h1>${ad}
 <div class="tool-panel" data-no-live>
-<div class="seg" role="radiogroup" aria-label="Signature mode"><label><input type="radio" name="mode" value="draw" checked /> Draw</label><label><input type="radio" name="mode" value="type" /> Type</label></div>
+<div class="seg" role="radiogroup" aria-label="Signature mode"><label><input type="radio" name="mode" value="draw" checked /> Draw</label><label><input type="radio" name="mode" value="type" /> Type my name</label></div>
 <div id="drawBox"><canvas id="pad" class="sig-pad" aria-label="Signature pad. Draw with your mouse, finger or stylus."></canvas><p class="tool-hint">Sign inside the box with your mouse, finger or stylus.</p></div>
 <div id="typeBox" hidden><label for="name">Your name</label><input id="name" type="text" maxlength="40" placeholder="Type your name" autocomplete="name" /><div class="sig-fonts" id="fonts"></div></div>
 <div class="two-col">
@@ -1155,7 +1155,7 @@ strings();
 </div>
 <div class="two-col">
 <div><label for="sound">Sound</label><select id="sound"><option value="click">Click</option><option value="wood">Woodblock</option><option value="beep">Beep</option></select></div>
-<div><label for="vol">Volume</label><input id="vol" type="range" min="0.05" max="1" step="0.01" value="0.8" /></div>
+<div><label for="vol">Sound level</label><input id="vol" type="range" min="0.05" max="1" step="0.01" value="0.8" /></div>
 </div>
 <label><input type="checkbox" id="accent" checked /> Accent the first beat of each bar</label>
 <div class="row"><button type="button" class="primary" id="go" aria-pressed="false">Start</button><button type="button" class="primary" id="tap">Tap tempo</button></div>

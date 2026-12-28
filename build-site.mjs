@@ -636,7 +636,25 @@ function uiDataAttrs(locale) {
     .join(" ");
 }
 
+/** Give every visible form field without a label a name that screen readers can announce. */
+function labelFields(html) {
+  return html
+    .split(/(<script[\s\S]*?<\/script>|<label\b[\s\S]*?<\/label>)/gi)
+    .map((chunk) => {
+      if (/^<(?:script|label)\b/i.test(chunk)) return chunk;
+      return chunk.replace(/<(input|select|textarea)\b([^>]*?)(\s*\/?)>/gi, (full, tag, attrs, end) => {
+        if (/\baria-label(?:ledby)?=|\btype="(?:hidden|button|submit)"/i.test(attrs)) return full;
+        const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+        if (id && html.includes(`for="${id}"`)) return full;
+        const name = attrs.match(/\bplaceholder="([^"]+)"/)?.[1] || (/\breadonly\b/i.test(attrs) || id === "out" ? "Result" : "Input");
+        return `<${tag}${attrs} aria-label="${name}"${end}>`;
+      });
+    })
+    .join("");
+}
+
 function page(urlPath, title, desc, mainHtml, breadcrumb = "", opts = {}) {
+  mainHtml = labelFields(mainHtml);
   title = formatDocumentTitle(title);
   const canonicalPath = opts.canonical || urlPath;
   const lang = opts.lang || DEFAULT_LOCALE;
@@ -1376,7 +1394,7 @@ calc();
   </section>
   <section class="calc-row" aria-labelledby="pc3">
     <h2 id="pc3">Percentage increase or decrease</h2>
-    <div class="calc-line">From <input id="a3" type="number" step="any" inputmode="decimal" value="800" aria-label="Old value" /> to <input id="b3" type="number" step="any" inputmode="decimal" value="1000" aria-label="New value" /></div>
+    <div class="calc-line">From <input id="a3" type="number" step="any" inputmode="decimal" value="800" aria-label="Old value" /> → <input id="b3" type="number" step="any" inputmode="decimal" value="1000" aria-label="New value" /></div>
     <output id="o3" class="calc-answer"></output>
   </section>
   <section class="calc-row" aria-labelledby="pc4">

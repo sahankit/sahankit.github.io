@@ -209,7 +209,7 @@ export const batch34PageSeo = {
       {
         h2: "Draw or type your signature",
         paragraphs: [
-          "<strong>Draw</strong> with a mouse, trackpad, stylus or your finger on a phone—strokes are smoothed so they look natural. Use Undo to remove the last stroke. <strong>Type</strong> your name and pick from six handwriting fonts for a neat typed signature.",
+          "<strong>Draw</strong> with a mouse, trackpad, stylus or your finger on a phone—strokes are smoothed so they look natural. Use Undo to remove the last stroke. <strong>Type my name:</strong> pick from six handwriting fonts for a neat typed signature.",
           "Download a <strong>transparent PNG</strong> to place over documents in Word, Google Docs or PDF editors, or a <strong>JPG with a white background</strong> for forms that require JPG. The image is trimmed to your signature and saved at high resolution.",
         ],
       },

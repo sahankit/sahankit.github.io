@@ -5,7 +5,8 @@ const SKIP_CHUNK =
   /^(<(?:script|style|pre|code|kbd)\b|<div class="lang-switcher">)/i;
 const SKIP_SPLIT =
   /(<(?:script|style)[\s\S]*?<\/(?:script|style)>|<div class="lang-switcher">[\s\S]*?<\/div>|<(?:pre|code|kbd)\b[\s\S]*?<\/(?:pre|code|kbd)>)/gi;
-const FUNCTION_WORD = /^(and|or|the|a|an|to|of|in|on|for|vs|vs\.|by|at|as)$/i;
+/** Too short to translate without context. Field labels "To" and "For" are allowed. */
+const FUNCTION_WORD = /^(the|a|an|to|of|in|on|for|vs|vs\.|by|at|as)$/i;
 const META_CONTENT =
   /(<meta\b[^>]*(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*\bcontent=")([^"]*)("[^>]*>)/gi;
 const META_CONTENT_FIRST =
@@ -16,7 +17,7 @@ export function extractTextStrings(html) {
   const chunks = String(html).split(SKIP_SPLIT);
   for (const chunk of chunks) {
     if (SKIP_CHUNK.test(chunk)) continue;
-    for (const m of chunk.matchAll(/>([^<]*[A-Za-z][^<]*)</g)) {
+    for (const m of `>${chunk}<`.matchAll(/>([^<]*[A-Za-z][^<]*)</g)) {
       const core = decode(m[1]).replace(/\s+/g, " ").trim();
       if (shouldTranslate(core)) found.add(core);
     }
@@ -37,12 +38,13 @@ export function localizeHtml(html, locale, dict) {
   return parts
     .map((chunk) => {
       if (SKIP_CHUNK.test(chunk)) return chunk;
-      let out = rewriteHrefs(chunk, locale);
+      // The outer ">" and "<" let text that touches a code sample match as a text node.
+      let out = `>${rewriteHrefs(chunk, locale)}<`;
       out = replaceText(out, dict);
       out = replaceAttrs(out, dict);
       out = replaceMeta(out, dict);
       out = replaceFaqTemplates(out, dict, locale);
-      return out;
+      return out.slice(1, -1);
     })
     .join("");
 }
@@ -52,9 +54,9 @@ export function rewriteHrefs(html, locale) {
 }
 
 export function shouldTranslate(s) {
-  if (!s || s.length < 2 || s.length > 500) return false;
+  if (!s || s.length < 2 || s.length > 800) return false;
   if (!/[A-Za-z]/.test(s)) return false;
-  if (FUNCTION_WORD.test(s)) return false;
+  if (FUNCTION_WORD.test(s) && s !== "To" && s !== "For") return false;
   if (/^[A-Z0-9+./\-]+$/.test(s) && s.length <= 8) return false;
   if (/^https?:\/\//i.test(s)) return false;
   if (/[{}]/.test(s) && /:[^;]+;/.test(s)) return false;

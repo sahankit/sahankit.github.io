@@ -161,8 +161,12 @@ export function webPageNode(title, desc, canonicalPath, base, inLanguage = "en")
 }
 
 /** Tool name for mid-sentence use: "Word counter" → "word counter", but "EMI calculator" / "PDF to Word" keep their casing. */
+const PROPER_FIRST_WORD =
+  /^(?:Africa|Australia|Bahrain|Canada|Egypt|France|Germany|Ghana|India|Ireland|Kenya|Netherlands|Nigeria|Oman|Philippines|Qatar|Saudi|South Africa|Spain|Aadhaar|Amazon|Discord|Etsy|Facebook|Instagram|Levenshtein|Luhn|Morse|Ohm's|Open Graph|Pinterest|Reddit|Roman|Roth|Social Security|Sukanya|Post Office|Telegram|Unicode|Mbps|Nano ID|Pag-IBIG|Flesch)\b/;
+
 export function inSentence(name) {
   const s = String(name ?? "");
+  if (PROPER_FIRST_WORD.test(s) || /^[A-Z][a-z]+[A-Z]/.test(s)) return s;
   return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 }
 
@@ -219,7 +223,9 @@ export function buildMetaDescription(raw, label = "tool") {
   if (!d) d = `Free online ${name}.`;
   if (d.length < 110) {
     if (!d.endsWith(".")) d += ".";
-    d += ` Free ${inSentence(name)} in your browser—no signup or install.`;
+    const offer = `Free ${inSentence(name.replace(/^free\s+/i, ""))} in your browser`;
+    const extra = [` ${offer}—no signup or install.`, ` ${offer}.`].find((x) => d.length + x.length <= 165);
+    if (extra) d += extra;
   }
   if (d.length > 165) {
     d = d.slice(0, 162).replace(/\s+\S*$/, "") + "…";

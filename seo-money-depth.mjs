@@ -52,7 +52,7 @@ export const moneyPageDepth = {
       {
         h2: "EPF interest rate and tax rules",
         list: [
-          "<strong>Interest rate:</strong> 8.25% a year for FY 2024–25, as declared by EPFO's Central Board of Trustees. The rate is set every year, usually after the year starts, so use the calculator's rate field to test other values.",
+          "<strong>Interest rate:</strong> 8.25% a year for FY 2025–26, as declared by EPFO's Central Board of Trustees. The rate is set every year, usually after the year starts, so use the calculator's rate field to test other values.",
           "<strong>Deduction:</strong> your own contribution counts toward the ₹1.5 lakh 80C limit in the old regime. The new regime gives no deduction for it.",
           "<strong>Taxable interest:</strong> interest on your contributions above ₹2.5 lakh a year (₹5 lakh if your employer does not contribute) is taxable every year.",
           "<strong>Employer cap:</strong> employer contributions to EPF, NPS and superannuation above ₹7.5 lakh a year in total are taxable as a perquisite.",
