@@ -2275,6 +2275,14 @@ function localizedMetaDescription(dict, desc, opts) {
   return hit || desc;
 }
 
+/** Words that need a different translation on some pages, e.g. "Height" of a person or of a box. */
+const PAGE_TERMS = JSON.parse(fs.readFileSync(new URL("./i18n/page-terms.json", import.meta.url), "utf8"));
+
+function withPageTerms(dict, locale, englishPath) {
+  const terms = PAGE_TERMS[locale]?.[englishPath.replace(/^\/|\/$/g, "")];
+  return terms ? new Map([...dict, ...Object.entries(terms)]) : dict;
+}
+
 /** Translated pages that search engines may index, listed on the home page of their language. */
 const keptPages = new Map(PREFIX_LOCALES.map((code) => [code, []]));
 
@@ -2283,7 +2291,7 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
   for (const code of PREFIX_LOCALES) {
     const meta = localeMeta(code);
     const urlPath = localePath(code, englishPath);
-    const dict = dictFor(code);
+    const dict = withPageTerms(dictFor(code), code, englishPath);
     const gated = sharedOpts.gate?.(dict);
     const main = gated ? gated.main : sharedMain;
     const opts = gated ? { ...sharedOpts, ...gated.opts } : sharedOpts;

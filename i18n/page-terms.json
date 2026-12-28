@@ -1,0 +1,425 @@
+{
+ "ar": {
+  "bmi-calculator": {
+   "Height": "الطول"
+  },
+  "bmr-calculator": {
+   "Height": "الطول"
+  },
+  "calorie-calculator": {
+   "Height": "الطول"
+  },
+  "compress-pdf": {
+   "Original": "الأصلي"
+  },
+  "ideal-weight-calculator": {
+   "Height": "الطول"
+  },
+  "percentage-calculator": {
+   "What is": "كم تساوي",
+   "Whole": "القيمة الكلية",
+   "is what % of": "تمثل كم % من",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "الطول"
+  }
+ },
+ "bn": {
+  "bmi-calculator": {
+   "Healthy": "স্বাস্থ্যকর",
+   "Height": "উচ্চতা"
+  },
+  "bmr-calculator": {
+   "Height": "উচ্চতা",
+   "Moderate": "মাঝারি"
+  },
+  "calorie-calculator": {
+   "Activity": "শারীরিক সক্রিয়তা",
+   "Height": "উচ্চতা",
+   "Moderate": "মাঝারি"
+  },
+  "ideal-weight-calculator": {
+   "Height": "উচ্চতা"
+  },
+  "percentage-calculator": {
+   "% of": "%, যদি মোট হয়",
+   "From": "পুরাতন মান:",
+   "What is": "কত হবে",
+   "Whole": "মোট",
+   "is what % of": "কত শতাংশ, যদি মোট হয়",
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "শারীরিক সক্রিয়তা"
+  },
+  "tdee-calculator": {
+   "Activity": "শারীরিক সক্রিয়তা",
+   "Height": "উচ্চতা",
+   "Moderate": "মাঝারি"
+  }
+ },
+ "de": {
+  "bmi-calculator": {
+   "Height": "Größe"
+  },
+  "bmr-calculator": {
+   "Height": "Größe"
+  },
+  "calorie-calculator": {
+   "Height": "Größe"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Größe"
+  },
+  "percentage-calculator": {
+   "What is": "Wie viel sind",
+   "is what % of": "ist wie viel % von",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "Größe"
+  }
+ },
+ "es": {
+  "bmi-calculator": {
+   "Height": "Estatura"
+  },
+  "bmr-calculator": {
+   "Height": "Estatura",
+   "Moderate": "Moderado"
+  },
+  "calorie-calculator": {
+   "Height": "Estatura",
+   "Moderate": "Moderado"
+  },
+  "compress-pdf": {
+   "Original": "Original",
+   "Strong": "Fuerte"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "Fuerte"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Estatura"
+  },
+  "percentage-calculator": {
+   "What is": "Cuánto es",
+   "Whole": "Total",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "Estatura",
+   "Moderate": "Moderado"
+  }
+ },
+ "fr": {
+  "bmi-calculator": {
+   "Healthy": "Poids santé",
+   "Height": "Taille"
+  },
+  "bmr-calculator": {
+   "Height": "Taille"
+  },
+  "calorie-calculator": {
+   "Height": "Taille"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Taille"
+  },
+  "percentage-calculator": {
+   "What is": "Combien font",
+   "is what % of": "représente quel % de",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "Taille"
+  }
+ },
+ "hi": {
+  "bmi-calculator": {
+   "Height": "लंबाई"
+  },
+  "bmr-calculator": {
+   "Height": "लंबाई"
+  },
+  "calorie-calculator": {
+   "Height": "लंबाई"
+  },
+  "compress-pdf": {
+   "Original": "मूल"
+  },
+  "ideal-weight-calculator": {
+   "Height": "लंबाई"
+  },
+  "percentage-calculator": {
+   "% of": "%, इस संख्या का:",
+   "From": "शुरुआती मान:",
+   "What is": "निकालें:",
+   "Whole": "कुल",
+   "is what % of": "कितना % है, इस संख्या का:",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "लंबाई"
+  }
+ },
+ "id": {
+  "bmi-calculator": {
+   "Height": "Tinggi badan"
+  },
+  "bmr-calculator": {
+   "Height": "Tinggi badan"
+  },
+  "calorie-calculator": {
+   "Height": "Tinggi badan"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Tinggi badan"
+  },
+  "percentage-calculator": {
+   "What is": "Berapa",
+   "Whole": "Keseluruhan",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "Tinggi badan"
+  }
+ },
+ "ja": {
+  "bmi-calculator": {
+   "Category": "分類",
+   "Healthy": "健康的",
+   "Height": "身長"
+  },
+  "bmr-calculator": {
+   "Height": "身長",
+   "Moderate": "中程度の運動"
+  },
+  "calorie-calculator": {
+   "Activity": "活動レベル",
+   "Height": "身長",
+   "Moderate": "中程度の運動"
+  },
+  "compress-pdf": {
+   "Original": "圧縮前",
+   "Strong": "強力"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "強力"
+  },
+  "ideal-weight-calculator": {
+   "Height": "身長"
+  },
+  "percentage-calculator": {
+   "From": "元の値:",
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "活動レベル"
+  },
+  "tdee-calculator": {
+   "Activity": "活動レベル",
+   "Height": "身長",
+   "Moderate": "中程度の運動"
+  }
+ },
+ "ko": {
+  "bmi-calculator": {
+   "Category": "분류",
+   "Healthy": "정상",
+   "Height": "키"
+  },
+  "bmr-calculator": {
+   "Height": "키"
+  },
+  "calorie-calculator": {
+   "Activity": "활동량",
+   "Height": "키"
+  },
+  "compress-pdf": {
+   "Strong": "강력"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "강력"
+  },
+  "ideal-weight-calculator": {
+   "Height": "키"
+  },
+  "percentage-calculator": {
+   "% of": "% ×",
+   "From": "시작값",
+   "What is": "계산:",
+   "is what % of": "은(는) 다음 수의 몇 %인가요:",
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "활동량"
+  },
+  "tdee-calculator": {
+   "Activity": "활동량",
+   "Height": "키"
+  }
+ },
+ "pt": {
+  "bmi-calculator": {
+   "Height": "Altura"
+  },
+  "bmr-calculator": {
+   "Height": "Altura"
+  },
+  "calorie-calculator": {
+   "Height": "Altura"
+  },
+  "compress-pdf": {
+   "Original": "Original"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Altura"
+  },
+  "percentage-calculator": {
+   "What is": "Quanto é",
+   "is what % of": "é quantos % de",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "Altura"
+  }
+ },
+ "ru": {
+  "bmi-calculator": {
+   "Healthy": "Здоровый вес",
+   "Height": "Рост"
+  },
+  "bmr-calculator": {
+   "Height": "Рост",
+   "Moderate": "Умеренная активность"
+  },
+  "calorie-calculator": {
+   "Activity": "Активность",
+   "Height": "Рост",
+   "Moderate": "Умеренная активность"
+  },
+  "compress-pdf": {
+   "Strong": "Сильное"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "Сильное"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Рост"
+  },
+  "percentage-calculator": {
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "Активность"
+  },
+  "tdee-calculator": {
+   "Activity": "Активность",
+   "Height": "Рост",
+   "Moderate": "Умеренная активность"
+  }
+ },
+ "tr": {
+  "bmi-calculator": {
+   "Height": "Boy"
+  },
+  "bmr-calculator": {
+   "Height": "Boy"
+  },
+  "calorie-calculator": {
+   "Activity": "Aktivite",
+   "Height": "Boy"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Boy"
+  },
+  "percentage-calculator": {
+   "% of": "oranı, şu sayı için kaç eder:",
+   "From": "Başlangıç:",
+   "What is": "Yüzde",
+   "is what % of": "sayısı, şu sayının yüzde kaçı:",
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "Aktivite"
+  },
+  "tdee-calculator": {
+   "Activity": "Aktivite",
+   "Height": "Boy"
+  }
+ },
+ "vi": {
+  "bmi-calculator": {
+   "Category": "Phân loại",
+   "Healthy": "Khỏe mạnh",
+   "Height": "Chiều cao"
+  },
+  "bmr-calculator": {
+   "Height": "Chiều cao",
+   "Moderate": "Vận động vừa"
+  },
+  "calorie-calculator": {
+   "Activity": "Mức độ vận động",
+   "Height": "Chiều cao",
+   "Moderate": "Vận động vừa"
+  },
+  "compress-pdf": {
+   "Strong": "Mạnh"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "Mạnh"
+  },
+  "ideal-weight-calculator": {
+   "Height": "Chiều cao"
+  },
+  "percentage-calculator": {
+   "What is": "Tính",
+   "Whole": "Tổng",
+   "to": "→"
+  },
+  "protein-intake-calculator": {
+   "Activity": "Mức độ vận động"
+  },
+  "tdee-calculator": {
+   "Activity": "Mức độ vận động",
+   "Height": "Chiều cao",
+   "Moderate": "Vận động vừa"
+  }
+ },
+ "zh": {
+  "bmi-calculator": {
+   "Height": "身高"
+  },
+  "bmr-calculator": {
+   "Height": "身高",
+   "Moderate": "中度运动"
+  },
+  "calorie-calculator": {
+   "Height": "身高",
+   "Moderate": "中度运动"
+  },
+  "compress-pdf": {
+   "Original": "原始大小",
+   "Strong": "强力"
+  },
+  "compress-pdf-under-200kb": {
+   "Strong": "强力"
+  },
+  "ideal-weight-calculator": {
+   "Height": "身高"
+  },
+  "percentage-calculator": {
+   "% of": "% ×",
+   "What is": "计算",
+   "Whole": "总数",
+   "is what % of": "占多少 %，总数为",
+   "to": "→"
+  },
+  "tdee-calculator": {
+   "Height": "身高",
+   "Moderate": "中度运动"
+  }
+ }
+}
