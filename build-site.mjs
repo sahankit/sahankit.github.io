@@ -215,7 +215,7 @@ import {
 
 import { extractTextStrings, localizeHtml } from "./i18n-html.mjs";
 import { ensureTranslations, dictFor } from "./i18n-translate.mjs";
-import { keepTranslation } from "./seo-locale-keep.mjs";
+import { keepTranslation, MORE_PAGES_HEADING } from "./seo-locale-keep.mjs";
 
 const pageSeo = {
   ...corePageSeo,
@@ -910,6 +910,9 @@ function toolFinderHtml(locale = DEFAULT_LOCALE) {
 </section>`;
 }
 
+/** Replaced by linkKeptPages once every translated page is written. */
+const KEPT_PAGES_MARK = "<!--kept-pages-->";
+
 function buildHomeMain(locale = DEFAULT_LOCALE, homeCards = {}, dict = null) {
   const { popularHtml = "", featuredHubsHtml = "", otherHubsHtml = "" } = homeCards;
   const note = t(locale, "toolsNote");
@@ -991,7 +994,7 @@ ${otherHubsHtml ? `<details class="more-hubs"><summary>${t(locale, "moreHubs")}<
     })
     .join("")}</div>
 </section>
-${locale === DEFAULT_LOCALE ? renderSeoHtml(indexSeo) : ""}`;
+${locale === DEFAULT_LOCALE ? renderSeoHtml(indexSeo) : KEPT_PAGES_MARK}`;
 }
 
 function buildHomePage(locale) {
@@ -2254,6 +2257,9 @@ function localizedMetaDescription(dict, desc, opts) {
   return hit || desc;
 }
 
+/** Translated pages that search engines may index, listed on the home page of their language. */
+const keptPages = new Map(PREFIX_LOCALES.map((code) => [code, []]));
+
 function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sharedOpts = {}) {
   if (process.env.SKIP_LOCALES === "1") return;
   for (const code of PREFIX_LOCALES) {
@@ -2270,17 +2276,24 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
     const locDesc = localizedMetaDescription(dict, desc, opts);
     const locMain = withLeadFallback(main, opts, dict);
     const baseNoindex = typeof opts.noindexFor === "function" ? opts.noindexFor(code) : opts.noindex;
+    const noindex = Boolean(baseNoindex || untranslated || !keepTranslation(code, englishPath));
+    const canonical = localePath(code, opts.canonical || englishPath);
+    if (!noindex && canonical === urlPath) {
+      const label = opts.seoLabel ? trDict(dict, opts.seoLabel) : "";
+      const name = label && label !== opts.seoLabel ? label : locTitle.split(/\s+[—–|]\s+/)[0].trim();
+      keptPages.get(code).push({ href: urlPath, name });
+    }
     const html = localizeHtml(
       page(urlPath, locTitle, locDesc, locMain, breadcrumb, {
         ...localizePageOpts({ ...opts, jsonDesc: locDesc }, dict, code),
         lang: code,
         dir: meta.dir,
         // Follow the English canonical (e.g. a duplicate tool folded into its twin) in this locale.
-        canonical: localePath(code, opts.canonical || englishPath),
+        canonical,
         ogLocale: meta.ogLocale,
         hreflangPath: englishPath,
         pagePath: englishPath,
-        noindex: baseNoindex || untranslated || !keepTranslation(code, englishPath),
+        noindex,
         appName: opts.seoLabel ? trDict(dict, opts.seoLabel) : undefined,
         keywords: "",
       }),
@@ -3453,6 +3466,21 @@ const seedPaths = new Set([
   "/y-chat/chat-rooms.html",
   "/y-chat/messenger.html",
 ]);
+// Without this list many translated pages had no normal link, only hreflang and the language menu.
+if (process.env.SKIP_LOCALES !== "1") {
+  for (const [code, pages] of keptPages) {
+    const file = path.join(ROOT, code, "index.html");
+    const html = fs.readFileSync(file, "utf8");
+    if (!html.includes(KEPT_PAGES_MARK)) throw new Error(`${code}/index.html: no place for the page list`);
+    const items = pages
+      .sort((a, b) => a.name.localeCompare(b.name, code))
+      .map((p) => `<li><a href="${p.href}">${escapeMeta(p.name)}</a></li>`)
+      .join("");
+    const list = `<section class="home-section" aria-labelledby="more-pages-heading"><h2 id="more-pages-heading">${MORE_PAGES_HEADING[code]}</h2><ul class="page-list">${items}</ul></section>`;
+    fs.writeFileSync(file, html.replace(KEPT_PAGES_MARK, () => list));
+  }
+}
+
 const sitemapSeedEntries = sitemapIndexable.filter((e) => seedPaths.has(e.loc));
 write("sitemap-seed.xml", urlsetXml(sitemapSeedEntries));
 

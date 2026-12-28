@@ -255,6 +255,15 @@ for (const [rel, want] of [
   const html = pageHtml(rel);
   if (html && !html.includes(`<meta name="robots" content="${want},`)) errors.push(`${rel}: expected ${want}`);
 }
+// Every indexed translated page needs a normal link from the home page of its language.
+for (const f of fs.readdirSync(ROOT).filter((n) => /^sitemap-locale-[a-z]{2}\.xml$/.test(n))) {
+  const code = f.slice(15, 17);
+  const home = pageHtml(`${code}/index.html`);
+  const missing = [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/<loc>https:\/\/[^/]+(\/[^<]+)<\/loc>/g)]
+    .map((m) => m[1])
+    .filter((p) => p !== `/${code}/` && !home.includes(`href="${p}"`));
+  if (missing.length) errors.push(`${code}/index.html: no link to ${missing.length} indexed pages, e.g. ${missing[0]}`);
+}
 const localeListed = fs
   .readdirSync(ROOT)
   .filter((f) => /^sitemap-locale-[a-z]{2}\.xml$/.test(f))

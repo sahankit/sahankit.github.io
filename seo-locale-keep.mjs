@@ -647,3 +647,21 @@ export function keepTranslation(locale, englishPath) {
   if (!slug) return true; // language home pages
   return KEEP_IN_EVERY_LOCALE.has(slug) || Boolean(KEEP_BY_LOCALE[locale]?.has(slug));
 }
+
+/** Heading of the list of kept pages on each language home page. */
+export const MORE_PAGES_HEADING = {
+  ar: "المزيد من الأدوات والأدلة",
+  bn: "আরও টুল ও গাইড",
+  de: "Weitere Tools und Ratgeber",
+  es: "Más herramientas y guías",
+  fr: "Plus d'outils et de guides",
+  hi: "और टूल व गाइड",
+  id: "Alat dan panduan lainnya",
+  ja: "その他のツールとガイド",
+  ko: "더 많은 도구와 가이드",
+  pt: "Mais ferramentas e guias",
+  ru: "Другие инструменты и руководства",
+  tr: "Diğer araçlar ve rehberler",
+  vi: "Công cụ và hướng dẫn khác",
+  zh: "更多工具和指南",
+};
