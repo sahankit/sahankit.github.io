@@ -1,5 +1,9 @@
 {
  "ar": {
+  "average-calculator": {
+   "Average": "احسب المتوسط",
+   "Mode": "المنوال"
+  },
   "bmi-calculator": {
    "Height": "الطول"
   },
@@ -12,6 +16,15 @@
   "compress-pdf": {
    "Original": "الأصلي"
   },
+  "countdown-timer": {
+   "Enter": "ما تدخله"
+  },
+  "currency-converter": {
+   "Markup": "هامش السعر"
+  },
+  "gpa-calculator": {
+   "Letter": "الدرجة بالحرف"
+  },
   "ideal-weight-calculator": {
    "Height": "الطول"
   },
@@ -21,11 +34,21 @@
    "is what % of": "تمثل كم % من",
    "to": "→"
   },
+  "reduce-image-size-in-kb": {
+   "Original": "الأصلي",
+   "Pixels": "الأبعاد بالبكسل"
+  },
   "tdee-calculator": {
    "Height": "الطول"
+  },
+  "typing-test": {
+   "Seconds": "ثانية"
   }
  },
  "bn": {
+  "average-calculator": {
+   "Mode": "প্রচুরক"
+  },
   "bmi-calculator": {
    "Healthy": "স্বাস্থ্যকর",
    "Height": "উচ্চতা"
@@ -38,6 +61,12 @@
    "Activity": "শারীরিক সক্রিয়তা",
    "Height": "উচ্চতা",
    "Moderate": "মাঝারি"
+  },
+  "days-between-dates-calculator": {
+   "Use": "কোনটি ব্যবহার করবেন"
+  },
+  "gpa-calculator": {
+   "Letter": "লেটার গ্রেড"
   },
   "ideal-weight-calculator": {
    "Height": "উচ্চতা"
@@ -82,6 +111,9 @@
   }
  },
  "es": {
+  "average-calculator": {
+   "Mode": "Moda"
+  },
   "bmi-calculator": {
    "Height": "Estatura"
   },
@@ -93,6 +125,10 @@
    "Height": "Estatura",
    "Moderate": "Moderado"
   },
+  "coin-flip": {
+   "Heads": "Cara",
+   "Tails": "Cruz"
+  },
   "compress-pdf": {
    "Original": "Original",
    "Strong": "Fuerte"
@@ -100,13 +136,47 @@
   "compress-pdf-under-200kb": {
    "Strong": "Fuerte"
   },
+  "countdown-timer": {
+   "Done!": "¡Listo!",
+   "Enter": "Valor que debe ingresar",
+   "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
+   "Start": "Iniciar"
+  },
+  "currency-converter": {
+   "Amount": "Importe",
+   "Rate": "Tipo de cambio"
+  },
+  "emi-calculator": {
+   "tool.": "."
+  },
+  "gpa-calculator": {
+   "Letter": "Letra"
+  },
   "ideal-weight-calculator": {
    "Height": "Estatura"
+  },
+  "json-formatter": {
+   "Fix": "Solución",
+   "Format": "Formatear",
+   "Press Format . Results update on the page.": "Pulse «Formatear». Los resultados se actualizan en la página."
   },
   "percentage-calculator": {
    "What is": "Cuánto es",
    "Whole": "Total",
    "to": "→"
+  },
+  "pomodoro-timer": {
+   "Break": "Descanso",
+   "Focus": "Concentración",
+   "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
+   "Start": "Iniciar"
+  },
+  "reduce-image-size-in-kb": {
+   "Original": "Original"
+  },
+  "stopwatch": {
+   "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
+   "Start": "Iniciar"
   },
   "tdee-calculator": {
    "Height": "Estatura",
@@ -124,8 +194,21 @@
   "calorie-calculator": {
    "Height": "Taille"
   },
+  "color-picker": {
+   "Fail": "Non conforme",
+   "Pass": "Conforme"
+  },
+  "countdown-timer": {
+   "Enter": "À saisir"
+  },
   "ideal-weight-calculator": {
    "Height": "Taille"
+  },
+  "json-formatter": {
+   "Fix": "Correction"
+  },
+  "mortgage-calculator": {
+   "Down payment ($)": "Apport ($)"
   },
   "percentage-calculator": {
    "What is": "Combien font",
@@ -134,9 +217,15 @@
   },
   "tdee-calculator": {
    "Height": "Taille"
+  },
+  "tip-calculator": {
+   "Bill": "Addition"
   }
  },
  "hi": {
+  "average-calculator": {
+   "Mode": "बहुलक"
+  },
   "bmi-calculator": {
    "Height": "लंबाई"
   },
@@ -146,11 +235,27 @@
   "calorie-calculator": {
    "Height": "लंबाई"
   },
+  "coin-flip": {
+   "Heads": "चित",
+   "Tails": "पट"
+  },
   "compress-pdf": {
    "Original": "मूल"
   },
+  "countdown-timer": {
+   "Done!": "हो गया!"
+  },
+  "days-between-dates-calculator": {
+   "Use": "क्या लें"
+  },
+  "gpa-calculator": {
+   "Letter": "लेटर ग्रेड"
+  },
   "ideal-weight-calculator": {
    "Height": "लंबाई"
+  },
+  "pdf-to-jpg": {
+   "Large": "बड़ी"
   },
   "percentage-calculator": {
    "% of": "%, इस संख्या का:",
@@ -174,8 +279,35 @@
   "calorie-calculator": {
    "Height": "Tinggi badan"
   },
+  "currency-converter": {
+   "Rate": "Kurs"
+  },
+  "days-between-dates-calculator": {
+   "To": "Sampai",
+   "Use": "Yang dipakai"
+  },
+  "emi-calculator": {
+   "tool.": "ini."
+  },
+  "gpa-calculator": {
+   "Statistics": "Statistika"
+  },
   "ideal-weight-calculator": {
    "Height": "Tinggi badan"
+  },
+  "image-to-text": {
+   "Gujarati": "Bahasa Gujarati",
+   "Kannada": "Bahasa Kannada",
+   "Marathi": "Bahasa Marathi",
+   "Tamil": "Bahasa Tamil",
+   "Telugu": "Bahasa Telugu"
+  },
+  "mortgage-calculator": {
+   "Insurance:": "Insurance (asuransi):",
+   "Interest:": "Interest (bunga):",
+   "Principal:": "Principal (pokok):",
+   "Rate": "Suku bunga",
+   "Taxes:": "Taxes (pajak):"
   },
   "percentage-calculator": {
    "What is": "Berapa",
@@ -187,6 +319,9 @@
   }
  },
  "ja": {
+  "average-calculator": {
+   "Mode": "最頻値"
+  },
   "bmi-calculator": {
    "Category": "分類",
    "Healthy": "健康的",
@@ -201,6 +336,13 @@
    "Height": "身長",
    "Moderate": "中程度の運動"
   },
+  "coin-flip": {
+   "Heads": "表",
+   "Tails": "裏"
+  },
+  "color-picker": {
+   "Fail": "不合格"
+  },
   "compress-pdf": {
    "Original": "圧縮前",
    "Strong": "強力"
@@ -208,8 +350,42 @@
   "compress-pdf-under-200kb": {
    "Strong": "強力"
   },
+  "countdown-timer": {
+   "Enter": "入力する値"
+  },
+  "currency-converter": {
+   "Markup": "上乗せ率"
+  },
+  "days-between-dates-calculator": {
+   "Use": "使う値"
+  },
+  "discount-calculator": {
+   "Sale price": "割引後の価格"
+  },
+  "emi-calculator": {
+   "Years": "年"
+  },
+  "gpa-calculator": {
+   "Course": "科目",
+   "Grade": "成績",
+   "Letter": "評価"
+  },
   "ideal-weight-calculator": {
    "Height": "身長"
+  },
+  "json-formatter": {
+   "Fix": "修正方法",
+   "Format": "整形",
+   "Get the result. Press Format . Results update on the page.": "結果を表示します。「整形」を押します。結果はページ上で更新されます。",
+   "Get the result. Press Minify . Results update on the page.": "結果を表示します。「圧縮」を押します。結果はページ上で更新されます。",
+   "Minify": "圧縮",
+   "Press Format . Results update on the page.": "「整形」を押します。結果はページ上で更新されます。",
+   "Press Minify . Results update on the page.": "「圧縮」を押します。結果はページ上で更新されます。"
+  },
+  "mortgage-calculator": {
+   "Insurance:": "保険料（Insurance）:",
+   "Interest:": "利息（Interest）:",
+   "Principal:": "元金（Principal）:"
   },
   "percentage-calculator": {
    "From": "元の値:",
@@ -218,6 +394,9 @@
   "protein-intake-calculator": {
    "Activity": "活動レベル"
   },
+  "reduce-image-size-in-kb": {
+   "Original": "元のサイズ"
+  },
   "tdee-calculator": {
    "Activity": "活動レベル",
    "Height": "身長",
@@ -225,6 +404,9 @@
   }
  },
  "ko": {
+  "average-calculator": {
+   "Mode": "최빈값"
+  },
   "bmi-calculator": {
    "Category": "분류",
    "Healthy": "정상",
@@ -243,8 +425,20 @@
   "compress-pdf-under-200kb": {
    "Strong": "강력"
   },
+  "countdown-timer": {
+   "Enter": "입력할 값"
+  },
+  "days-between-dates-calculator": {
+   "Use": "사용할 값"
+  },
   "ideal-weight-calculator": {
    "Height": "키"
+  },
+  "mortgage-calculator": {
+   "Rate": "금리"
+  },
+  "pdf-to-jpg": {
+   "Large": "큼"
   },
   "percentage-calculator": {
    "% of": "% ×",
@@ -274,19 +468,32 @@
   "compress-pdf": {
    "Original": "Original"
   },
+  "emi-calculator": {
+   "tool.": "do site."
+  },
   "ideal-weight-calculator": {
    "Height": "Altura"
+  },
+  "json-formatter": {
+   "Format": "Formatar",
+   "Press Format . Results update on the page.": "Pressione “Formatar”. Os resultados são atualizados na página."
   },
   "percentage-calculator": {
    "What is": "Quanto é",
    "is what % of": "é quantos % de",
    "to": "→"
   },
+  "reduce-image-size-in-kb": {
+   "Original": "Original"
+  },
   "tdee-calculator": {
    "Height": "Altura"
   }
  },
  "ru": {
+  "average-calculator": {
+   "Average": "Рассчитать среднее"
+  },
   "bmi-calculator": {
    "Healthy": "Здоровый вес",
    "Height": "Рост"
@@ -306,11 +513,28 @@
   "compress-pdf-under-200kb": {
    "Strong": "Сильное"
   },
+  "emi-calculator": {
+   "₹10,747": "₹10 747",
+   "≈ ₹10,747": "≈ ₹10 747",
+   "≈ ₹16,260": "≈ ₹16 260",
+   "≈ ₹8,430": "≈ ₹8430",
+   "≈ ₹85,000": "≈ ₹85 000"
+  },
+  "gpa-calculator": {
+   "Credits": "Кредиты"
+  },
   "ideal-weight-calculator": {
    "Height": "Рост"
   },
+  "json-formatter": {
+   "Format": "Форматировать"
+  },
   "percentage-calculator": {
    "to": "→"
+  },
+  "pomodoro-timer": {
+   "Break": "Перерыв",
+   "Focus": "Концентрация"
   },
   "protein-intake-calculator": {
    "Activity": "Активность"
@@ -332,8 +556,21 @@
    "Activity": "Aktivite",
    "Height": "Boy"
   },
+  "coin-flip": {
+   "Heads": "Tura",
+   "Tails": "Yazı"
+  },
+  "countdown-timer": {
+   "Enter": "Girilecek değer"
+  },
+  "discount-calculator": {
+   "Sale price": "İndirimli fiyat"
+  },
   "ideal-weight-calculator": {
    "Height": "Boy"
+  },
+  "mortgage-calculator": {
+   "Rate": "Faiz oranı"
   },
   "percentage-calculator": {
    "% of": "oranı, şu sayı için kaç eder:",
@@ -341,6 +578,9 @@
    "What is": "Yüzde",
    "is what % of": "sayısı, şu sayının yüzde kaçı:",
    "to": "→"
+  },
+  "pomodoro-timer": {
+   "Break": "Mola"
   },
   "protein-intake-calculator": {
    "Activity": "Aktivite"
@@ -351,6 +591,9 @@
   }
  },
  "vi": {
+  "average-calculator": {
+   "Mode": "Yếu vị"
+  },
   "bmi-calculator": {
    "Category": "Phân loại",
    "Healthy": "Khỏe mạnh",
@@ -371,6 +614,12 @@
   "compress-pdf-under-200kb": {
    "Strong": "Mạnh"
   },
+  "countdown-timer": {
+   "Enter": "Số cần nhập"
+  },
+  "days-between-dates-calculator": {
+   "Use": "Nên dùng"
+  },
   "ideal-weight-calculator": {
    "Height": "Chiều cao"
   },
@@ -382,6 +631,9 @@
   "protein-intake-calculator": {
    "Activity": "Mức độ vận động"
   },
+  "reduce-image-size-in-kb": {
+   "New size": "Dung lượng mới"
+  },
   "tdee-calculator": {
    "Activity": "Mức độ vận động",
    "Height": "Chiều cao",
@@ -389,6 +641,10 @@
   }
  },
  "zh": {
+  "average-calculator": {
+   "Average": "计算平均值",
+   "Press Average . Results update on the page.": "点击“计算平均值”。结果会在页面上更新。"
+  },
   "bmi-calculator": {
    "Height": "身高"
   },
@@ -400,6 +656,13 @@
    "Height": "身高",
    "Moderate": "中度运动"
   },
+  "coin-flip": {
+   "Heads": "正面",
+   "Tails": "反面"
+  },
+  "color-picker": {
+   "Background": "背景色"
+  },
   "compress-pdf": {
    "Original": "原始大小",
    "Strong": "强力"
@@ -407,8 +670,19 @@
   "compress-pdf-under-200kb": {
    "Strong": "强力"
   },
+  "countdown-timer": {
+   "Done!": "完成！"
+  },
+  "currency-converter": {
+   "Convert": "换算",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "点击“换算”。结果会在页面上更新，并在您修改数值时重新计算。"
+  },
   "ideal-weight-calculator": {
    "Height": "身高"
+  },
+  "json-formatter": {
+   "Format": "格式化",
+   "Press Format . Results update on the page.": "点击“格式化”。结果会在页面上更新。"
   },
   "percentage-calculator": {
    "% of": "% ×",
@@ -416,6 +690,11 @@
    "Whole": "总数",
    "is what % of": "占多少 %，总数为",
    "to": "→"
+  },
+  "reduce-image-size-in-kb": {
+   "Original": "原图",
+   "Saved": "已节省",
+   "before": "压缩前"
   },
   "tdee-calculator": {
    "Height": "身高",
