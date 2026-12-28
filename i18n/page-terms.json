@@ -1,8 +1,14 @@
 {
  "ar": {
+  "ai-cover-letter-writer": {
+   "Scale": "حجم العمل"
+  },
   "average-calculator": {
    "Average": "احسب المتوسط",
    "Mode": "المنوال"
+  },
+  "blood-pressure-category": {
+   "Normal": "طبيعي"
   },
   "bmi-calculator": {
    "Height": "الطول"
@@ -10,8 +16,18 @@
   "bmr-calculator": {
    "Height": "الطول"
   },
+  "border-radius-generator": {
+   "Any": "أي حجم"
+  },
   "calorie-calculator": {
    "Height": "الطول"
+  },
+  "canada-mortgage-calculator": {
+   "Amortization": "مدة سداد القرض",
+   "Payment": "القسط"
+  },
+  "car-loan-calculator": {
+   "Time": "المدة"
   },
   "compress-pdf": {
    "Original": "الأصلي"
@@ -27,6 +43,10 @@
   },
   "ideal-weight-calculator": {
    "Height": "الطول"
+  },
+  "middle-east": {
+   "The": "تطبّق",
+   "the": "توضح"
   },
   "percentage-calculator": {
    "What is": "كم تساوي",
@@ -46,8 +66,24 @@
   }
  },
  "bn": {
+  "acronym-generator": {
+   "Frequently Asked Questions": "Frequently Asked Questions"
+  },
+  "ai-cover-letter-writer": {
+   "Scale": "কাজের পরিধি"
+  },
+  "ai-translator": {
+   "Translator": "Translator"
+  },
+  "ai-writing": {
+   "Proofreader": "Proofreader",
+   "Summarizer": "Summarizer"
+  },
   "average-calculator": {
    "Mode": "প্রচুরক"
+  },
+  "bill-split-calculator": {
+   "People": "কতজন"
   },
   "bmi-calculator": {
    "Healthy": "স্বাস্থ্যকর",
@@ -57,10 +93,27 @@
    "Height": "উচ্চতা",
    "Moderate": "মাঝারি"
   },
+  "bytes-converter": {
+   "Fill in Value , From and To .": "“মান”, “যে একক থেকে” ও “যে এককে” ঘর পূরণ করুন।",
+   "From": "যে একক থেকে",
+   "To": "যে এককে"
+  },
   "calorie-calculator": {
    "Activity": "শারীরিক সক্রিয়তা",
    "Height": "উচ্চতা",
    "Moderate": "মাঝারি"
+  },
+  "calories-burned-walking-calculator": {
+   "Estimate": "হিসাব করুন",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "“হিসাব করুন” চাপুন। ফলাফল পৃষ্ঠাতেই আপডেট হয় এবং মান বদলালে আবার গণনা হয়।"
+  },
+  "carbon-footprint-calculator": {
+   "Estimate": "হিসাব করুন",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "“হিসাব করুন” চাপুন। ফলাফল পৃষ্ঠাতেই আপডেট হয় এবং মান বদলালে আবার গণনা হয়।"
+  },
+  "closing-cost-calculator": {
+   "Estimate": "হিসাব করুন",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "“হিসাব করুন” চাপুন। ফলাফল পৃষ্ঠাতেই আপডেট হয় এবং মান বদলালে আবার গণনা হয়।"
   },
   "days-between-dates-calculator": {
    "Use": "কোনটি ব্যবহার করবেন"
@@ -82,6 +135,9 @@
   "protein-intake-calculator": {
    "Activity": "শারীরিক সক্রিয়তা"
   },
+  "regex-tester": {
+   "global": "গ্লোবাল"
+  },
   "tdee-calculator": {
    "Activity": "শারীরিক সক্রিয়তা",
    "Height": "উচ্চতা",
@@ -89,6 +145,25 @@
   }
  },
  "de": {
+  "ai-simplify-text": {
+   "if": "falls",
+   "to": "zum"
+  },
+  "ai-translator": {
+   "To": "Nach"
+  },
+  "amortization-calculator": {
+   "After": "Nach"
+  },
+  "amortization-schedule": {
+   "Principal (₹)": "Kreditbetrag (₹)"
+  },
+  "australia-mortgage-calculator": {
+   "A": "Ein"
+  },
+  "base32-encoder": {
+   "hi": "hi"
+  },
   "bmi-calculator": {
    "Height": "Größe"
   },
@@ -98,8 +173,16 @@
   "calorie-calculator": {
    "Height": "Größe"
   },
+  "crypto-tax-calculator": {
+   "A": "Zudem werden"
+  },
   "ideal-weight-calculator": {
    "Height": "Größe"
+  },
+  "json-formatter": {
+   "Format": "Formatieren",
+   "Get the result. Press Format . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Formatieren“. Die Ergebnisse werden auf der Seite aktualisiert.",
+   "Press Format . Results update on the page.": "Klicken Sie auf „Formatieren“. Die Ergebnisse werden auf der Seite aktualisiert."
   },
   "percentage-calculator": {
    "What is": "Wie viel sind",
@@ -111,6 +194,20 @@
   }
  },
  "es": {
+  "ai-cover-letter-writer": {
+   "Scale": "Magnitud"
+  },
+  "ai-simplify-text": {
+   "if": "si",
+   "to": "para",
+   "use": "usar"
+  },
+  "aspect-ratio": {
+   "Height": "Alto"
+  },
+  "australia-mortgage-calculator": {
+   "A": "Un"
+  },
   "average-calculator": {
    "Mode": "Moda"
   },
@@ -125,6 +222,9 @@
    "Height": "Estatura",
    "Moderate": "Moderado"
   },
+  "car-loan-calculator": {
+   "Time": "Plazo"
+  },
   "coin-flip": {
    "Heads": "Cara",
    "Tails": "Cruz"
@@ -135,6 +235,9 @@
   },
   "compress-pdf-under-200kb": {
    "Strong": "Fuerte"
+  },
+  "compress-photo-to-20kb": {
+   "Good": "Buena"
   },
   "countdown-timer": {
    "Done!": "¡Listo!",
@@ -184,6 +287,12 @@
   }
  },
  "fr": {
+  "ai-simplify-text": {
+   "to": "pour"
+  },
+  "ai-writing": {
+   "Translator": "Translator"
+  },
   "bmi-calculator": {
    "Healthy": "Poids santé",
    "Height": "Taille"
@@ -194,12 +303,27 @@
   "calorie-calculator": {
    "Height": "Taille"
   },
+  "canada-income-tax-calculator": {
+   ", plus": ", plus les cotisations salariales"
+  },
   "color-picker": {
    "Fail": "Non conforme",
    "Pass": "Conforme"
   },
+  "cooking-converter": {
+   "Amount": "Quantité"
+  },
   "countdown-timer": {
    "Enter": "À saisir"
+  },
+  "days-between-dates": {
+   "Start": "Début"
+  },
+  "ebay-title-character-counter": {
+   "Left of 80": "Restants sur 80"
+  },
+  "fd-calculator": {
+   "Tax:": "Impôt :"
   },
   "ideal-weight-calculator": {
    "Height": "Taille"
@@ -223,6 +347,16 @@
   }
  },
  "hi": {
+  "ai-simplify-text": {
+   "about": "about",
+   "before": "before",
+   "end": "end",
+   "start": "start",
+   "use": "use"
+  },
+  "ai-translator": {
+   "From": "इस भाषा से"
+  },
   "average-calculator": {
    "Mode": "बहुलक"
   },
@@ -254,6 +388,9 @@
   "ideal-weight-calculator": {
    "Height": "लंबाई"
   },
+  "income-tax-on-15-lpa-fy-2026-27": {
+   "New": "नई"
+  },
   "pdf-to-jpg": {
    "Large": "बड़ी"
   },
@@ -270,6 +407,36 @@
   }
  },
  "id": {
+  "advance-tax-calculator": {
+   "Split": "Bagi"
+  },
+  "ai-meeting-notes-summarizer": {
+   "Owner": "Penanggung jawab"
+  },
+  "ai-simplify-text": {
+   "about": "about",
+   "approximately": "approximately",
+   "before": "before",
+   "commence": "commence",
+   "end": "end",
+   "if": "if",
+   "in order to": "in order to",
+   "in the event that": "in the event that",
+   "prior to": "prior to",
+   "start": "start",
+   "terminate": "terminate",
+   "to": "to",
+   "use": "use",
+   "utilize, leverage": "utilize, leverage"
+  },
+  "ai-writing": {
+   "Language Detector": "Language Detector",
+   "Proofreader": "Proofreader",
+   "Rewriter": "Rewriter",
+   "Summarizer": "Summarizer",
+   "Translator": "Translator",
+   "Writer": "Writer"
+  },
   "bmi-calculator": {
    "Height": "Tinggi badan"
   },
@@ -278,6 +445,15 @@
   },
   "calorie-calculator": {
    "Height": "Tinggi badan"
+  },
+  "canada-mortgage-calculator": {
+   "Payment": "Cicilan"
+  },
+  "car-loan-calculator": {
+   "Time": "Jangka waktu"
+  },
+  "coast-fire-calculator": {
+   "Rate": "Imbal hasil"
   },
   "currency-converter": {
    "Rate": "Kurs"
@@ -319,8 +495,50 @@
   }
  },
  "ja": {
+  "advance-tax-calculator": {
+   "Split": "分割する"
+  },
+  "ai-cover-letter-writer": {
+   "Include": "盛り込む内容",
+   "Scale": "規模"
+  },
+  "ai-formalize-text": {
+   "Thank you": "Thank you"
+  },
+  "ai-meeting-notes-summarizer": {
+   "Action": "タスク",
+   "Owner": "担当者"
+  },
+  "ai-simplify-text": {
+   "Complex": "難しい表現",
+   "Limits:": "条件の範囲:",
+   "Plain": "やさしい表現",
+   "Tone:": "文体:",
+   "about": "about",
+   "before": "before",
+   "end": "end",
+   "start": "start",
+   "use": "use"
+  },
+  "ai-tldr-generator": {
+   "Long": "長い",
+   "Medium": "中程度"
+  },
+  "ai-translator": {
+   "Translator": "Translator"
+  },
+  "ai-writer": {
+   "Short": "短い",
+   "Write": "文章を作成"
+  },
+  "anagram-checker": {
+   "Letters": "文字数"
+  },
   "average-calculator": {
    "Mode": "最頻値"
+  },
+  "blood-pressure-category": {
+   "Normal": "正常"
   },
   "bmi-calculator": {
    "Category": "分類",
@@ -331,17 +549,46 @@
    "Height": "身長",
    "Moderate": "中程度の運動"
   },
+  "box-shadow-generator": {
+   "use": "次を使います:"
+  },
+  "btu-calculator": {
+   "Normal": "普通"
+  },
   "calorie-calculator": {
    "Activity": "活動レベル",
    "Height": "身長",
    "Moderate": "中程度の運動"
   },
+  "calories-burned-walking-calculator": {
+   "Estimate": "消費カロリーを計算",
+   "Get the result. Press Estimate . Results update on the page and recalculate as you edit values.": "結果を表示します。「消費カロリーを計算」を押します。結果はページ上で更新され、値を変更すると再計算されます。",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "「消費カロリーを計算」を押します。結果はページ上で更新され、値を変更すると再計算されます。"
+  },
+  "canada-income-tax-calculator": {
+   "Per month": "1か月あたり"
+  },
+  "canada-mortgage-calculator": {
+   "Monthly": "毎月払い",
+   "Payment": "返済額",
+   "Rate": "金利",
+   "Weekly": "毎週払い"
+  },
+  "car-payment-calculator": {
+   "Term": "返済期間"
+  },
   "coin-flip": {
    "Heads": "表",
    "Tails": "裏"
   },
+  "color-contrast-checker": {
+   "Fail": "不合格"
+  },
   "color-picker": {
    "Fail": "不合格"
+  },
+  "commission-calculator": {
+   "Sale": "販売額"
   },
   "compress-pdf": {
    "Original": "圧縮前",
@@ -350,17 +597,48 @@
   "compress-pdf-under-200kb": {
    "Strong": "強力"
   },
+  "compress-photo-to-100kb": {
+   "Clear": "鮮明"
+  },
+  "compress-photo-to-20kb": {
+   "Clear": "鮮明"
+  },
+  "cooking-converter": {
+   "From": "換算元の単位"
+  },
   "countdown-timer": {
    "Enter": "入力する値"
+  },
+  "cron-helper": {
+   "Runs": "実行タイミング"
+  },
+  "crypto-tax-calculator": {
+   "Cost": "取得費"
   },
   "currency-converter": {
    "Markup": "上乗せ率"
   },
+  "days-between-dates": {
+   "End": "終了日",
+   "Start": "開始日"
+  },
   "days-between-dates-calculator": {
    "Use": "使う値"
   },
+  "decimal-to-percent-converter": {
+   "Decimal": "小数"
+  },
   "discount-calculator": {
    "Sale price": "割引後の価格"
+  },
+  "dividend-yield-calculator": {
+   "After": "経過年数"
+  },
+  "dog-age-calculator": {
+   "Large": "大型",
+   "Medium": "中型",
+   "Size": "体の大きさ",
+   "Small": "小型"
   },
   "emi-calculator": {
    "Years": "年"
@@ -404,8 +682,43 @@
   }
  },
  "ko": {
+  "acronym-generator": {
+   "PDF": "PDF"
+  },
+  "ai-formalize-text": {
+   "Hey": "Hey",
+   "Thank you": "Thank you"
+  },
+  "ai-simplify-text": {
+   "about": "about",
+   "before": "before",
+   "end": "end",
+   "start": "start",
+   "use": "use"
+  },
+  "ai-translator": {
+   "From": "원본 언어",
+   "Translator": "Translator"
+  },
+  "ai-writing": {
+   "Language Detector": "Language Detector",
+   "Proofreader": "Proofreader",
+   "Rewriter": "Rewriter",
+   "Summarizer": "Summarizer",
+   "Translator": "Translator",
+   "Writer": "Writer"
+  },
+  "amortization-calculator": {
+   "After": "경과 시점"
+  },
+  "australia-income-tax-calculator": {
+   "HELP": "HELP"
+  },
   "average-calculator": {
    "Mode": "최빈값"
+  },
+  "blood-pressure-category": {
+   "Normal": "정상"
   },
   "bmi-calculator": {
    "Category": "분류",
@@ -418,6 +731,9 @@
   "calorie-calculator": {
    "Activity": "활동량",
    "Height": "키"
+  },
+  "car-loan-calculator": {
+   "Time": "기간"
   },
   "compress-pdf": {
    "Strong": "강력"
@@ -433,6 +749,11 @@
   },
   "ideal-weight-calculator": {
    "Height": "키"
+  },
+  "json-formatter": {
+   "Comments": "주석",
+   "Fix": "해결 방법",
+   "Mistake": "오류"
   },
   "mortgage-calculator": {
    "Rate": "금리"
@@ -453,9 +774,26 @@
   "tdee-calculator": {
    "Activity": "활동량",
    "Height": "키"
+  },
+  "tip-calculator": {
+   "People": "인원수"
+  },
+  "url-encoder": {
+   "Space": "공백"
   }
  },
  "pt": {
+  "ai-simplify-text": {
+   "if": "se"
+  },
+  "ai-translator": {
+   "Translator": "Translator"
+  },
+  "ai-writing": {
+   "Proofreader": "Proofreader",
+   "Summarizer": "Summarizer",
+   "Translator": "Translator"
+  },
   "bmi-calculator": {
    "Height": "Altura"
   },
@@ -464,6 +802,12 @@
   },
   "calorie-calculator": {
    "Height": "Altura"
+  },
+  "car-loan-calculator": {
+   "Time": "Prazo"
+  },
+  "chess-game": {
+   "Mode": "Modo"
   },
   "compress-pdf": {
    "Original": "Original"
@@ -502,6 +846,9 @@
    "Height": "Рост",
    "Moderate": "Умеренная активность"
   },
+  "btu-calculator": {
+   "Normal": "Обычная"
+  },
   "calorie-calculator": {
    "Activity": "Активность",
    "Height": "Рост",
@@ -511,7 +858,22 @@
    "Strong": "Сильное"
   },
   "compress-pdf-under-200kb": {
+   "Medium": "Среднее",
    "Strong": "Сильное"
+  },
+  "compress-photo-to-100kb": {
+   "Clear": "Четко"
+  },
+  "compress-photo-to-20kb": {
+   "Clear": "Четко"
+  },
+  "compress-photo-to-50kb": {
+   "Clear": "Четко"
+  },
+  "dog-age-calculator": {
+   "Large": "Крупная",
+   "Medium": "Средняя",
+   "Small": "Маленькая"
   },
   "emi-calculator": {
    "₹10,747": "₹10 747",
@@ -546,28 +908,84 @@
   }
  },
  "tr": {
+  "ai-simplify-text": {
+   "about": "yaklaşık",
+   "approximately": "takriben",
+   "commence": "başlangıç yapmak",
+   "end": "bitirmek",
+   "if": "-sa / -se",
+   "start": "başlamak",
+   "terminate": "nihayete erdirmek",
+   "to": "-mek için"
+  },
+  "ai-translator": {
+   "From": "Kaynak dil",
+   "To": "Hedef dil"
+  },
+  "amortization-schedule": {
+   "Months": "Vade (ay)"
+  },
   "bmi-calculator": {
    "Height": "Boy"
   },
   "bmr-calculator": {
    "Height": "Boy"
   },
+  "box-shadow-generator": {
+   "use": "şunu kullanın:"
+  },
+  "bytes-converter": {
+   "Fill in Value , From and To .": "Değer , Kaynak birim ve Hedef birim alanlarını doldurun.",
+   "From": "Kaynak birim",
+   "To": "Hedef birim"
+  },
   "calorie-calculator": {
    "Activity": "Aktivite",
    "Height": "Boy"
+  },
+  "calories-burned-walking-calculator": {
+   "Estimate": "Hesapla"
+  },
+  "canada-mortgage-calculator": {
+   "Rate": "Faiz oranı"
+  },
+  "car-loan-calculator": {
+   "Time": "Süre"
+  },
+  "carbon-footprint-calculator": {
+   "Estimate": "Hesapla"
+  },
+  "closing-cost-calculator": {
+   "Estimate": "Hesapla"
   },
   "coin-flip": {
    "Heads": "Tura",
    "Tails": "Yazı"
   },
+  "cooking-converter": {
+   "Amount": "Miktar",
+   "Cup": "Cup",
+   "Fill in Amount , From and To .": "Miktar , Kaynak birim ve Hedef birim alanlarını doldurun.",
+   "From": "Kaynak birim",
+   "To": "Hedef birim"
+  },
   "countdown-timer": {
    "Enter": "Girilecek değer"
+  },
+  "days-between-dates": {
+   "Start": "Başlangıç"
   },
   "discount-calculator": {
    "Sale price": "İndirimli fiyat"
   },
+  "fraction-calculator": {
+   "Decimal": "Ondalık sayı"
+  },
   "ideal-weight-calculator": {
    "Height": "Boy"
+  },
+  "json-formatter": {
+   "Format": "Biçimlendir"
   },
   "mortgage-calculator": {
    "Rate": "Faiz oranı"
@@ -585,14 +1003,32 @@
   "protein-intake-calculator": {
    "Activity": "Aktivite"
   },
+  "salary-calculator": {
+   "Estimate": "Tahmin et"
+  },
   "tdee-calculator": {
-   "Activity": "Aktivite",
+   "Activity": "Aktivite düzeyi",
    "Height": "Boy"
   }
  },
  "vi": {
+  "acronym-generator": {
+   "Type": "Kiểu"
+  },
+  "advance-tax-calculator": {
+   "Split": "Chia"
+  },
+  "ai-translator": {
+   "To": "Sang"
+  },
+  "amortization-schedule": {
+   "Build": "Tạo bảng"
+  },
   "average-calculator": {
    "Mode": "Yếu vị"
+  },
+  "base32-encoder": {
+   "hi": "hi"
   },
   "bmi-calculator": {
    "Category": "Phân loại",
@@ -608,14 +1044,33 @@
    "Height": "Chiều cao",
    "Moderate": "Vận động vừa"
   },
+  "canada-mortgage-calculator": {
+   "Rate": "Lãi suất"
+  },
+  "cd-calculator": {
+   "Enter your details. Fill in Deposit ($) , APY (%) and Term (months) .": "Nhập thông tin chi tiết của bạn. Điền vào Tiền gửi ($), APY (%) và Kỳ hạn (tháng).",
+   "Fill in Deposit ($) , APY (%) and Term (months) .": "Điền vào Tiền gửi ($), APY (%) và Kỳ hạn (tháng).",
+   "Term (months)": "Kỳ hạn (tháng)"
+  },
+  "cgpa-calculator": {
+   "Multiplier": "Hệ số nhân"
+  },
   "compress-pdf": {
    "Strong": "Mạnh"
   },
   "compress-pdf-under-200kb": {
    "Strong": "Mạnh"
   },
+  "cooking-converter": {
+   "Amount": "Số lượng",
+   "Enter your details. Fill in Amount , From and To .": "Nhập thông tin chi tiết của bạn. Điền vào Số lượng, Từ và Đến.",
+   "Fill in Amount , From and To .": "Điền vào Số lượng, Từ và Đến."
+  },
   "countdown-timer": {
    "Enter": "Số cần nhập"
+  },
+  "crypto-tax-calculator": {
+   "Cost": "Giá vốn"
   },
   "days-between-dates-calculator": {
    "Use": "Nên dùng"
@@ -634,6 +1089,12 @@
   "reduce-image-size-in-kb": {
    "New size": "Dung lượng mới"
   },
+  "speech-to-text": {
+   "Stop": "Dừng"
+  },
+  "spin-the-wheel": {
+   "Spin the wheel": "Quay vòng quay"
+  },
   "tdee-calculator": {
    "Activity": "Mức độ vận động",
    "Height": "Chiều cao",
@@ -641,9 +1102,42 @@
   }
  },
  "zh": {
+  "ai-simplify-text": {
+   "Enter your details. Simplify complex text for easier reading with Chrome Rewriter (shorter, clearer).": "输入您的信息。使用 Chrome Rewriter 简化复杂的文本，以便于阅读（更短、更清晰）。",
+   "Get the result. Press Simplify . Results update on the page.": "查看结果。点击“简化”。结果会在页面上更新。",
+   "How to use the simplify text": "如何使用文本简化工具",
+   "Simplify complex text for easier reading with Chrome Rewriter. Shorter, clearer plain language. Free simplify text in your browser—no signup or install.": "使用 Chrome Rewriter 简化复杂的文本，使其更易阅读。语言更短、更清晰、更通俗。可在浏览器中免费使用，无需注册或安装。",
+   "about": "约",
+   "to": "为了",
+   "use": "用"
+  },
+  "ai-tldr-generator": {
+   "Medium": "中"
+  },
+  "ai-translator": {
+   "From": "源语言",
+   "To": "目标语言"
+  },
+  "ai-writer": {
+   "Enter your details. Fill in What should I write? , Context (optional) , Tone and Length .": "输入您的信息。填写“要写什么内容？”、“背景信息（可选）”、“语气”和“篇幅”。",
+   "Fill in What should I write? , Context (optional) , Tone and Length .": "填写“要写什么内容？”、“背景信息（可选）”、“语气”和“篇幅”。",
+   "Length": "篇幅",
+   "Medium": "中"
+  },
+  "amortization-schedule": {
+   "Build": "生成",
+   "Get the result. Press Build . Results update on the page.": "查看结果。点击“生成”。结果会在页面上更新。",
+   "Press Build . Results update on the page.": "点击“生成”。结果会在页面上更新。"
+  },
+  "australia-mortgage-calculator": {
+   "true": "真正的"
+  },
   "average-calculator": {
    "Average": "计算平均值",
    "Press Average . Results update on the page.": "点击“计算平均值”。结果会在页面上更新。"
+  },
+  "base32-encoder": {
+   "hi": "hi"
   },
   "bmi-calculator": {
    "Height": "身高"
@@ -652,9 +1146,29 @@
    "Height": "身高",
    "Moderate": "中度运动"
   },
+  "board-feet-calculator": {
+   "Get the result. Press Board feet . Results update on the page.": "查看结果。点击“板英尺”。结果会在页面上更新。"
+  },
+  "body-fat-calculator": {
+   "Fitness": "健身人群"
+  },
+  "budget-50-30-20": {
+   "Fill in Monthly take-home pay (₹) , Needs (%) , Wants (%) and Savings (%) .": "填写“每月实得工资（₹）”、“必需支出（%）”、“非必需支出（%）”和“储蓄（%）”。",
+   "Needs": "必需支出",
+   "Needs (%)": "必需支出（%）",
+   "Needs 50%": "必需支出 50%",
+   "Savings (%)": "储蓄（%）"
+  },
   "calorie-calculator": {
    "Height": "身高",
    "Moderate": "中度运动"
+  },
+  "canada-mortgage-calculator": {
+   "30 years": "30 年"
+  },
+  "chess-game": {
+   "Black": "黑方",
+   "White": "白方"
   },
   "coin-flip": {
    "Heads": "正面",
@@ -667,7 +1181,16 @@
    "Original": "原始大小",
    "Strong": "强力"
   },
+  "compress-pdf-under-100kb": {
+   "Medium": "推荐",
+   "Strong": "强力"
+  },
   "compress-pdf-under-200kb": {
+   "Medium": "推荐",
+   "Strong": "强力"
+  },
+  "compress-pdf-under-500kb": {
+   "Medium": "推荐",
    "Strong": "强力"
   },
   "countdown-timer": {
@@ -676,6 +1199,25 @@
   "currency-converter": {
    "Convert": "换算",
    "Press Convert . Results update on the page and recalculate as you edit values.": "点击“换算”。结果会在页面上更新，并在您修改数值时重新计算。"
+  },
+  "days-between-dates": {
+   "End": "结束日期",
+   "Fill in Start and End .": "填写“开始日期”和“结束日期”。",
+   "Start": "开始日期"
+  },
+  "decimal-to-percent-converter": {
+   "Decimal": "小数",
+   "Fill in Decimal and Percent (%) .": "填写“小数”和“百分比(%)”。"
+  },
+  "dividend-yield-calculator": {
+   "10 years": "10 年",
+   "15 years": "15 年",
+   "20 years": "20 年",
+   "5 years": "5 年",
+   "After": "期限"
+  },
+  "ebay-title-character-counter": {
+   "Left of 80": "距 80 还剩"
   },
   "ideal-weight-calculator": {
    "Height": "身高"
@@ -699,6 +1241,9 @@
   "tdee-calculator": {
    "Height": "身高",
    "Moderate": "中度运动"
+  },
+  "tic-tac-toe": {
+   "New game": "重新开始"
   }
  }
 }

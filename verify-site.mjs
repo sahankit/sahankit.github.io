@@ -8,6 +8,7 @@ import path from "path";
 import vm from "vm";
 import { execSync } from "child_process";
 import { fileURLToPath } from "url";
+import { keepTranslation } from "./seo-locale-keep.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const BASE = "https://thetoolhq.com";
@@ -243,14 +244,14 @@ const loveHtml = pageHtml("love-calculator/index.html");
 if (loveHtml && !loveHtml.includes("noindex")) {
   errors.push("love-calculator/index.html: must be noindex");
 }
-// Only translated pages with proven search demand are indexed (seo-locale-keep.mjs).
+// Only reviewed translated pages are indexed (seo-locale-keep.mjs).
 for (const [rel, want] of [
   ["index.html", "index"],
   ["bmi-calculator/index.html", "index"],
   ["ru/index.html", "index"],
   ["ru/webcam-test/index.html", "index"],
   ["zh/bmi-calculator/index.html", "index"],
-  ["ko/salary-calculator/index.html", "noindex"],
+  ["ko/salary-calculator/index.html", "index"],
 ]) {
   const html = pageHtml(rel);
   if (html && !html.includes(`<meta name="robots" content="${want},`)) errors.push(`${rel}: expected ${want}`);
@@ -264,11 +265,28 @@ for (const f of fs.readdirSync(ROOT).filter((n) => /^sitemap-locale-[a-z]{2}\.xm
     .filter((p) => p !== `/${code}/` && !home.includes(`href="${p}"`));
   if (missing.length) errors.push(`${code}/index.html: no link to ${missing.length} indexed pages, e.g. ${missing[0]}`);
 }
-const localeListed = fs
-  .readdirSync(ROOT)
-  .filter((f) => /^sitemap-locale-[a-z]{2}\.xml$/.test(f))
-  .reduce((n, f) => n + (fs.readFileSync(path.join(ROOT, f), "utf8").match(/<loc>/g) || []).length, 0);
-if (localeListed < 500 || localeListed > 1500) errors.push(`${localeListed} translated pages in the sitemaps, expected 500 to 1500`);
+// A translated page is open to search engines only when its text has been reviewed (seo-locale-keep.mjs).
+for (const code of fs.readdirSync(ROOT).filter((n) => /^sitemap-locale-[a-z]{2}\.xml$/.test(n)).map((f) => f.slice(15, 17))) {
+  const listed = new Set(
+    [...fs.readFileSync(path.join(ROOT, `sitemap-locale-${code}.xml`), "utf8").matchAll(/<loc>https:\/\/[^/]+\/[a-z]{2}\/([^<]*?)\/?<\/loc>/g)].map((m) => m[1]),
+  );
+  const walk = (dir) =>
+    fs.readdirSync(path.join(ROOT, code, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : e.name === "index.html" ? [dir] : []));
+  let open = 0;
+  for (const slug of walk("")) {
+    const html = pageHtml(path.join(code, slug, "index.html"));
+    const canonical = html.match(/<link rel="canonical" href="https:\/\/[^/]+\/([^"]*?)\/?"/)?.[1];
+    if (canonical !== [code, slug].filter(Boolean).join("/")) {
+      if (listed.has(slug)) errors.push(`${code}/${slug}: in the sitemap but its canonical is ${canonical}`);
+      continue; // duplicate address that points search engines at the main page
+    }
+    const isOpen = html.includes('<meta name="robots" content="index,');
+    if (isOpen) open++;
+    if (isOpen && slug && !keepTranslation(code, `/${slug}/`)) errors.push(`${code}/${slug}: open to search engines but not on the reviewed list`);
+    if (isOpen !== listed.has(slug)) errors.push(`${code}/${slug}: ${isOpen ? "open but not in the sitemap" : "in the sitemap but noindex"}`);
+  }
+  if (open < 30) errors.push(`${code}: only ${open} pages are open to search engines`);
+}
 const localeLove = pageHtml("de/love-calculator/index.html");
 if (localeLove && !localeLove.includes("noindex")) {
   errors.push("de/love-calculator/index.html: noindex English tool stays noindex in translation");
