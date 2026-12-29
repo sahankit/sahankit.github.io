@@ -202,6 +202,13 @@
   "image-cropper": {
    "Free": "মুক্ত অনুপাত"
   },
+  "labour-code-salary-calculator": {
+   "from": ", কার্যকর"
+  },
+  "middle-east": {
+   "The": "আমাদের",
+   "the": "আমাদের"
+  },
   "percentage-calculator": {
    "% of": "%, যদি মোট হয়",
    "From": "পুরাতন মান:",
@@ -272,6 +279,30 @@
   "ideal-weight-calculator": {
    "Height": "Größe"
   },
+  "income-tax-on-10-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-12-75-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-15-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-18-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-20-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-25-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "income-tax-on-30-lpa-fy-2026-27": {
+   "Slab": "Steuerstufe"
+  },
+  "jee-photo-50kb": {
+   "Use": "Verwendung"
+  },
   "json-formatter": {
    "Format": "Formatieren",
    "Get the result. Press Format . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Formatieren“. Die Ergebnisse werden auf der Seite aktualisiert.",
@@ -294,6 +325,9 @@
   },
   "jwt-decoder": {
    "Subject": "Subjekt"
+  },
+  "labour-code-salary-calculator": {
+   "from": "ab dem"
   },
   "levenshtein-distance": {
    "Distance": "Distanz berechnen",
@@ -322,15 +356,30 @@
    "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
    "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
   },
+  "neet-photo-50kb": {
+   "Upload": "Upload"
+  },
+  "nigeria-paye-calculator": {
+   "Effective rate": "Effektiver Steuersatz"
+  },
+  "notice-period-calculator": {
+   "business days calculator": "Arbeitstage-Rechner"
+  },
   "number-to-words": {
    "Convert": "Umwandeln",
    "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
    "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
   },
+  "osint-search": {
+   "Domain": "Domain"
+  },
   "percentage-calculator": {
    "What is": "Wie viel sind",
    "is what % of": "ist wie viel % von",
    "to": "→"
+  },
+  "philippines-income-tax-calculator": {
+   "Effective rate": "Effektiver Steuersatz"
   },
   "png-to-pdf": {
    "Convert": "Umwandeln",
@@ -622,6 +671,9 @@
   "countdown-timer": {
    "Done!": "हो गया!"
   },
+  "ctc-to-in-hand-calculator": {
+   "Basic salary:": "बेसिक सैलरी:"
+  },
   "days-between-dates": {
    "End": "अंत की तारीख",
    "Start": "शुरू की तारीख"
@@ -640,6 +692,9 @@
   },
   "gpa-calculator": {
    "Letter": "लेटर ग्रेड"
+  },
+  "guides/budget-2027-income-tax": {
+   "Use the": "यह टूल इस्तेमाल करें:"
   },
   "ideal-weight-calculator": {
    "Height": "लंबाई"
@@ -1026,6 +1081,9 @@
    "Claim": "クレーム",
    "Subject": "主体（Subject）"
   },
+  "labour-code-salary-calculator": {
+   "from": "に引き上げられました。適用開始日は"
+  },
   "levenshtein-distance": {
    "First": "1つ目",
    "Second": "2つ目",
@@ -1095,10 +1153,18 @@
   "netmask-to-cidr": {
    "Addresses": "アドレス数"
   },
+  "nigeria-paye-calculator": {
+   "Input": "入力の種類"
+  },
   "normalize-spaces": {
    "Clean": "空白を整理",
    "Get the result. Press Clean . Results update on the page.": "結果を表示します。「空白を整理」を押します。結果はページ上で更新されます。",
    "Press Clean . Results update on the page.": "「空白を整理」を押します。結果はページ上で更新されます。"
+  },
+  "nps-tier-1-calculator": {
+   "Estimate benefit": "節税額を計算",
+   "Get the result. Press Estimate benefit . Results update on the page and recalculate as you edit values.": "結果を表示します。「節税額を計算」を押します。結果はページ上で更新され、値を変更すると再計算されます。",
+   "Press Estimate benefit . Results update on the page and recalculate as you edit values.": "「節税額を計算」を押します。結果はページ上で更新され、値を変更すると再計算されます。"
   },
   "ohms-law-calculator": {
    "Current": "電流"
@@ -1411,6 +1477,9 @@
   "jwt-decoder": {
    "Subject": "Titular (subject)"
   },
+  "kvp-calculator": {
+   "Time": "Período"
+  },
   "languages": {
    "hi": "hi"
   },
@@ -1665,6 +1734,11 @@
    "Fill in Title and Slug .": "Заполните поля «Заголовок» и «Слаг».",
    "Title": "Заголовок"
   },
+  "social-security-calculator": {
+   "Estimate benefit": "Рассчитать пособие",
+   "Get the result. Press Estimate benefit . Results update on the page and recalculate as you edit values.": "Получите результат. Нажмите «Рассчитать пособие». Результаты обновляются на странице и пересчитываются при изменении значений.",
+   "Press Estimate benefit . Results update on the page and recalculate as you edit values.": "Нажмите «Рассчитать пособие». Результаты обновляются на странице и пересчитываются при изменении значений."
+  },
   "speed-distance-time-calculator": {
    "leave blank to solve": "оставьте пустым, чтобы рассчитать"
   },
@@ -1676,8 +1750,17 @@
    "Height": "Рост",
    "Moderate": "Умеренная активность"
   },
+  "terms": {
+   "Service": "Сервис"
+  },
   "text-to-binary": {
    "Hi": "Hi"
+  },
+  "uae-corporate-tax-calculator": {
+   "Corporate tax": "Корпоративный налог"
+  },
+  "upi-qr-fixed-amount": {
+   "Fixed:": "Фиксированная:"
   },
   "word-frequency": {
    "Count": "Посчитать"
@@ -1775,6 +1858,9 @@
   "json-formatter": {
    "Format": "Biçimlendir"
   },
+  "labour-code-salary-calculator": {
+   "from": "; geçerlilik tarihi:"
+  },
   "levenshtein-distance": {
    "Distance": "Uzaklık",
    "Press Distance . Results update on the page.": "“Uzaklık” düğmesine basın. Sonuçlar sayfada güncellenir.",
@@ -1792,6 +1878,10 @@
   },
   "mortgage-calculator": {
    "Rate": "Faiz oranı"
+  },
+  "no-tax-on-overtime-calculator": {
+   "of total overtime pay.": "(toplam fazla mesai ücretine oranla).",
+   "one-third": "üçte bir"
   },
   "percentage-calculator": {
    "% of": "oranı, şu sayı için kaç eder:",
@@ -1893,6 +1983,9 @@
   "grade-calculator": {
    "Weight": "Trọng số"
   },
+  "hsn-gst-rate-finder": {
+   "New rate": "Mức mới"
+  },
   "ideal-weight-calculator": {
    "Height": "Chiều cao"
   },
@@ -1915,6 +2008,9 @@
   "margin-calculator": {
    "Cost": "Giá vốn",
    "Fill in Cost and Selling price .": "Điền các mục sau: Giá vốn và Giá bán."
+  },
+  "middle-east": {
+   "the": "công cụ"
   },
   "mulch-calculator": {
    "Depth (inches)": "Độ dày (inch)",
@@ -2101,12 +2197,46 @@
   "ideal-weight-calculator": {
    "Height": "身高"
   },
+  "income-tax-on-10-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-12-75-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-15-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-18-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-20-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-25-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
+  "income-tax-on-30-lpa-fy-2026-27": {
+   "Rate": "税率",
+   "Slab": "税级"
+  },
   "json-formatter": {
    "Format": "格式化",
    "Press Format . Results update on the page.": "点击“格式化”。结果会在页面上更新。"
   },
   "jwt-decoder": {
    "Subject": "主体"
+  },
+  "kvp-calculator": {
+   "Value": "价值"
+  },
+  "labour-code-salary-calculator": {
+   "from": "，自"
   },
   "love-calculator": {
    "Your name": "您的名字"
