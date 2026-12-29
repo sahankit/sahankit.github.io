@@ -531,7 +531,7 @@ export const batch33PageSeo = {
     ],
   },
   "sukanya-samriddhi-calculator.html": {
-    metaTitle: "Sukanya Samriddhi Yojana Calculator — SSY Maturity 2025",
+    metaTitle: "Sukanya Samriddhi Yojana Calculator — SSY Maturity 2026",
     metaDescription:
       "Calculate Sukanya Samriddhi Yojana maturity: enter yearly deposit, SSY interest rate and girl’s age to see total deposit, interest earned and year-wise balance.",
     keywords:

@@ -79,6 +79,9 @@
   "number-to-words": {
    "Number": "الرقم"
   },
+  "osint-search": {
+   "Domain": "النطاق"
+  },
   "paragraph-counter": {
    "Text": "النص"
   },
@@ -110,11 +113,17 @@
   "roof-pitch-calculator": {
    "Pitch": "الميل"
   },
+  "senior-deduction-calculator": {
+   "Tax saved": "الضريبة الموفّرة"
+  },
   "tdee-calculator": {
    "Height": "الطول"
   },
   "typing-test": {
    "Seconds": "ثانية"
+  },
+  "uk-national-insurance-calculator": {
+   "Rate": "المعدل"
   },
   "utm-builder": {
    "Medium": "الوسيط"
@@ -227,6 +236,12 @@
    "Activity": "শারীরিক সক্রিয়তা",
    "Height": "উচ্চতা",
    "Moderate": "মাঝারি"
+  },
+  "tds-calculator": {
+   "Payment": "পেমেন্ট"
+  },
+  "upi-qr-fixed-amount": {
+   "Fixed:": "নির্দিষ্ট পরিমাণ:"
   }
  },
  "de": {
@@ -386,10 +401,17 @@
    "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
    "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
   },
+  "security": {
+   "Use": "Verwenden"
+  },
   "simple-interest": {
    "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Geben Sie Ihre Daten ein. Füllen Sie die Felder „Kapital“, „Zinssatz (% pro Jahr)“ und „Zeit (Jahre)“ aus.",
    "Fill in Principal , Rate (% per year) and Time (years) .": "Füllen Sie die Felder „Kapital“, „Zinssatz (% pro Jahr)“ und „Zeit (Jahre)“ aus.",
    "Principal": "Kapital"
+  },
+  "social-security-calculator": {
+   "Estimate benefit": "Leistung schätzen",
+   "Press Estimate benefit . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Leistung schätzen“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
   },
   "split-bill": {
    "Get the result. Press Split . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Rechnung teilen“. Die Ergebnisse werden auf der Seite aktualisiert.",
@@ -401,6 +423,12 @@
   },
   "tdee-calculator": {
    "Height": "Größe"
+  },
+  "tds-calculator": {
+   "Section": "Section"
+  },
+  "uae-corporate-tax-calculator": {
+   "Effective rate": "Effektiver Steuersatz"
   }
  },
  "es": {
@@ -523,6 +551,9 @@
   "sleep-calculator": {
    "Fill in I want to and Time .": "Rellene «Quiero» y «Hora».",
    "Time": "Hora"
+  },
+  "south-africa-paye-calculator": {
+   "Input": "Tipo de ingreso"
   },
   "sql-formatter": {
    "Format": "Formatear",
@@ -708,6 +739,9 @@
   "jwt-decoder": {
    "Subject": "किसका टोकन है (subject)"
   },
+  "labour-code-salary-calculator": {
+   "from": ", लागू होने की तारीख"
+  },
   "led-resistor-calculator": {
    "Yellow": "पीली"
   },
@@ -782,6 +816,9 @@
    "Whole": "कुल",
    "is what % of": "कितना % है, इस संख्या का:",
    "to": "→"
+  },
+  "rent-receipt-generator": {
+   "Use the": "यह टूल इस्तेमाल करें:"
   },
   "tdee-calculator": {
    "Height": "लंबाई"
@@ -894,6 +931,9 @@
   },
   "tdee-calculator": {
    "Height": "Tinggi badan"
+  },
+  "voltage-divider-calculator": {
+   "Good:": "Cocok:"
   }
  },
  "ja": {
@@ -1186,6 +1226,9 @@
   "reduce-image-size-in-kb": {
    "Original": "元のサイズ"
   },
+  "sukanya-samriddhi-calculator": {
+   "21 years": "21年"
+  },
   "summariser": {
    "Long": "長い",
    "Medium": "中くらい",
@@ -1349,6 +1392,9 @@
   },
   "pdf-to-jpg": {
    "Large": "큼"
+  },
+  "pem-certificate-viewer": {
+   "Subject": "주체"
   },
   "percentage-calculator": {
    "% of": "% ×",
@@ -1534,6 +1580,9 @@
   },
   "tdee-calculator": {
    "Height": "Altura"
+  },
+  "upi-qr-fixed-amount": {
+   "Fixed:": "Valor fixo:"
   },
   "youtube-tags-generator": {
    "home": "casa"
@@ -1883,6 +1932,9 @@
    "of total overtime pay.": "(toplam fazla mesai ücretine oranla).",
    "one-third": "üçte bir"
   },
+  "osint-search": {
+   "Domain": "Alan adı"
+  },
   "percentage-calculator": {
    "% of": "oranı, şu sayı için kaç eder:",
    "From": "Başlangıç:",
@@ -2020,6 +2072,9 @@
    "Fill in Hourly rate , Hours per week and Deductions (%) .": "Điền các mục sau: Lương theo giờ, Số giờ mỗi tuần và Các khoản khấu trừ (%).",
    "Hourly rate": "Lương theo giờ"
   },
+  "pem-certificate-viewer": {
+   "Subject": "Chủ thể"
+  },
   "percentage-calculator": {
    "What is": "Tính",
    "Whole": "Tổng",
@@ -2027,6 +2082,9 @@
   },
   "pregnancy-due-date-calculator": {
    "Weeks": "Tuần thai"
+  },
+  "professional-tax-calculator": {
+   "State": "Bang"
   },
   "protein-intake-calculator": {
    "Activity": "Mức độ vận động"
@@ -2292,6 +2350,9 @@
   "seller-net-proceeds-calculator": {
    "Sale price": "售价"
   },
+  "south-africa-paye-calculator": {
+   "Input": "输入方式"
+  },
   "spin-the-wheel": {
    "Press": "点击",
    "Spin the wheel": "转动转盘"
@@ -2305,6 +2366,9 @@
   "sql-formatter": {
    "Format": "格式化"
   },
+  "sukanya-samriddhi-calculator": {
+   "21 years": "21 年"
+  },
   "summariser": {
    "Medium": "中"
   },
@@ -2317,6 +2381,9 @@
   },
   "tic-tac-toe": {
    "New game": "重新开始"
+  },
+  "upi-qr-fixed-amount": {
+   "Fixed:": "固定金额："
   },
   "vat-calculator": {
    "Rate": "税率"
