@@ -66,9 +66,21 @@
   "ideal-weight-calculator": {
    "Height": "الطول"
   },
+  "mean-median-mode-calculator": {
+   "Mode": "المنوال"
+  },
   "middle-east": {
    "The": "تطبّق",
    "the": "توضح"
+  },
+  "nato-alphabet": {
+   "Text": "النص"
+  },
+  "number-to-words": {
+   "Number": "الرقم"
+  },
+  "paragraph-counter": {
+   "Text": "النص"
   },
   "percentage-calculator": {
    "What is": "كم تساوي",
@@ -76,9 +88,27 @@
    "is what % of": "تمثل كم % من",
    "to": "→"
   },
+  "prime-checker": {
+   "Number": "العدد"
+  },
+  "prime-factorization": {
+   "Number": "العدد"
+  },
+  "rd-calculator": {
+   "Months": "عدد الأشهر"
+  },
   "reduce-image-size-in-kb": {
    "Original": "الأصلي",
    "Pixels": "الأبعاد بالبكسل"
+  },
+  "refinance-calculator": {
+   "Rate": "السعر"
+  },
+  "resume-builder": {
+   "Headline": "المسمى المهني"
+  },
+  "roof-pitch-calculator": {
+   "Pitch": "الميل"
   },
   "tdee-calculator": {
    "Height": "الطول"
@@ -278,10 +308,41 @@
    "Fill in To , Subject and Body .": "Füllen Sie An, Betreff und Nachrichtentext aus.",
    "To": "An"
   },
+  "meta-length-checker": {
+   "The": "Der"
+  },
+  "mock-data-generator": {
+   "email": "email"
+  },
+  "nato-alphabet": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
+  "number-to-words": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
   "percentage-calculator": {
    "What is": "Wie viel sind",
    "is what % of": "ist wie viel % von",
    "to": "→"
+  },
+  "png-to-pdf": {
+   "Convert": "Umwandeln",
+   "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
+   "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
+  },
+  "simple-interest": {
+   "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Geben Sie Ihre Daten ein. Füllen Sie die Felder „Kapital“, „Zinssatz (% pro Jahr)“ und „Zeit (Jahre)“ aus.",
+   "Fill in Principal , Rate (% per year) and Time (years) .": "Füllen Sie die Felder „Kapital“, „Zinssatz (% pro Jahr)“ und „Zeit (Jahre)“ aus.",
+   "Principal": "Kapital"
+  },
+  "split-bill": {
+   "Get the result. Press Split . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Rechnung teilen“. Die Ergebnisse werden auf der Seite aktualisiert.",
+   "Press Split . Results update on the page.": "Klicken Sie auf „Rechnung teilen“. Die Ergebnisse werden auf der Seite aktualisiert.",
+   "Split": "Rechnung teilen"
   },
   "tdee-calculator": {
    "Height": "Größe"
@@ -382,6 +443,10 @@
   "margin-calculator": {
    "None": "Ninguna"
   },
+  "mock-data-generator": {
+   "email": "email",
+   "name": "name"
+  },
   "percentage-calculator": {
    "What is": "Cuánto es",
    "Whole": "Total",
@@ -395,6 +460,18 @@
   },
   "reduce-image-size-in-kb": {
    "Original": "Original"
+  },
+  "simon-game": {
+   "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
+   "Start": "Iniciar"
+  },
+  "sleep-calculator": {
+   "Fill in I want to and Time .": "Rellene «Quiero» y «Hora».",
+   "Time": "Hora"
+  },
+  "sql-formatter": {
+   "Format": "Formatear",
+   "Press Format . Results update on the page.": "Pulse «Formatear». Los resultados se actualizan en la página."
   },
   "stopwatch": {
    "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
@@ -489,11 +566,17 @@
    "is what % of": "représente quel % de",
    "to": "→"
   },
+  "sales-tax-calculator": {
+   "Tax rate (%)": "Taux de taxe (%)"
+  },
   "tdee-calculator": {
    "Height": "Taille"
   },
   "tip-calculator": {
    "Bill": "Addition"
+  },
+  "youtube-title-character-counter": {
+   "Good": "Bon"
   }
  },
  "hi": {
@@ -555,8 +638,78 @@
   "ideal-weight-calculator": {
    "Height": "लंबाई"
   },
+  "image-cropper": {
+   "Free": "मनचाहा"
+  },
   "income-tax-on-15-lpa-fy-2026-27": {
    "New": "नई"
+  },
+  "jwt-decoder": {
+   "Subject": "किसका टोकन है (subject)"
+  },
+  "led-resistor-calculator": {
+   "Yellow": "पीली"
+  },
+  "levenshtein-distance": {
+   "book": "book",
+   "color": "color",
+   "colour": "colour",
+   "flaw": "flaw",
+   "form": "form",
+   "from": "from",
+   "kitten": "kitten",
+   "lawn": "lawn",
+   "paris": "paris",
+   "sitting": "sitting"
+  },
+  "life-insurance-calculator": {
+   "age": "उम्र"
+  },
+  "line-numbers": {
+   "alpha": "alpha",
+   "beta": "beta",
+   "gamma": "gamma"
+  },
+  "llms-txt-generator": {
+   "File": "फ़ाइल",
+   "For": "किसके लिए",
+   "Job": "काम"
+  },
+  "mailto-link-builder": {
+   "Body": "संदेश"
+  },
+  "markdown-to-text": {
+   "item": "item",
+   "quote": "quote"
+  },
+  "mbps-to-mbs": {
+   "Plan": "प्लान"
+  },
+  "md5-hash": {
+   "password": "password"
+  },
+  "mean-median-mode-calculator": {
+   "Mean median mode": "माध्य माध्यिका बहुलक",
+   "Mode": "बहुलक",
+   "Range": "परिसर (रेंज)",
+   "Summarize": "सारांश देखें"
+  },
+  "meta-tag-generator": {
+   "meta description": "meta description",
+   "title": "title"
+  },
+  "mock-data-generator": {
+   "email": "email",
+   "name": "name"
+  },
+  "mutual-fund-returns-calculator": {
+   "Project": "अनुमान निकालें"
+  },
+  "no-cost-emi-calculator": {
+   "Line": "मद"
+  },
+  "normalize-spaces": {
+   "Clean": "साफ़ करें"
   },
   "pdf-to-jpg": {
    "Large": "बड़ी"
@@ -666,6 +819,12 @@
    "Principal:": "Principal (pokok):",
    "Rate": "Suku bunga",
    "Taxes:": "Taxes (pajak):"
+  },
+  "mutual-fund-returns-calculator": {
+   "Project": "Proyeksikan"
+  },
+  "no-cost-emi-calculator": {
+   "Line": "Rincian"
   },
   "percentage-calculator": {
    "What is": "Berapa",
@@ -891,10 +1050,59 @@
    "Press Summarize . Results update on the page.": "「計算する」を押します。結果はページ上で更新されます。",
    "Summarize": "計算する"
   },
+  "meta-length-checker": {
+   "The": "なお、"
+  },
+  "mic-test": {
+   "Use": "次の機能を使います："
+  },
+  "mock-data-generator": {
+   "Enter your details. Fill in Rows .": "詳細を入力します。「行数」を入力します。",
+   "Fill in Rows .": "「行数」を入力します。",
+   "Rows": "行数",
+   "email": "email",
+   "name": "name"
+  },
+  "molarity-calculator": {
+   "Compound": "化合物"
+  },
   "mortgage-calculator": {
    "Insurance:": "保険料（Insurance）:",
    "Interest:": "利息（Interest）:",
    "Principal:": "元金（Principal）:"
+  },
+  "mulch-calculator": {
+   "Depth (inches)": "厚さ（インチ）",
+   "Enter your details. Fill in Bed area (sq ft) and Depth (inches) .": "詳細を入力します。「花壇の面積（平方フィート）」、「厚さ（インチ）」を入力します。",
+   "Fill in Bed area (sq ft) and Depth (inches) .": "「花壇の面積（平方フィート）」、「厚さ（インチ）」を入力します。"
+  },
+  "mutual-fund-returns-calculator": {
+   "Get the result. Press Project . Results update on the page and recalculate as you edit values.": "結果を表示します。「将来の価値を予測」を押します。結果はページ上で更新され、値を変更すると再計算されます。",
+   "Get the result. Press Project . Results update on the page.": "結果を表示します。「将来の価値を予測」を押します。結果はページ上で更新されます。",
+   "Press Project . Results update on the page and recalculate as you edit values.": "「将来の価値を予測」を押します。結果はページ上で更新され、値を変更すると再計算されます。",
+   "Press Project . Results update on the page.": "「将来の価値を予測」を押します。結果はページ上で更新されます。",
+   "Project": "将来の価値を予測"
+  },
+  "net-worth-calculator": {
+   "Asset": "資産"
+  },
+  "netmask-to-cidr": {
+   "Addresses": "アドレス数"
+  },
+  "normalize-spaces": {
+   "Clean": "空白を整理",
+   "Get the result. Press Clean . Results update on the page.": "結果を表示します。「空白を整理」を押します。結果はページ上で更新されます。",
+   "Press Clean . Results update on the page.": "「空白を整理」を押します。結果はページ上で更新されます。"
+  },
+  "ohms-law-calculator": {
+   "Current": "電流"
+  },
+  "password-strength": {
+   "Fair": "普通",
+   "Points": "点数"
+  },
+  "pdf-info-viewer": {
+   "Source": "情報の出どころ"
   },
   "percentage-calculator": {
    "From": "元の値:",
@@ -905,6 +1113,11 @@
   },
   "reduce-image-size-in-kb": {
    "Original": "元のサイズ"
+  },
+  "summariser": {
+   "Long": "長い",
+   "Medium": "中くらい",
+   "Short": "短い"
   },
   "tdee-calculator": {
    "Activity": "活動レベル",
@@ -1000,8 +1213,64 @@
   "jwt-decoder": {
    "Subject": "주체(Subject)"
   },
+  "lorem-ipsum": {
+   "Enter your details. Fill in Paragraphs .": "세부 정보를 입력하세요. 단락 수를 입력하세요.",
+   "Fill in Paragraphs .": "단락 수를 입력하세요.",
+   "Paragraphs": "단락 수"
+  },
+  "mailto-link-builder": {
+   "Build": "만들기",
+   "Enter your details. Fill in To , Subject and Body .": "세부 정보를 입력하세요. 받는 사람, 제목, 본문을 입력하세요.",
+   "Fill in To , Subject and Body .": "받는 사람, 제목, 본문을 입력하세요.",
+   "Get the result. Press Build . Results update on the page.": "결과를 확인하세요. ‘만들기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Press Build . Results update on the page.": "‘만들기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Subject": "제목",
+   "To": "받는 사람"
+  },
+  "marathon-pace-calculator": {
+   "Enter your details. Fill in Hours , Minutes and Distance (miles) .": "세부 정보를 입력하세요. 시간, 분, 거리(마일)를 입력하세요.",
+   "Fill in Hours , Minutes and Distance (miles) .": "시간, 분, 거리(마일)를 입력하세요.",
+   "Get the result. Press Pace . Results update on the page.": "결과를 확인하세요. ‘페이스 계산’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Pace": "페이스 계산",
+   "Press Pace . Results update on the page.": "‘페이스 계산’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다."
+  },
+  "margin-calculator": {
+   "Cost": "원가",
+   "Enter your details. Fill in Cost and Selling price .": "세부 정보를 입력하세요. 원가와 판매 가격을 입력하세요.",
+   "Fill in Cost and Selling price .": "원가와 판매 가격을 입력하세요."
+  },
+  "mean-median-mode-calculator": {
+   "Mode": "최빈값"
+  },
+  "median-calculator": {
+   "Mode": "최빈값"
+  },
+  "morse-code": {
+   "To text": "텍스트로 변환"
+  },
   "mortgage-calculator": {
    "Rate": "금리"
+  },
+  "mortgage-payment-calculator": {
+   "Get the result. Press Monthly payment . Results update on the page.": "결과를 확인하세요. ‘월 납입액’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Monthly payment": "월 납입액",
+   "Press Monthly payment . Results update on the page.": "‘월 납입액’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다."
+  },
+  "number-base-converter": {
+   "Decimal": "10진수",
+   "Enter your details. Fill in Decimal , Binary and Hexadecimal .": "세부 정보를 입력하세요. 10진수, 2진수, 16진수를 입력하세요.",
+   "Fill in Decimal , Binary and Hexadecimal .": "10진수, 2진수, 16진수를 입력하세요."
+  },
+  "online-notepad": {
+   "Use": "사용할 버튼:"
+  },
+  "paragraph-splitter": {
+   "Get the result. Press Split . Results update on the page.": "결과를 확인하세요. ‘나누기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Press Split . Results update on the page.": "‘나누기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Split": "나누기"
+  },
+  "password-strength": {
+   "Strong": "강함"
   },
   "pdf-to-jpg": {
    "Large": "큼"
@@ -1013,11 +1282,43 @@
    "is what % of": "은(는) 다음 수의 몇 %인가요:",
    "to": "→"
   },
+  "profit-margin": {
+   "Cost": "원가",
+   "Enter your details. Fill in Cost and Selling price .": "세부 정보를 입력하세요. 원가와 판매 가격을 입력하세요.",
+   "Fill in Cost and Selling price .": "원가와 판매 가격을 입력하세요."
+  },
   "protein-intake-calculator": {
    "Activity": "활동량"
   },
+  "random-number": {
+   "Get the result. Press Roll . Results update on the page.": "결과를 확인하세요. ‘숫자 뽑기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Press Roll . Results update on the page.": "‘숫자 뽑기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Roll": "숫자 뽑기"
+  },
+  "ratio-simplifier": {
+   "Get the result. Press Simplify . Results update on the page.": "결과를 확인하세요. ‘약분하기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Press Simplify . Results update on the page.": "‘약분하기’ 버튼을 누르세요. 결과가 페이지에서 업데이트됩니다.",
+   "Simplify": "약분하기"
+  },
+  "rd-calculator": {
+   "Enter your details. Fill in Monthly deposit (₹) , Rate (% p.a.) and Months .": "세부 정보를 입력하세요. 월 적립액(₹), 이자율(연 %), 개월 수를 입력하세요.",
+   "Fill in Monthly deposit (₹) , Rate (% p.a.) and Months .": "월 적립액(₹), 이자율(연 %), 개월 수를 입력하세요.",
+   "Months": "개월 수"
+  },
   "resume-builder": {
-   "Headline": "직함"
+   "Bullet points (one per line)": "주요 업무(한 줄에 하나씩)",
+   "Company": "회사",
+   "Dates": "기간",
+   "Enter your details. Fill in Full name , Headline , Email , Phone and Location .": "세부 정보를 입력하세요. 이름, 직함, 이메일, 전화, 위치를 입력하세요.",
+   "Fill in Full name , Headline , Email , Phone and Location .": "이름, 직함, 이메일, 전화, 위치를 입력하세요.",
+   "Headline": "직함",
+   "Job title": "직책",
+   "Remove role": "경력 삭제"
+  },
+  "schema-markup-generator": {
+   "HowTo name": "HowTo 이름",
+   "Price (0 for free)": "가격(무료는 0)",
+   "Steps (one per line)": "단계(한 줄에 하나씩)"
   },
   "summariser": {
    "Headline": "헤드라인"
@@ -1112,19 +1413,55 @@
    "hello": "hello",
    "password": "password"
   },
+  "meta-tag-generator": {
+   "title": "title"
+  },
+  "mock-data-generator": {
+   "email": "email",
+   "name": "name"
+  },
+  "nato-alphabet": {
+   "hello": "hello"
+  },
+  "password-strength": {
+   "Good": "Boa",
+   "Weak": "Fraca"
+  },
   "percentage-calculator": {
    "What is": "Quanto é",
    "is what % of": "é quantos % de",
    "to": "→"
   },
+  "random-number": {
+   "Get the result. Press Roll . Results update on the page.": "Veja o resultado. Pressione “Sortear”. Os resultados são atualizados na página.",
+   "Press Roll . Results update on the page.": "Pressione “Sortear”. Os resultados são atualizados na página.",
+   "Roll": "Sortear"
+  },
   "reduce-image-size-in-kb": {
    "Original": "Original"
+  },
+  "sha1-hash": {
+   "hello": "hello"
+  },
+  "simple-interest": {
+   "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Insira seus dados. Preencha estes campos: Valor principal, Taxa (% ao ano) e Tempo (anos).",
+   "Fill in Principal , Rate (% per year) and Time (years) .": "Preencha estes campos: Valor principal, Taxa (% ao ano) e Tempo (anos).",
+   "Principal": "Valor principal"
+  },
+  "sql-formatter": {
+   "Format": "Formatar"
+  },
+  "strip-html": {
+   "world": "world"
   },
   "tdee-calculator": {
    "Height": "Altura"
   }
  },
  "ru": {
+  "ai-blog-intro-writer": {
+   "Post title": "Заголовок статьи"
+  },
   "average-calculator": {
    "Average": "Рассчитать среднее"
   },
@@ -1164,6 +1501,9 @@
    "Large": "Крупная",
    "Medium": "Средняя",
    "Small": "Маленькая"
+  },
+  "egypt-income-tax-calculator": {
+   "Input": "Что вы вводите"
   },
   "emi-calculator": {
    "₹10,747": "₹10 747",
@@ -1263,13 +1603,78 @@
    "Break": "Перерыв",
    "Focus": "Концентрация"
   },
+  "prime-factorization": {
+   "Factor": "Разложить"
+  },
+  "profit-margin": {
+   "Cost": "Себестоимость",
+   "Enter your details. Fill in Cost and Selling price .": "Введите свои данные. Заполните поля «Себестоимость» и «Цена продажи».",
+   "Fill in Cost and Selling price .": "Заполните поля «Себестоимость» и «Цена продажи»."
+  },
   "protein-intake-calculator": {
-   "Activity": "Активность"
+   "Activity": "Активность",
+   "Enter your details. Fill in Body weight (kg) and Activity .": "Введите свои данные. Заполните поля «Масса тела (кг)» и «Активность».",
+   "Fill in Body weight (kg) and Activity .": "Заполните поля «Масса тела (кг)» и «Активность»."
+  },
+  "rd-calculator": {
+   "Enter your details. Fill in Monthly deposit (₹) , Rate (% p.a.) and Months .": "Введите свои данные. Заполните поля «Ежемесячный взнос (₹)», «Ставка (% годовых)» и «Срок (месяцев)».",
+   "Fill in Monthly deposit (₹) , Rate (% p.a.) and Months .": "Заполните поля «Ежемесячный взнос (₹)», «Ставка (% годовых)» и «Срок (месяцев)».",
+   "Months": "Срок (месяцев)"
+  },
+  "resume-builder": {
+   "Summary": "О себе"
+  },
+  "retirement-calculator": {
+   "Estimate": "Рассчитать",
+   "Get the result. Press Estimate . Results update on the page and recalculate as you edit values.": "Получите результат. Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений.",
+   "Press Estimate . Results update on the page and recalculate as you edit values.": "Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений."
+  },
+  "schema-markup-generator": {
+   "Enter your details. Fill in Schema type , JSON-LD , HowTo name , Steps (one per line) and Name .": "Введите свои данные. Заполните поля «Тип схемы», «JSON-LD», «Название HowTo», «Шаги (по одному в строке)» и «Название».",
+   "Name": "Название"
+  },
+  "sentence-counter": {
+   "Count": "Посчитать",
+   "Get the result. Press Count . Results update on the page.": "Получите результат. Нажмите «Посчитать». Результаты обновляются на странице.",
+   "Press Count . Results update on the page.": "Нажмите «Посчитать». Результаты обновляются на странице."
+  },
+  "sha1-hash": {
+   "Get the result. Press Hash . Results update on the page.": "Получите результат. Нажмите «Хешировать». Результаты обновляются на странице.",
+   "Hash": "Хешировать",
+   "Press Hash . Results update on the page.": "Нажмите «Хешировать». Результаты обновляются на странице."
+  },
+  "simple-interest": {
+   "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Введите свои данные. Заполните поля «Основная сумма», «Ставка (% в год)» и «Срок (лет)».",
+   "Fill in Principal , Rate (% per year) and Time (years) .": "Заполните поля «Основная сумма», «Ставка (% в год)» и «Срок (лет)».",
+   "Principal": "Основная сумма"
+  },
+  "slug-generator": {
+   "Enter your details. Fill in Title and Slug .": "Введите свои данные. Заполните поля «Заголовок» и «Слаг».",
+   "Fill in Title and Slug .": "Заполните поля «Заголовок» и «Слаг».",
+   "Title": "Заголовок"
+  },
+  "speed-distance-time-calculator": {
+   "leave blank to solve": "оставьте пустым, чтобы рассчитать"
+  },
+  "sql-formatter": {
+   "Format": "Форматировать"
   },
   "tdee-calculator": {
    "Activity": "Активность",
    "Height": "Рост",
    "Moderate": "Умеренная активность"
+  },
+  "text-to-binary": {
+   "Hi": "Hi"
+  },
+  "word-frequency": {
+   "Count": "Посчитать"
+  },
+  "wordle-game": {
+   "Guess": "Угадать"
+  },
+  "work-hours-calculator": {
+   "Start": "Начало"
   }
  },
  "tr": {
@@ -1362,6 +1767,16 @@
    "Distance": "Uzaklık",
    "Press Distance . Results update on the page.": "“Uzaklık” düğmesine basın. Sonuçlar sayfada güncellenir.",
    "from": "from"
+  },
+  "lottery-numbers": {
+   "How many": "Kaç sayı"
+  },
+  "mailto-link-builder": {
+   "Fill in To , Subject and Body .": "Kime , Konu ve İleti metni alanlarını doldurun.",
+   "To": "Kime"
+  },
+  "mock-data-generator": {
+   "Fill in Rows .": "Satır sayısı alanını doldurun."
   },
   "mortgage-calculator": {
    "Rate": "Faiz oranı"
@@ -1485,10 +1900,25 @@
    "Press Shuffle . Results update on the page.": "Nhấn “Xáo trộn”. Kết quả được cập nhật trên trang.",
    "Shuffle": "Xáo trộn"
   },
+  "margin-calculator": {
+   "Cost": "Giá vốn",
+   "Fill in Cost and Selling price .": "Điền các mục sau: Giá vốn và Giá bán."
+  },
+  "mulch-calculator": {
+   "Depth (inches)": "Độ dày (inch)",
+   "Fill in Bed area (sq ft) and Depth (inches) .": "Điền các mục sau: Diện tích luống (sq ft) và Độ dày (inch)."
+  },
+  "net-pay-calculator": {
+   "Fill in Hourly rate , Hours per week and Deductions (%) .": "Điền các mục sau: Lương theo giờ, Số giờ mỗi tuần và Các khoản khấu trừ (%).",
+   "Hourly rate": "Lương theo giờ"
+  },
   "percentage-calculator": {
    "What is": "Tính",
    "Whole": "Tổng",
    "to": "→"
+  },
+  "pregnancy-due-date-calculator": {
+   "Weeks": "Tuần thai"
   },
   "protein-intake-calculator": {
    "Activity": "Mức độ vận động"
@@ -1676,6 +2106,10 @@
    "Mean": "平均数",
    "Mode": "众数"
   },
+  "mulch-calculator": {
+   "Depth (inches)": "厚度（英寸）",
+   "Fill in Bed area (sq ft) and Depth (inches) .": "填写“花坛面积（平方英尺）”和“厚度（英寸）”。"
+  },
   "percentage-calculator": {
    "% of": "% ×",
    "What is": "计算",
@@ -1683,10 +2117,48 @@
    "is what % of": "占多少 %，总数为",
    "to": "→"
   },
+  "profit-margin": {
+   "Margin": "利润率"
+  },
+  "random-number": {
+   "Get the result. Press Roll . Results update on the page.": "获取结果。点击“生成”。结果会在页面上更新。",
+   "Press Roll . Results update on the page.": "点击“生成”。结果会在页面上更新。",
+   "Roll": "生成"
+  },
+  "ratio-simplifier": {
+   "Get the result. Press Simplify . Results update on the page.": "获取结果。点击“化简”。结果会在页面上更新。",
+   "Press Simplify . Results update on the page.": "点击“化简”。结果会在页面上更新。",
+   "Simplify": "化简"
+  },
   "reduce-image-size-in-kb": {
    "Original": "原图",
    "Saved": "已节省",
    "before": "压缩前"
+  },
+  "schema-markup-generator": {
+   "Article": "Article"
+  },
+  "screen-recorder": {
+   "Press": "点击"
+  },
+  "seller-net-proceeds-calculator": {
+   "Sale price": "售价"
+  },
+  "spin-the-wheel": {
+   "Press": "点击",
+   "Spin the wheel": "转动转盘"
+  },
+  "split-bill": {
+   "Split": "分摊"
+  },
+  "split-pdf": {
+   "to": "至"
+  },
+  "sql-formatter": {
+   "Format": "格式化"
+  },
+  "summariser": {
+   "Medium": "中"
   },
   "tdee-calculator": {
    "Height": "身高",
@@ -1694,6 +2166,9 @@
   },
   "tic-tac-toe": {
    "New game": "重新开始"
+  },
+  "xml-formatter": {
+   "Format": "格式化"
   }
  }
 }
