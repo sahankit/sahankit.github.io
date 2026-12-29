@@ -115,6 +115,9 @@
   },
   "typing-test": {
    "Seconds": "ثانية"
+  },
+  "utm-builder": {
+   "Medium": "الوسيط"
   }
  },
  "bn": {
@@ -343,6 +346,9 @@
    "Get the result. Press Split . Results update on the page.": "Ergebnis abrufen. Klicken Sie auf „Rechnung teilen“. Die Ergebnisse werden auf der Seite aktualisiert.",
    "Press Split . Results update on the page.": "Klicken Sie auf „Rechnung teilen“. Die Ergebnisse werden auf der Seite aktualisiert.",
    "Split": "Rechnung teilen"
+  },
+  "svg-to-png-converter": {
+   "Scale": "Skalierung"
   },
   "tdee-calculator": {
    "Height": "Größe"
@@ -1123,6 +1129,9 @@
    "Activity": "活動レベル",
    "Height": "身長",
    "Moderate": "中程度の運動"
+  },
+  "youtube-title-character-counter": {
+   "Long": "長い"
   }
  },
  "ko": {
@@ -1456,6 +1465,9 @@
   },
   "tdee-calculator": {
    "Height": "Altura"
+  },
+  "youtube-tags-generator": {
+   "home": "casa"
   }
  },
  "ru": {
@@ -1936,6 +1948,12 @@
    "Activity": "Mức độ vận động",
    "Height": "Chiều cao",
    "Moderate": "Vận động vừa"
+  },
+  "utm-builder": {
+   "Medium": "Phương tiện"
+  },
+  "voice-recorder": {
+   "Start recording": "Bắt đầu ghi âm"
   }
  },
  "zh": {
@@ -2164,8 +2182,14 @@
    "Height": "身高",
    "Moderate": "中度运动"
   },
+  "text-rewriter": {
+   "Original": "原文"
+  },
   "tic-tac-toe": {
    "New game": "重新开始"
+  },
+  "vat-calculator": {
+   "Rate": "税率"
   },
   "xml-formatter": {
    "Format": "格式化"
