@@ -2258,9 +2258,13 @@ function localizePageOpts(opts, dict, code) {
   };
 }
 
+/** Chinese, Japanese and Korean say the same in far fewer characters. */
+const MIN_DESC = (s) => (/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(s) ? 25 : 70);
+
 function localizedMetaDescription(dict, desc, opts) {
-  const hit = dict.get(desc);
-  if (hit && hit !== desc && hit.length >= 70) return hit;
+  // Translations are reviewed against the description as shown, so look that form up first.
+  const hit = dict.get(fitMetaDescription(desc)) || dict.get(desc);
+  if (hit && hit !== desc && hit.length >= MIN_DESC(hit)) return hit;
   const body =
     dict.get(opts.leadEnglish) ||
     dict.get(opts.leadFallback) ||
@@ -2268,7 +2272,7 @@ function localizedMetaDescription(dict, desc, opts) {
     (hit && hit !== desc ? hit : "");
   if (body) {
     let out = String(body).replace(/\s+/g, " ").trim();
-    if (!out.endsWith(".")) out += ".";
+    if (!/[.。।!?！？؟…]$/.test(out)) out += ".";
     if (out.length > 165) out = `${out.slice(0, 162).replace(/\s+\S*$/, "")}…`;
     return out;
   }
@@ -2295,7 +2299,8 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
     const gated = sharedOpts.gate?.(dict);
     const main = gated ? gated.main : sharedMain;
     const opts = gated ? { ...sharedOpts, ...gated.opts } : sharedOpts;
-    const titleHit = dict.get(titleKey(title)) || dict.get(title);
+    // Reviewed titles are stored in the form shown in <title>; the short form can be an older translation.
+    const titleHit = titleKey(dict.get(fitDocumentTitle(title))) || dict.get(titleKey(title)) || dict.get(title);
     const locTitle = titleHit || titleKey(title);
     // No translated title means the copy is mostly English: an indexable duplicate of the English page.
     const untranslated = !titleHit || titleHit === titleKey(title) || titleHit === title;
