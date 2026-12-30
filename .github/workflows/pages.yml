@@ -49,6 +49,9 @@ jobs:
             --exclude='package-lock.json' \
             --exclude='README.md' \
             --exclude='.gitignore'
+      - name: List the pages that changed (for IndexNow)
+        continue-on-error: true
+        run: node indexnow-submit.mjs prepare _site "$RUNNER_TEMP/indexnow.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -60,4 +63,4 @@ jobs:
         continue-on-error: true
         run: |
           sleep 60
-          node indexnow-submit.mjs _site
+          node indexnow-submit.mjs submit "$RUNNER_TEMP/indexnow.json"
