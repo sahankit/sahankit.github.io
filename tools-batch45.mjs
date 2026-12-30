@@ -215,7 +215,7 @@ document.getElementById('go').onclick=function(){
       cardDesc: "11-character IFSC format.",
       body: `<h1>IFSC code validator</h1>${ad}
 <div class="tool-panel">
-<label for="ifsc">IFSC</label><input id="ifsc" type="text" maxlength="11" placeholder="SBIN0001234" spellcheck="false" style="text-transform:uppercase" />
+<label for="ifsc">IFSC</label><input id="ifsc" type="text" maxlength="40" placeholder="SBIN0001234" spellcheck="false" style="text-transform:uppercase" />
 <button type="button" class="primary" id="go">Validate</button>
 <p id="out" class="tool-feedback" role="status"></p>
 </div>

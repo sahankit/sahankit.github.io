@@ -34,7 +34,7 @@ published by Sah Technologies, Bangalore.
 > - Each calculator shows its formula and a worked example, so you can check the maths.
 > - India finance is the focus (income tax FY 2026–27 new vs old regime, EMI, SIP, PPF, GST, HRA), plus US, UK, EU, Africa, Middle East and Philippines calculators.
 > - Available in 15 languages, including Hindi.
-> - Bloggers can embed the EMI, SIP, income tax, FD, PPF and home loan calculators for free: thetoolhq.com/embed/
+> - Bloggers can embed the EMI, SIP, income tax, FD, PPF and home loan calculators for free, with a WordPress plugin or one line of HTML: thetoolhq.com/embed/
 >
 > The site is free and supported by ads. I'd love to hear which tool you'd want next, or any number that looks wrong.
 
@@ -186,21 +186,22 @@ Send one at a time, to blogs you have actually read. Personalise the first line.
 >
 > I read your post "[post title]" — [one specific, genuine line about it].
 >
-> I run ToolHQ (thetoolhq.com), a set of free calculators for Indian personal finance. I've made embeddable versions of our EMI, SIP, income tax (new vs old regime), FD, PPF and home loan calculators that you can drop into a post so readers can try their own numbers without leaving your page:
+> I run ToolHQ (thetoolhq.com), a set of free calculators for Indian personal finance. I've made embeddable versions of our EMI, SIP, income tax (new vs old regime), FD, PPF and home loan calculators that you can drop into a post so readers can try their own numbers without leaving your page.
 >
-> https://thetoolhq.com/embed/
+> - On WordPress: install the free ToolHQ Calculators plugin and add the calculator as a block or shortcode: https://wordpress.org/plugins/toolhq-calculators/
+> - On any other site: copy one line of HTML from https://thetoolhq.com/embed/
 >
-> - Free, no sign-up, no ads or tracking inside the widget
-> - One copy-paste line of HTML; works in WordPress "Custom HTML" blocks
-> - Fits mobile and desktop widths
+> Both are free, need no sign-up, have no ads or tracking inside the calculator, and fit mobile and desktop. In the plugin, the credit link to ToolHQ is optional and off by default.
 >
-> For example, the EMI widget would fit next to your section on [specific point]. If it's useful, feel free to use it; if not, no worries at all.
+> For example, the EMI calculator would fit next to your section on [specific point]. If it's useful, feel free to use it; if not, no worries at all.
 >
 > If you'd like a calculator we don't have yet, tell me and I'll consider building it.
 >
 > Thanks,
 > Ankit
 > ToolHQ · thetoolhq.com
+
+If you know which one the blog uses, keep only that line (WordPress or HTML). To check, open the blog's page source and search for "wp-content": if it is there, the blog runs on WordPress.
 
 Follow up once after a week at most. If there is no reply, stop.
 

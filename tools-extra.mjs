@@ -198,7 +198,7 @@ document.getElementById('go').onclick=()=>{
   if(!img) return;
   const q=Number(document.getElementById('q').value);
   const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
-  c.getContext('2d').drawImage(img,0,0);
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0);
   c.toBlob(b=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(b); a.download='compressed.jpg'; a.click();
