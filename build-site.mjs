@@ -828,7 +828,7 @@ function relatedCardsHtml(related, self, locale, { workflow = false } = {}) {
     const hub = micrositeDefs.find((s) => `/${s.slug}/` === r.href);
     if (hub) {
       cards.push(hubCardHtml({ slug: hub.slug, title: r.label, desc: hub.blurb }));
-    } else if (r.href.startsWith("/guides/")) {
+    } else if (/^\/(guides|blog)\//.test(r.href)) {
       cards.push(
         `<a class="card tool-card" href="${r.href}">${iconTile(["book", "violet"])}<span class="card-body"><h3 class="card-title">${r.label}</h3><p>Guide</p></span></a>`,
       );
