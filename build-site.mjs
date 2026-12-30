@@ -155,6 +155,8 @@ import { batch58Tools } from "./tools-batch58.mjs";
 import { batch58PageSeo } from "./seo-batch58.mjs";
 import { batch59Tools } from "./tools-batch59.mjs";
 import { batch59PageSeo } from "./seo-batch59.mjs";
+import { batch60Tools } from "./tools-batch60.mjs";
+import { batch60PageSeo, batch60Depth, batch60Links } from "./seo-batch60.mjs";
 import { dataCsvFiles, dataGuides, dataGuidesPageSeo } from "./data-pages.mjs";
 import { EXAM_PORTAL_PRESETS, examPortalPageSeo } from "./exam-portal-presets.mjs";
 import { BANK_EMI_PRESETS, CREDIT_NOCOST_PRESET, emiPresetPageSeo } from "./seo-emi-presets.mjs";
@@ -281,6 +283,7 @@ const pageSeo = {
   ...batch57PageSeo,
   ...batch58PageSeo,
   ...batch59PageSeo,
+  ...batch60PageSeo,
   ...dataGuidesPageSeo,
   ...sitePageSeo,
   ...referencePageSeo,
@@ -306,8 +309,12 @@ for (const [file, depth] of Object.entries(demandPageDepth)) {
 let gateDict = null;
 
 // Guides for the remaining thin tool pages, one group per file.
-for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, thinPageDepth12, thinPageDepth13, thinPageDepth14, thinPageDepth15, thinPageDepth16, thinPageDepth17, guidePageDepth]) {
+for (const group of [thinPageDepth0, thinPageDepth1, thinPageDepth2, thinPageDepth3, thinPageDepth4, thinPageDepth5, thinPageDepth6, thinPageDepth7, thinPageDepth8, thinPageDepth9, thinPageDepth11, thinPageDepth12, thinPageDepth13, thinPageDepth14, thinPageDepth15, thinPageDepth16, thinPageDepth17, batch60Depth, guidePageDepth]) {
   for (const [file, depth] of Object.entries(group)) pageSeo[file] = withMoneyDepth(pageSeo[file], depth);
+}
+for (const [file, links] of Object.entries(batch60Links)) {
+  const seen = new Set(links.map((l) => l.href));
+  pageSeo[file] = { ...pageSeo[file], related: [...links, ...(pageSeo[file]?.related || []).filter((r) => !seen.has(r.href))] };
 }
 // Pages already near page one in Search Console: converters, data usage, acronyms, UK tax (seo-growth-depth.mjs).
 for (const [file, depth] of Object.entries(growthPageDepth)) {
@@ -2029,6 +2036,7 @@ document.getElementById('go').click();
   ...batch57Tools(ad),
   ...batch58Tools(ad),
   ...batch59Tools(ad),
+  ...batch60Tools(ad),
 ]);
 
 const guides = [
