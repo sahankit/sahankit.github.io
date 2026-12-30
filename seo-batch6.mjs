@@ -15,7 +15,6 @@ export const batch6PageSeo = {
     canonicalPath: "/standard-deviation-calculator/",
   },
   "median-calculator.html": t("median calculator", "Median value", "Sorts numbers and finds the middle."),
-  "exchange-rate.html": t("currency converter custom rate", "Manual FX rate", "You supply the rate—no live forex feed."),
   "work-days.html": t("business days calculator", "Weekdays only", "Excludes Saturday and Sunday."),
   "running-pace.html": t("running pace calculator min per km", "Pace from time & distance", "For runners tracking km splits."),
   "vcard-generator.html": t("vcard generator vcf", "Contact cards", "Export .vcf for phone contacts."),

@@ -2687,6 +2687,14 @@ for (const t of tools) {
   });
 }
 
+/** Retired tools: the old address, in every language, leads to the page that replaced it. */
+const RETIRED_TOOLS = { "currency-converter": "live-currency-converter", "exchange-rate": "live-currency-converter" };
+for (const [from, to] of Object.entries(RETIRED_TOOLS)) {
+  write(`${from}.html`, redirectPage(`/${to}/`));
+  write(`${from}/index.html`, redirectPage(`/${to}/`));
+  for (const code of PREFIX_LOCALES) write(localeFile(code, `/${from}/`), redirectPage(localePath(code, `/${to}/`)));
+}
+
 write("guides/india-income-tax-slabs-fy-2025-26.html", redirectPage(INDIA_INCOME_TAX_FY.slabsGuidePath));
 write("guides/india-income-tax-slabs-fy-2025-26/index.html", redirectPage(INDIA_INCOME_TAX_FY.slabsGuidePath));
 // Older builds wrote translated copies of the retired guide; send those to the current guide too.

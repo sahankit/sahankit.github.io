@@ -368,19 +368,22 @@ $('go').onclick=async()=>{ const c=document.createElement('canvas'); paint(c,1);
 <div><label for="from">From</label><select id="from"></select></div>
 <div><label for="to">To</label><select id="to"></select></div>
 </div>
+<label for="own">Your own rate (optional)</label><input id="own" type="number" min="0" step="any" inputmode="decimal" />
+<p class="tool-hint">Type the rate from your bank or card. Leave the box empty to use today's reference rate.</p>
 <div class="row"><button type="button" class="primary" id="swap">Swap currencies</button></div>
 <p id="out" style="font-size:1.6rem;font-weight:700;margin:12px 0 4px" aria-live="polite"></p>
 <p id="both" class="tool-hint"></p>
 ${status}
 <div class="table-wrap"><table id="tab"></table></div>
-${texts({ load: "Loading today's rates…", date: "Reference rates of {d}. Banks and cards add their own margin.", bad: "The rates could not be loaded. Check your connection and reload the page.", amt: "Type an amount of 0 or more." })}
+${texts({ load: "Loading today's rates…", date: "Reference rates of {d}. Banks and cards add their own margin.", bad: "The rates could not be loaded. Check your connection and reload the page.", amt: "Type an amount of 0 or more.", own: "Calculated with your own rate." })}
 </div>
 ${run(RATES + String.raw`
-let R=null, day=''; const f=$('from'), t=$('to');
-function show(){ if(!R) return; const a=+$('amt').value; if($('amt').value===''||!(a>=0)){ $('out').textContent=''; return msg(T('amt'),'error'); } const x=R[t.value]/R[f.value]; $('out').textContent=money(a,f.value)+' = '+money(a*x,t.value); $('both').textContent=money(1,f.value)+' = '+money(x,t.value,1)+' · '+money(1,t.value)+' = '+money(1/x,f.value,1); const row=(c,h)=>{ const r=document.createElement('tr'); c.forEach(v=>{ const d=document.createElement(h); d.textContent=v; r.append(d); }); return r; }; $('tab').replaceChildren(row([f.value,t.value],'th'),...[1,5,10,50,100,500,1000,10000].map(n=>row([money(n,f.value),money(n*x,t.value)],'td'))); msg(T('date',{d:day})); }
+let R=null, day='', live=false; const f=$('from'), t=$('to');
+function show(){ if(!R) return; const a=+$('amt').value; if($('amt').value===''||!(a>=0)){ $('out').textContent=''; return msg(T('amt'),'error'); } const own=+$('own').value; if(!live&&!(own>0)){ ['out','both'].forEach(i=>$(i).textContent=''); $('tab').replaceChildren(); return msg(T('bad'),'error'); } const x=own>0?own:R[t.value]/R[f.value]; $('out').textContent=money(a,f.value)+' = '+money(a*x,t.value); $('both').textContent=money(1,f.value)+' = '+money(x,t.value,1)+' · '+money(1,t.value)+' = '+money(1/x,f.value,1); const row=(c,h)=>{ const r=document.createElement('tr'); c.forEach(v=>{ const d=document.createElement(h); d.textContent=v; r.append(d); }); return r; }; $('tab').replaceChildren(row([f.value,t.value],'th'),...[1,5,10,50,100,500,1000,10000].map(n=>row([money(n,f.value),money(n*x,t.value)],'td'))); msg(own>0?T('own'):T('date',{d:day})); }
+const flip=()=>{ const x=f.value; f.value=t.value; t.value=x; if(+$('own').value>0) $('own').value=+(1/+$('own').value).toPrecision(8); show(); done(); };
 msg(T('load')); f.disabled=t.disabled=true;
-rates().then(d=>{ R=d.rates; day=d.day; fill(f,R); fill(t,R); f.disabled=t.disabled=false; const q=new URLSearchParams(location.search), mine=local(R); f.value=R[(q.get('from')||'').toUpperCase()]?q.get('from').toUpperCase():'USD'; t.value=R[(q.get('to')||'').toUpperCase()]?q.get('to').toUpperCase():mine==='USD'?'EUR':mine; show(); }).catch(()=>msg(T('bad'),'error'));
-$('amt').oninput=show; f.onchange=t.onchange=()=>{ show(); done(); }; $('swap').onclick=()=>{ const x=f.value; f.value=t.value; t.value=x; show(); done(); };
+rates().catch(()=>({rates:Object.fromEntries(CODES.map(c=>[c,1])),day:'',off:1})).then(d=>{ R=d.rates; day=d.day; live=!d.off; fill(f,R); fill(t,R); f.disabled=t.disabled=false; const q=new URLSearchParams(location.search), mine=local(R); f.value=R[(q.get('from')||'').toUpperCase()]?q.get('from').toUpperCase():'USD'; t.value=R[(q.get('to')||'').toUpperCase()]?q.get('to').toUpperCase():mine==='USD'?'EUR':mine; show(); });
+$('amt').oninput=$('own').oninput=show; f.onchange=t.onchange=()=>{ $('own').value=''; show(); done(); }; $('swap').onclick=flip;
 `)}`,
     },
     {

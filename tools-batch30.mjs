@@ -505,29 +505,5 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('go').click();
 </script>`,
     },
-    {
-      path: "/currency-converter.html",
-      file: "currency-converter.html",
-      category: "calculators",
-      title: "Currency Converter — Manual Exchange Rate",
-      desc: "Multiply amount by an exchange rate you enter (from your bank or xe.com). No live rates—offline friendly.",
-      card: "Currency converter",
-      cardDesc: "Manual FX rate.",
-      body: `<h1>Currency converter</h1>
-<p class="prose" style="font-size:0.9rem">Enter the rate yourself (1 unit of “from” = rate units of “to”). We do not fetch live FX.</p>${ad}
-<div class="tool-panel">
-<label for="amt">Amount</label><input id="amt" type="number" value="100" />
-<label for="rate">Rate (1 from = rate to)</label><input id="rate" type="number" step="0.0001" value="83.5" />
-<button type="button" class="primary" id="go">Convert</button>
-<p id="out" class="ok"></p>
-</div>
-<script>
-document.getElementById('go').onclick=()=>{
-  const v=+document.getElementById('amt').value*+document.getElementById('rate').value;
-  document.getElementById('out').textContent='Converted amount: '+v.toFixed(4);
-};
-document.getElementById('go').click();
-</script>`,
-    },
   ];
 }

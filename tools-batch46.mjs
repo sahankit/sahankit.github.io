@@ -83,10 +83,12 @@ const ROWS=[
   {h:'8703',n:'Small cars (petrol to 1200cc, diesel to 1500cc, up to 4 m)',g:18},{h:'8703',n:'Larger cars and SUVs',g:40},{h:'870380',n:'Electric cars',g:5},{h:'8708',n:'Auto parts',g:18},{h:'9403',n:'Furniture',g:18},
   {h:'998313',n:'IT consulting and support (SAC)',g:18},{h:'998314',n:'IT design and development (SAC)',g:18},
 ];
+// English names, so English searches also work on the translated pages.
+const EN='rice, loose|rice, pre-packed and labelled|sugar|bread|biscuits, cakes, pastry|soft drinks|medicines (medicaments)|beauty / skincare|toilet soap bars|plastic articles|tyres (car, bike, truck)|printed books|t-shirts up to ₹2,500|t-shirts above ₹2,500|men’s suits, trousers up to ₹2,500|men’s suits, trousers above ₹2,500|footwear up to ₹2,500 a pair|footwear above ₹2,500 a pair|glassware|steel bars|air conditioners (ac)|computers|transformers|phones & parts|monitors / tvs|small cars (petrol to 1200cc, diesel to 1500cc, up to 4 m)|larger cars and suvs|electric cars|auto parts|furniture|it consulting and support (sac)|it design and development (sac)'.split('|');
 function render(){
   const q=document.getElementById('q').value.trim().toLowerCase();
   const list=document.getElementById('list');
-  const hits=q? ROWS.filter(r=>r.h.includes(q)||r.n.toLowerCase().includes(q)):ROWS;
+  const hits=q? ROWS.filter((r,i)=>r.h.includes(q)||r.n.toLowerCase().includes(q)||EN[i].includes(q)):ROWS;
   list.innerHTML=hits.slice(0,40).map(r=>'<p class="recent-chip" style="display:block;margin:6px 0"><strong>'+r.h+'</strong> · '+r.n+' · GST '+r.g+'%</p>').join('')||'<p>No match—try phone, rice, or 8517.</p>';
 }
 document.getElementById('q').oninput=render;

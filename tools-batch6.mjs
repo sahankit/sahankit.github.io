@@ -252,31 +252,6 @@ document.getElementById('go').click();
 </script>`,
     },
     {
-      path: "/exchange-rate.html",
-      file: "exchange-rate.html",
-      category: "calculators",
-      title: "Currency Converter — Custom Exchange Rate",
-      desc: "Convert amounts using your own exchange rate (no live forex API).",
-      card: "Exchange rate",
-      cardDesc: "Convert with your rate.",
-      body: `
-<h1>Currency converter (custom rate)</h1>${ad}
-<div class="tool-panel">
-  <label for="amt">Amount</label><input id="amt" type="number" value="100" />
-  <label for="rate">1 unit A = how many B?</label><input id="rate" type="number" step="0.0001" value="83.25" />
-  <button type="button" class="primary" id="go">Convert</button>
-  <p id="out" class="ok"></p>
-  <p class="prose" style="font-size:0.85rem">Enter the rate from your bank or search—live rates are not fetched.</p>
-</div>
-<script>
-document.getElementById('go').onclick=()=>{
-  const a=Number(document.getElementById('amt').value), r=Number(document.getElementById('rate').value);
-  document.getElementById('out').textContent=(a*r).toLocaleString(undefined,{maximumFractionDigits:4});
-};
-document.getElementById('go').click();
-</script>`,
-    },
-    {
       path: "/work-days.html",
       file: "work-days.html",
       category: "calculators",

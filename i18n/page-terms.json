@@ -1750,6 +1750,9 @@
   }
  },
  "ja": {
+  "voice-recorder": {
+   "Start recording": "録音を開始"
+  },
   "add-page-numbers-to-pdf": {
    "Bottom right": "右下",
    "Document": "書類",

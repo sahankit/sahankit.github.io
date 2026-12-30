@@ -1574,11 +1574,11 @@ $('copy').onclick=()=>{ const t=$('out').value; if(!t){ msg('Nothing to copy yet
 (function(){
 const $=id=>document.getElementById(id);
 const C=[['Black','#000000'],['White','#ffffff'],['Red','#ff0000'],['Green','#00ff00'],['Blue','#0000ff'],['Cyan','#00ffff'],['Magenta','#ff00ff'],['Yellow','#ffff00'],['Grey','#808080']];
-const LIGHT={White:1,Green:1,Cyan:1,Yellow:1};
+const LIGHT={'#ffffff':1,'#00ff00':1,'#00ffff':1,'#ffff00':1};
 const ov=$('ov'), tip=$('tip'); let i=0, open=false, idle=0, fired=false;
 C.forEach((c,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='pixel-sw'; b.style.background=c[1]; b.title=c[0]; b.setAttribute('aria-label','Start with '+c[0]); b.onclick=()=>start(k); $('sw').appendChild(b); });
 function hideLater(){ clearTimeout(idle); ov.classList.remove('is-idle'); idle=setTimeout(()=>{ tip.classList.remove('is-show'); ov.classList.add('is-idle'); },2200); }
-function paint(){ ov.style.background=C[i][1]; tip.textContent=C[i][0]+' · '+(i+1)+' of '+C.length+' — click or press → for next, Esc to exit'; tip.style.color=LIGHT[C[i][0]]?'#000':'#fff'; tip.classList.add('is-show'); hideLater(); }
+function paint(){ ov.style.background=C[i][1]; tip.textContent=C[i][0]+' · '+(i+1)+' of '+C.length+' — click or press → for next, Esc to exit'; tip.style.color=LIGHT[C[i][1]]?'#000':'#fff'; tip.classList.add('is-show'); hideLater(); }
 function start(k){
   i=k||0; open=true; ov.hidden=false; paint(); $('out').textContent='';
   const fs=ov.requestFullscreen||ov.webkitRequestFullscreen; if(fs){ try{ const p=fs.call(ov); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }

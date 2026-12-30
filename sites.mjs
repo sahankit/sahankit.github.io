@@ -569,7 +569,7 @@ export const micrositeDefs = [
       "/kenya-corporate-tax-calculator.html",
       "/mpesa-fee-calculator.html",
       "/vat-calculator.html",
-      "/currency-converter.html",
+      "/live-currency-converter.html",
     ],
     faqs: [
       {
@@ -630,7 +630,7 @@ export const micrositeDefs = [
       "/uae-corporate-tax-calculator.html",
       "/zakat-calculator.html",
       "/egypt-income-tax-calculator.html",
-      "/currency-converter.html",
+      "/live-currency-converter.html",
       "/percentage-calculator.html",
     ],
     faqs: [
@@ -676,7 +676,7 @@ export const micrositeDefs = [
       "/philhealth-contribution-calculator.html",
       "/pag-ibig-contribution-calculator.html",
       "/percentage-calculator.html",
-      "/currency-converter.html",
+      "/live-currency-converter.html",
     ],
     faqs: [
       {

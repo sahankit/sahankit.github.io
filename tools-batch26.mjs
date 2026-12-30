@@ -304,7 +304,7 @@ document.getElementById('go').onclick=()=>{
   while(bal>wd&&months<600){
     bal=bal*(1+rm)-wd; months++;
   }
-  document.getElementById('out').textContent=months>=600?'Withdrawal may exceed growth indefinitely (check inputs).':'Corpus may last ~'+months+' months ('+(months/12).toFixed(1)+' years). Not investment advice.';
+  document.getElementById('out').textContent=months>=600?'Growth may cover the withdrawals, so the money may never run out (check the inputs).':'Corpus may last ~'+months+' months ('+(months/12).toFixed(1)+' years). Not investment advice.';
 };
 document.getElementById('go').click();
 </script>`,

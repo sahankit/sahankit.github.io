@@ -267,7 +267,7 @@ document.getElementById('go').onclick=function(){
   const max=joint?1500000:900000;
   if(!(dep>=1000)){ clearT(); out.textContent='Minimum deposit is ₹1,000.'; return; }
   if(dep%1000!==0){ clearT(); out.textContent='Deposits must be in multiples of ₹1,000.'; return; }
-  if(dep>max){ clearT(); out.textContent='Maximum for a '+(joint?'joint':'single')+' account is '+fmt(max)+'.'; return; }
+  if(dep>max){ clearT(); out.textContent='Maximum for this type of account: '+fmt(max)+'.'; return; }
   if(!(rate>0 && rate<=15)){ clearT(); out.textContent='Enter the interest rate (for example 7.4).'; return; }
   if(!(hold>=0 && hold<=60) || Math.round(hold)!==hold){ clearT(); out.textContent='Enter whole months between 12 and 60.'; return; }
   if(hold<12){ clearT(); out.textContent='An MIS account cannot be closed before 1 year from the date of deposit.'; return; }
