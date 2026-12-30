@@ -32,10 +32,11 @@ const deTax = (z) => {
   return Math.floor(0.45 * z - 19470.38);
 };
 const soli = (t) => (t > 20350 ? Math.min(t * 0.055, (t - 20350) * 0.119) : 0);
+// Ireland 2027: Finance (No. 2) Act 2026 (signed 22 December 2026); PRSI 4.35% to September, 4.5% from October
 const ie = (inc) => {
-  const tax = Math.max(0, bands(inc, [[44000, 0.2], [1e15, 0.4]]) - 4000);
-  const usc = inc > 13000 ? bands(inc, [[12012, 0.005], [28700, 0.02], [70044, 0.03], [1e15, 0.08]]) : 0;
-  const prsi = inc > 352 * 52 ? inc * 0.042375 : 0;
+  const tax = Math.max(0, bands(inc, [[46500, 0.2], [1e15, 0.4]]) - 4250);
+  const usc = inc > 13000 ? bands(inc, [[12012, 0.005], [30300, 0.02], [70044, 0.03], [1e15, 0.08]]) : 0;
+  const prsi = inc > 352 * 52 ? inc * 0.043875 : 0;
   return { tax, usc, prsi, net: inc - tax - usc - prsi };
 };
 const ukTax = (inc) => {
@@ -614,18 +615,18 @@ export const thinPageDepth8 = {
     ],
   },
   "ireland-income-tax-calculator.html": {
-    meta: { directAnswer: `A single employee in Ireland on €48,000 takes home about €${f(ie(48000).net)} in 2026, after €${f(ie(48000).tax)} income tax, €${f(ie(48000).usc)} USC and €${f(ie(48000).prsi)} PRSI.` },
+    meta: { directAnswer: `A single employee in Ireland on €48,000 takes home about €${f(ie(48000).net)} in 2027, after €${f(ie(48000).tax)} income tax, €${f(ie(48000).usc)} USC and €${f(ie(48000).prsi)} PRSI.` },
     sections: [
       {
-        h2: "Take-home pay for 2026",
+        h2: "Take-home pay for 2027",
         table: { headers: ["Gross pay", "Income tax", "USC", "PRSI", "Take-home"], rows: [25000, 35000, 48000, 60000, 80000].map((g) => { const r = ie(g); return [g, r.tax, r.usc, r.prsi, r.net].map((x) => `€${f(x)}`); }) },
       },
       {
         h2: "The three charges",
         list: [
-          "<strong>Income tax:</strong> 20% on the first €44,000 and 40% above it. Tax credits of €4,000 are then subtracted: €2,000 personal and €2,000 employee.",
-          "<strong>USC:</strong> 0.5% up to €12,012, 2% up to €28,700, 3% up to €70,044 and 8% above that. No USC is due if your income is €13,000 or less.",
-          "<strong>PRSI:</strong> 4.2% until September 2026 and 4.35% from October. The tool uses the average for the year, 4.2375%.",
+          "<strong>Income tax:</strong> 20% on the first €46,500 and 40% above it. Tax credits of €4,250 are then subtracted: €2,125 personal and €2,125 employee.",
+          "<strong>USC:</strong> 0.5% up to €12,012, 2% up to €30,300, 3% up to €70,044 and 8% above that. No USC is due if your income is €13,000 or less.",
+          "<strong>PRSI:</strong> 4.35% until September 2027 and 4.5% from October. The tool uses the average for the year, 4.3875%.",
         ],
       },
       {
@@ -637,7 +638,7 @@ export const thinPageDepth8 = {
       },
     ],
     faqs: [
-      { q: "Do the rates change in 2027?", a: "Yes. Budget 2027 raises the single 20% band to €46,500 and the two main credits to €2,125 each. Check revenue.ie for the rates of the year you need." },
+      { q: "What changed from 2026 to 2027?", a: "The 20% band rose from €44,000 to €46,500, the 2% USC band from €28,700 to €30,300, and the two main credits from €2,000 to €2,125 each. On €48,000 a year, take-home pay is about €694 higher." },
       { q: "Why is my first payslip in a new job much lower?", a: "You may be on emergency tax. It applies until Revenue sends your employer your tax details. Register the new job in Revenue's myAccount, and any overpaid tax is refunded." },
     ],
   },

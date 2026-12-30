@@ -188,7 +188,7 @@ export const batch43PageSeo = {
     ],
   },
   "ireland-income-tax-calculator.html": {
-    metaTitle: "Ireland Income Tax Calculator — PAYE & USC",
+    metaTitle: "Ireland Income Tax Calculator 2027 — PAYE & USC",
     metaDescription: "Estimate Irish income tax, USC, and PRSI on gross pay.",
     keywords: "ireland income tax calculator, paye calculator ireland, usc calculator",
     sitemapPriority: "0.88",

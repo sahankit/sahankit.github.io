@@ -600,25 +600,29 @@ document.getElementById('go').onclick=function(){
       body: `<h1>Ireland income tax calculator</h1>${ad}
 <div class="tool-panel">
 <label for="inc">Annual gross pay (€)</label><input id="inc" type="number" value="48000" />
+<label for="year">Tax year</label><select id="year"><option value="2027" selected>2027</option><option value="2026">2026</option></select>
 <button type="button" class="primary" id="go">Estimate PAYE</button>
 <p id="out" class="tool-feedback" role="status"></p>
 </div>
 <script>
-function ieTax(inc){
-  const cut=44000; /* 2026 single person: band, €2,000 personal + €2,000 employee credit */
-  const tax=Math.max(0,(inc<=cut?inc*0.2:(cut*0.2+(inc-cut)*0.4))-4000);
+/* Single employee: 20% band, personal + employee credit, top of the 2% USC band, average PRSI for the year.
+   2026: PRSI 4.2% to September, 4.35% from October. 2027: 4.35% to September, 4.5% from October. */
+const IE={2026:{cut:44000,credits:4000,usc2:28700,prsi:0.042375},2027:{cut:46500,credits:4250,usc2:30300,prsi:0.043875}};
+function ieTax(inc,y){
+  const tax=Math.max(0,(inc<=y.cut?inc*0.2:(y.cut*0.2+(inc-y.cut)*0.4))-y.credits);
   let usc=0;
-  if(inc>13000) usc+=12012*0.005+(Math.min(inc,28700)-12012)*0.02;
-  if(inc>28700) usc+=(Math.min(inc,70044)-28700)*0.03;
+  if(inc>13000) usc+=12012*0.005+(Math.min(inc,y.usc2)-12012)*0.02;
+  if(inc>y.usc2) usc+=(Math.min(inc,70044)-y.usc2)*0.03;
   if(inc>70044) usc+=(inc-70044)*0.08;
   return {tax, usc: Math.max(0,usc)};
 }
 document.getElementById('go').onclick=function(){
   const inc=Number(document.getElementById('inc').value)||0;
-  const r=ieTax(inc);
-  const prsi=inc>352*52?inc*0.042375:0; /* 4.2% to September, 4.35% from October 2026 */
+  const year=document.getElementById('year').value, y=IE[year];
+  const r=ieTax(inc,y);
+  const prsi=inc>352*52?inc*y.prsi:0;
   const total=r.tax+r.usc+prsi;
-  document.getElementById('out').textContent='Tax €'+r.tax.toFixed(0)+' after €4,000 credits · USC €'+r.usc.toFixed(0)+' · PRSI €'+prsi.toFixed(0)+' · take home €'+(inc-total).toFixed(0);
+  document.getElementById('out').textContent=year+': tax €'+r.tax.toFixed(0)+' after €'+y.credits.toLocaleString('en-IE')+' credits · USC €'+r.usc.toFixed(0)+' · PRSI €'+prsi.toFixed(0)+' · take home €'+(inc-total).toFixed(0);
   ${done}
 };
 </script>`,
