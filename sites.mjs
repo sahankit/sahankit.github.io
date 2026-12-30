@@ -27,6 +27,10 @@ export const micrositeDefs = [
         ],
       },
       {
+        title: "Prices & exchange rates today",
+        paths: ["/live-currency-converter.html", "/gold-silver-price-today.html", "/gold-jewellery-price-calculator.html"],
+      },
+      {
         title: "Loans & EMI",
         paths: [
           "/emi-calculator.html",
@@ -726,6 +730,10 @@ export const micrositeDefs = [
       "/protect-pdf.html",
       "/add-watermark.html",
       "/heic-to-jpg.html",
+      "/blur-image.html",
+      "/rotate-image.html",
+      "/photo-collage-maker.html",
+      "/gif-maker.html",
       "/exam-photo-resizer.html",
       "/photo-metadata-viewer.html",
       "/pdf-to-jpg.html",
@@ -914,6 +922,7 @@ export const micrositeDefs = [
     toolPaths: [
       "/resume-builder.html",
       "/video-to-mp3.html",
+      "/audio-cutter.html",
       "/typing-test.html",
       "/spin-the-wheel.html",
       "/online-notepad.html",
@@ -981,6 +990,11 @@ export const micrositeDefs = [
       "/internet-speed-test.html",
       "/webcam-test.html",
       "/mic-test.html",
+      "/speaker-test.html",
+      "/gamepad-tester.html",
+      "/mouse-test.html",
+      "/touch-screen-test.html",
+      "/tone-generator.html",
       "/keyboard-tester.html",
       "/screen-resolution.html",
       "/dead-pixel-test.html",

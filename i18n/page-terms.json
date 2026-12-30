@@ -175,6 +175,77 @@
   },
   "utm-builder": {
    "Medium": "الوسيط"
+  },
+  "live-currency-converter": {
+   "What it means": "ما معناه",
+   "Amount": "المبلغ",
+   "From": "من",
+   "To": "إلى",
+   "Cost": "التكلفة"
+  },
+  "speaker-test": {
+   "What the result means": "معنى النتيجة",
+   "Volume": "مستوى الصوت",
+   "Left": "اليسار",
+   "Right": "اليمين",
+   "Stop": "إيقاف"
+  },
+  "touch-screen-test": {
+   "What the result means": "معنى النتيجة",
+   "Clear": "مسح"
+  },
+  "tone-generator": {
+   "Volume": "مستوى الصوت",
+   "Square": "مربعة",
+   "Left": "اليسار",
+   "Right": "اليمين",
+   "Stop": "إيقاف",
+   "Sound": "الصوت",
+   "What it is": "ما هو"
+  },
+  "mouse-test": {
+   "Left": "الأيسر",
+   "Right": "الأيمن",
+   "Problem": "المشكلة"
+  },
+  "gamepad-tester": {
+   "Meaning": "المعنى"
+  },
+  "audio-cutter": {
+   "Format": "الصيغة",
+   "Good for": "مناسب لـ",
+   "Stop": "إيقاف",
+   "Save as": "حفظ بصيغة"
+  },
+  "gif-maker": {
+   "Use": "الاستخدام",
+   "Speed": "السرعة",
+   "Width": "العرض"
+  },
+  "blur-image": {
+   "Effect": "التأثير",
+   "Good for": "مناسب لـ",
+   "Undo": "تراجع"
+  },
+  "rotate-image": {
+   "Quality": "جودة الصورة"
+  },
+  "photo-collage-maker": {
+   "Use": "الاستخدام",
+   "Layout": "التخطيط",
+   "Shape": "الشكل",
+   "Square": "مربع",
+   "Before and after": "قبل وبعد"
+  },
+  "gold-silver-price-today": {
+   "Gold": "الذهب",
+   "Weight": "الوزن",
+   "Purity": "النقاء",
+   "Karat": "العيار",
+   "Unit": "الوحدة",
+   "Grams": "الجرامات",
+   "Currency": "العملة",
+   "Mark": "الدمغة"
   }
  },
  "bn": {
@@ -290,6 +361,74 @@
   },
   "upi-qr-fixed-amount": {
    "Fixed:": "নির্দিষ্ট পরিমাণ:"
+  },
+  "speaker-test": {
+   "Volume": "ভলিউম",
+   "Left": "বাম",
+   "Right": "ডান",
+   "Stop": "থামান"
+  },
+  "tone-generator": {
+   "Volume": "ভলিউম",
+   "Square": "স্কয়ার",
+   "Left": "বাম",
+   "Right": "ডান",
+   "Stop": "থামান",
+   "Sound": "শব্দ",
+   "What it is": "এটি কী"
+  },
+  "mouse-test": {
+   "Left": "বাম",
+   "Right": "ডান",
+   "Problem": "সমস্যা"
+  },
+  "touch-screen-test": {
+   "Clear": "মুছুন"
+  },
+  "gamepad-tester": {
+   "Meaning": "অর্থ"
+  },
+  "audio-cutter": {
+   "Format": "ফরম্যাট",
+   "Good for": "যে কাজে ভালো",
+   "Stop": "থামান",
+   "Save as": "যে ফরম্যাটে সেভ হবে"
+  },
+  "gif-maker": {
+   "Use": "ব্যবহার",
+   "Speed": "গতি",
+   "Width": "প্রস্থ"
+  },
+  "blur-image": {
+   "Effect": "ইফেক্ট",
+   "Good for": "যে কাজে ভালো",
+   "Undo": "আগের অবস্থায় ফিরুন"
+  },
+  "rotate-image": {
+   "Quality": "ছবির মান"
+  },
+  "photo-collage-maker": {
+   "Use": "ব্যবহার",
+   "Layout": "লেআউট",
+   "Shape": "আকৃতি",
+   "Square": "বর্গাকার",
+   "Before and after": "আগে ও পরে"
+  },
+  "live-currency-converter": {
+   "Amount": "পরিমাণ",
+   "From": "যে মুদ্রা থেকে",
+   "To": "যে মুদ্রায়",
+   "Cost": "খরচ"
+  },
+  "gold-silver-price-today": {
+   "Gold": "সোনা",
+   "Weight": "ওজন",
+   "Purity": "বিশুদ্ধতা",
+   "Karat": "ক্যারেট",
+   "Unit": "একক",
+   "Grams": "গ্রাম",
+   "Currency": "মুদ্রা",
+   "Mark": "হলমার্ক নম্বর"
   }
  },
  "de": {
@@ -527,6 +666,77 @@
   },
   "uae-corporate-tax-calculator": {
    "Effective rate": "Effektiver Steuersatz"
+  },
+  "live-currency-converter": {
+   "What it means": "Was das bedeutet",
+   "Amount": "Betrag",
+   "From": "Von",
+   "To": "In",
+   "Cost": "Kosten"
+  },
+  "mouse-test": {
+   "Start again": "Neu starten",
+   "Left": "Links",
+   "Right": "Rechts",
+   "Problem": "Problem"
+  },
+  "rotate-image": {
+   "Start again": "Neu starten",
+   "Quality": "Qualität"
+  },
+  "speaker-test": {
+   "Volume": "Lautstärke",
+   "Left": "Links",
+   "Right": "Rechts",
+   "Stop": "Stopp"
+  },
+  "tone-generator": {
+   "Volume": "Lautstärke",
+   "Square": "Rechteck",
+   "Left": "Links",
+   "Right": "Rechts",
+   "Stop": "Stopp",
+   "Sound": "Klang",
+   "What it is": "Bedeutung"
+  },
+  "touch-screen-test": {
+   "Clear": "Löschen"
+  },
+  "gamepad-tester": {
+   "Meaning": "Bedeutung"
+  },
+  "audio-cutter": {
+   "Format": "Format",
+   "Good for": "Geeignet für",
+   "Stop": "Stopp",
+   "Save as": "Speichern als"
+  },
+  "gif-maker": {
+   "Use": "Zweck",
+   "Speed": "Tempo",
+   "Width": "Breite"
+  },
+  "blur-image": {
+   "Effect": "Effekt",
+   "Good for": "Geeignet für",
+   "Undo": "Rückgängig"
+  },
+  "photo-collage-maker": {
+   "Use": "Zweck",
+   "Layout": "Anordnung",
+   "Shape": "Form",
+   "Square": "Quadrat",
+   "Before and after": "Vorher und nachher"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Gold",
+   "Weight": "Gewicht",
+   "Purity": "Feingehalt",
+   "Karat": "Karat",
+   "Unit": "Einheit",
+   "Grams": "Gramm",
+   "Currency": "Währung",
+   "Mark": "Stempel"
   }
  },
  "es": {
@@ -712,6 +922,75 @@
   "tdee-calculator": {
    "Height": "Estatura",
    "Moderate": "Moderado"
+  },
+  "rotate-image": {
+   "You want to": "Lo que quieres hacer",
+   "Quality": "Calidad"
+  },
+  "speaker-test": {
+   "Volume": "Volumen",
+   "Left": "Izquierda",
+   "Right": "Derecha",
+   "Stop": "Detener"
+  },
+  "tone-generator": {
+   "Volume": "Volumen",
+   "Square": "Cuadrada",
+   "Left": "Izquierdo",
+   "Right": "Derecho",
+   "Stop": "Detener",
+   "Sound": "Sonido",
+   "What it is": "Qué es"
+  },
+  "mouse-test": {
+   "Left": "Izquierdo",
+   "Right": "Derecho",
+   "Problem": "Problema"
+  },
+  "touch-screen-test": {
+   "Clear": "Borrar"
+  },
+  "gamepad-tester": {
+   "Meaning": "Significado"
+  },
+  "audio-cutter": {
+   "Format": "Formato",
+   "Good for": "Ideal para",
+   "Stop": "Detener",
+   "Save as": "Guardar como"
+  },
+  "gif-maker": {
+   "Use": "Uso",
+   "Speed": "Velocidad",
+   "Width": "Ancho"
+  },
+  "blur-image": {
+   "Effect": "Efecto",
+   "Good for": "Ideal para",
+   "Undo": "Deshacer"
+  },
+  "photo-collage-maker": {
+   "Use": "Uso",
+   "Layout": "Diseño",
+   "Shape": "Forma",
+   "Square": "Cuadrada",
+   "Before and after": "Antes y después"
+  },
+  "live-currency-converter": {
+   "Amount": "Importe",
+   "From": "De",
+   "To": "A",
+   "Cost": "Costo"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Oro",
+   "Weight": "Peso",
+   "Purity": "Pureza",
+   "Karat": "Quilates",
+   "Unit": "Unidad",
+   "Grams": "Gramos",
+   "Currency": "Moneda",
+   "Mark": "Marca"
   }
  },
  "fr": {
@@ -857,6 +1136,74 @@
   },
   "youtube-title-character-counter": {
    "Good": "Bon"
+  },
+  "speaker-test": {
+   "Volume": "Volume",
+   "Left": "Gauche",
+   "Right": "Droite",
+   "Stop": "Arrêter"
+  },
+  "tone-generator": {
+   "Volume": "Volume",
+   "Square": "Carré",
+   "Left": "Gauche",
+   "Right": "Droite",
+   "Stop": "Arrêter",
+   "Sound": "Son",
+   "What it is": "Description"
+  },
+  "mouse-test": {
+   "Left": "Gauche",
+   "Right": "Droit",
+   "Problem": "Problème"
+  },
+  "touch-screen-test": {
+   "Clear": "Effacer"
+  },
+  "gamepad-tester": {
+   "Meaning": "Signification"
+  },
+  "audio-cutter": {
+   "Format": "Format",
+   "Good for": "Idéal pour",
+   "Stop": "Arrêter",
+   "Save as": "Enregistrer en"
+  },
+  "gif-maker": {
+   "Use": "Usage",
+   "Speed": "Vitesse",
+   "Width": "Largeur"
+  },
+  "blur-image": {
+   "Effect": "Effet",
+   "Good for": "Idéal pour",
+   "Undo": "Annuler"
+  },
+  "rotate-image": {
+   "Quality": "Qualité"
+  },
+  "photo-collage-maker": {
+   "Use": "Usage",
+   "Layout": "Disposition",
+   "Shape": "Forme",
+   "Square": "Carré",
+   "Before and after": "Avant et après"
+  },
+  "live-currency-converter": {
+   "Amount": "Montant",
+   "From": "De",
+   "To": "Vers",
+   "Cost": "Coût"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Or",
+   "Weight": "Poids",
+   "Purity": "Pureté",
+   "Karat": "Carats",
+   "Unit": "Unité",
+   "Grams": "Grammes",
+   "Currency": "Devise",
+   "Mark": "Poinçon"
   }
  },
  "hi": {
@@ -1016,6 +1363,74 @@
   },
   "tdee-calculator": {
    "Height": "लंबाई"
+  },
+  "speaker-test": {
+   "Volume": "वॉल्यूम",
+   "Left": "बायाँ",
+   "Right": "दायाँ",
+   "Stop": "रोकें"
+  },
+  "tone-generator": {
+   "Volume": "वॉल्यूम",
+   "Square": "स्क्वेयर",
+   "Left": "बायाँ",
+   "Right": "दायाँ",
+   "Stop": "रोकें",
+   "Sound": "आवाज़",
+   "What it is": "यह क्या है"
+  },
+  "mouse-test": {
+   "Left": "बायाँ",
+   "Right": "दायाँ",
+   "Problem": "समस्या"
+  },
+  "touch-screen-test": {
+   "Clear": "साफ़ करें"
+  },
+  "gamepad-tester": {
+   "Meaning": "मतलब"
+  },
+  "audio-cutter": {
+   "Format": "फ़ॉर्मैट",
+   "Good for": "किसके लिए अच्छा",
+   "Stop": "रोकें",
+   "Save as": "इस रूप में सेव करें"
+  },
+  "gif-maker": {
+   "Use": "उपयोग",
+   "Speed": "स्पीड",
+   "Width": "चौड़ाई"
+  },
+  "blur-image": {
+   "Effect": "इफ़ेक्ट",
+   "Good for": "किसके लिए अच्छा",
+   "Undo": "पूर्ववत करें"
+  },
+  "rotate-image": {
+   "Quality": "क्वालिटी"
+  },
+  "photo-collage-maker": {
+   "Use": "उपयोग",
+   "Layout": "लेआउट",
+   "Shape": "आकार",
+   "Square": "स्क्वेयर",
+   "Before and after": "पहले और बाद की फ़ोटो"
+  },
+  "live-currency-converter": {
+   "Amount": "रकम",
+   "From": "इस मुद्रा से",
+   "To": "इस मुद्रा में",
+   "Cost": "शुल्क"
+  },
+  "gold-silver-price-today": {
+   "Gold": "सोना",
+   "Weight": "वज़न",
+   "Purity": "शुद्धता",
+   "Karat": "कैरेट",
+   "Unit": "इकाई",
+   "Grams": "ग्राम",
+   "Currency": "मुद्रा",
+   "Mark": "हॉलमार्क नंबर"
   }
  },
  "id": {
@@ -1128,6 +1543,74 @@
   },
   "voltage-divider-calculator": {
    "Good:": "Cocok:"
+  },
+  "speaker-test": {
+   "Volume": "Volume",
+   "Left": "Kiri",
+   "Right": "Kanan",
+   "Stop": "Stop"
+  },
+  "tone-generator": {
+   "Volume": "Volume",
+   "Square": "Kotak",
+   "Left": "Kiri",
+   "Right": "Kanan",
+   "Stop": "Stop",
+   "Sound": "Suara",
+   "What it is": "Keterangan"
+  },
+  "mouse-test": {
+   "Left": "Kiri",
+   "Right": "Kanan",
+   "Problem": "Masalah"
+  },
+  "touch-screen-test": {
+   "Clear": "Bersihkan"
+  },
+  "gamepad-tester": {
+   "Meaning": "Arti"
+  },
+  "audio-cutter": {
+   "Format": "Format",
+   "Good for": "Cocok untuk",
+   "Stop": "Stop",
+   "Save as": "Simpan sebagai"
+  },
+  "gif-maker": {
+   "Use": "Kegunaan",
+   "Speed": "Kecepatan",
+   "Width": "Lebar"
+  },
+  "blur-image": {
+   "Effect": "Efek",
+   "Good for": "Cocok untuk",
+   "Undo": "Urungkan"
+  },
+  "rotate-image": {
+   "Quality": "Kualitas"
+  },
+  "photo-collage-maker": {
+   "Use": "Kegunaan",
+   "Layout": "Tata letak",
+   "Shape": "Bentuk",
+   "Square": "Persegi",
+   "Before and after": "Sebelum dan sesudah"
+  },
+  "live-currency-converter": {
+   "Amount": "Jumlah",
+   "From": "Dari",
+   "To": "Ke",
+   "Cost": "Biaya"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Emas",
+   "Weight": "Berat",
+   "Purity": "Kadar",
+   "Karat": "Karat",
+   "Unit": "Satuan",
+   "Grams": "Gram",
+   "Currency": "Mata uang",
+   "Mark": "Cap"
   }
  },
  "ja": {
@@ -1483,6 +1966,78 @@
   },
   "youtube-title-character-counter": {
    "Long": "長い"
+  },
+  "live-currency-converter": {
+   "What it means": "内容",
+   "Margin": "上乗せ手数料",
+   "Amount": "金額",
+   "From": "換算元",
+   "To": "換算先",
+   "Cost": "費用"
+  },
+  "speaker-test": {
+   "What the result means": "結果の意味",
+   "Volume": "音量",
+   "Left": "左",
+   "Right": "右",
+   "Stop": "停止"
+  },
+  "touch-screen-test": {
+   "What the result means": "結果の意味",
+   "Clear": "消去"
+  },
+  "tone-generator": {
+   "Volume": "音量",
+   "Square": "矩形波",
+   "Left": "左",
+   "Right": "右",
+   "Stop": "停止",
+   "Sound": "音の特徴",
+   "What it is": "説明"
+  },
+  "mouse-test": {
+   "Left": "左",
+   "Right": "右",
+   "Problem": "症状"
+  },
+  "gamepad-tester": {
+   "Meaning": "意味"
+  },
+  "audio-cutter": {
+   "Format": "形式",
+   "Good for": "向いている用途",
+   "Stop": "停止",
+   "Save as": "保存形式"
+  },
+  "gif-maker": {
+   "Use": "用途",
+   "Speed": "速度",
+   "Width": "幅"
+  },
+  "blur-image": {
+   "Effect": "効果",
+   "Good for": "向いている用途",
+   "Undo": "元に戻す"
+  },
+  "rotate-image": {
+   "Quality": "画質"
+  },
+  "photo-collage-maker": {
+   "Use": "用途",
+   "Layout": "レイアウト",
+   "Shape": "形",
+   "Square": "正方形",
+   "Before and after": "ビフォーアフター"
+  },
+  "gold-silver-price-today": {
+   "Gold": "金",
+   "Weight": "重さ",
+   "Purity": "純度",
+   "Karat": "カラット（K）",
+   "Unit": "単位",
+   "Grams": "グラム",
+   "Currency": "通貨",
+   "Mark": "刻印"
   }
  },
  "ko": {
@@ -1701,6 +2256,74 @@
   },
   "url-encoder": {
    "Space": "공백"
+  },
+  "speaker-test": {
+   "Volume": "볼륨",
+   "Left": "왼쪽",
+   "Right": "오른쪽",
+   "Stop": "정지"
+  },
+  "tone-generator": {
+   "Volume": "볼륨",
+   "Square": "사각파",
+   "Left": "왼쪽",
+   "Right": "오른쪽",
+   "Stop": "정지",
+   "Sound": "소리 특징",
+   "What it is": "설명"
+  },
+  "mouse-test": {
+   "Left": "왼쪽",
+   "Right": "오른쪽",
+   "Problem": "문제"
+  },
+  "touch-screen-test": {
+   "Clear": "지우기"
+  },
+  "gamepad-tester": {
+   "Meaning": "의미"
+  },
+  "audio-cutter": {
+   "Format": "형식",
+   "Good for": "적합한 용도",
+   "Stop": "정지",
+   "Save as": "저장 형식"
+  },
+  "gif-maker": {
+   "Use": "용도",
+   "Speed": "속도",
+   "Width": "너비"
+  },
+  "blur-image": {
+   "Effect": "효과",
+   "Good for": "적합한 용도",
+   "Undo": "실행 취소"
+  },
+  "rotate-image": {
+   "Quality": "화질"
+  },
+  "photo-collage-maker": {
+   "Use": "용도",
+   "Layout": "레이아웃",
+   "Shape": "모양",
+   "Square": "정사각형",
+   "Before and after": "전후 비교 사진"
+  },
+  "live-currency-converter": {
+   "Amount": "금액",
+   "From": "보유 통화",
+   "To": "바꿀 통화",
+   "Cost": "비용"
+  },
+  "gold-silver-price-today": {
+   "Gold": "금",
+   "Weight": "무게",
+   "Purity": "순도",
+   "Karat": "캐럿(K)",
+   "Unit": "단위",
+   "Grams": "그램",
+   "Currency": "통화",
+   "Mark": "각인"
   }
  },
  "pt": {
@@ -1878,6 +2501,75 @@
   },
   "youtube-tags-generator": {
    "home": "casa"
+  },
+  "rotate-image": {
+   "You want to": "O que você quer fazer",
+   "Quality": "Qualidade"
+  },
+  "speaker-test": {
+   "Volume": "Volume",
+   "Left": "Esquerda",
+   "Right": "Direita",
+   "Stop": "Parar"
+  },
+  "tone-generator": {
+   "Volume": "Volume",
+   "Square": "Quadrada",
+   "Left": "Esquerdo",
+   "Right": "Direito",
+   "Stop": "Parar",
+   "Sound": "Som",
+   "What it is": "O que é"
+  },
+  "mouse-test": {
+   "Left": "Esquerdo",
+   "Right": "Direito",
+   "Problem": "Problema"
+  },
+  "touch-screen-test": {
+   "Clear": "Limpar"
+  },
+  "gamepad-tester": {
+   "Meaning": "Significado"
+  },
+  "audio-cutter": {
+   "Format": "Formato",
+   "Good for": "Bom para",
+   "Stop": "Parar",
+   "Save as": "Salvar como"
+  },
+  "gif-maker": {
+   "Use": "Uso",
+   "Speed": "Velocidade",
+   "Width": "Largura"
+  },
+  "blur-image": {
+   "Effect": "Efeito",
+   "Good for": "Bom para",
+   "Undo": "Desfazer"
+  },
+  "photo-collage-maker": {
+   "Use": "Uso",
+   "Layout": "Layout",
+   "Shape": "Formato",
+   "Square": "Quadrado",
+   "Before and after": "Antes e depois"
+  },
+  "live-currency-converter": {
+   "Amount": "Valor",
+   "From": "De",
+   "To": "Para",
+   "Cost": "Custo"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Ouro",
+   "Weight": "Peso",
+   "Purity": "Pureza",
+   "Karat": "Quilates",
+   "Unit": "Unidade",
+   "Grams": "Gramas",
+   "Currency": "Moeda",
+   "Mark": "Marca"
   }
  },
  "ru": {
@@ -2159,6 +2851,76 @@
   },
   "work-hours-calculator": {
    "Start": "Начало"
+  },
+  "rotate-image": {
+   "You want to": "Что нужно сделать",
+   "Quality": "Качество"
+  },
+  "photo-collage-maker": {
+   "Are my photos uploaded?": "Загружаются ли мои фото на сервер?",
+   "Use": "Назначение",
+   "Layout": "Расположение",
+   "Shape": "Форма",
+   "Square": "Квадрат",
+   "Before and after": "До и после"
+  },
+  "speaker-test": {
+   "Volume": "Громкость",
+   "Left": "Слева",
+   "Right": "Справа",
+   "Stop": "Стоп"
+  },
+  "tone-generator": {
+   "Volume": "Громкость",
+   "Square": "Меандр",
+   "Left": "Левый",
+   "Right": "Правый",
+   "Stop": "Стоп",
+   "Sound": "Звучание",
+   "What it is": "Что это"
+  },
+  "mouse-test": {
+   "Left": "Левая",
+   "Right": "Правая",
+   "Problem": "Проблема"
+  },
+  "touch-screen-test": {
+   "Clear": "Очистить"
+  },
+  "gamepad-tester": {
+   "Meaning": "Значение"
+  },
+  "audio-cutter": {
+   "Format": "Формат",
+   "Good for": "Для чего подходит",
+   "Stop": "Стоп",
+   "Save as": "Сохранить как"
+  },
+  "gif-maker": {
+   "Use": "Назначение",
+   "Speed": "Скорость",
+   "Width": "Ширина"
+  },
+  "blur-image": {
+   "Effect": "Эффект",
+   "Good for": "Для чего подходит",
+   "Undo": "Отменить"
+  },
+  "live-currency-converter": {
+   "Amount": "Сумма",
+   "From": "Из",
+   "To": "В",
+   "Cost": "Расход"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Золото",
+   "Weight": "Вес",
+   "Purity": "Проба",
+   "Karat": "Караты",
+   "Unit": "Единица",
+   "Grams": "Граммы",
+   "Currency": "Валюта",
+   "Mark": "Клеймо"
   }
  },
  "tr": {
@@ -2294,6 +3056,76 @@
   "tdee-calculator": {
    "Activity": "Aktivite düzeyi",
    "Height": "Boy"
+  },
+  "live-currency-converter": {
+   "What it means": "Ne anlama geliyor",
+   "Margin": "Kur farkı",
+   "Amount": "Tutar",
+   "From": "Kaynak para birimi",
+   "To": "Hedef para birimi",
+   "Cost": "Maliyet"
+  },
+  "speaker-test": {
+   "Volume": "Ses düzeyi",
+   "Left": "Sol",
+   "Right": "Sağ",
+   "Stop": "Durdur"
+  },
+  "tone-generator": {
+   "Volume": "Ses düzeyi",
+   "Square": "Kare",
+   "Left": "Sol",
+   "Right": "Sağ",
+   "Stop": "Durdur",
+   "Sound": "Ses",
+   "What it is": "Nedir"
+  },
+  "mouse-test": {
+   "Left": "Sol",
+   "Right": "Sağ",
+   "Problem": "Sorun"
+  },
+  "touch-screen-test": {
+   "Clear": "Temizle"
+  },
+  "gamepad-tester": {
+   "Meaning": "Anlamı"
+  },
+  "audio-cutter": {
+   "Format": "Biçim",
+   "Good for": "Ne için uygun",
+   "Stop": "Durdur",
+   "Save as": "Kayıt biçimi"
+  },
+  "gif-maker": {
+   "Use": "Kullanım",
+   "Speed": "Hız",
+   "Width": "Genişlik"
+  },
+  "blur-image": {
+   "Effect": "Efekt",
+   "Good for": "Ne için uygun",
+   "Undo": "Geri al"
+  },
+  "rotate-image": {
+   "Quality": "Görüntü kalitesi"
+  },
+  "photo-collage-maker": {
+   "Use": "Kullanım",
+   "Layout": "Düzen",
+   "Shape": "Şekil",
+   "Square": "Kare",
+   "Before and after": "Önce ve sonra"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Altın",
+   "Weight": "Ağırlık",
+   "Purity": "Saflık",
+   "Karat": "Ayar",
+   "Unit": "Birim",
+   "Grams": "Gram",
+   "Currency": "Para birimi",
+   "Mark": "Damga"
   }
  },
  "vi": {
@@ -2448,6 +3280,75 @@
   },
   "voice-recorder": {
    "Start recording": "Bắt đầu ghi âm"
+  },
+  "live-currency-converter": {
+   "Margin": "Chênh lệch",
+   "Amount": "Số tiền",
+   "From": "Từ",
+   "To": "Sang",
+   "Cost": "Chi phí"
+  },
+  "speaker-test": {
+   "Volume": "Âm lượng",
+   "Left": "Trái",
+   "Right": "Phải",
+   "Stop": "Dừng"
+  },
+  "tone-generator": {
+   "Volume": "Âm lượng",
+   "Square": "Vuông",
+   "Left": "Trái",
+   "Right": "Phải",
+   "Stop": "Dừng",
+   "Sound": "Âm thanh",
+   "What it is": "Là gì"
+  },
+  "mouse-test": {
+   "Left": "Trái",
+   "Right": "Phải",
+   "Problem": "Lỗi"
+  },
+  "touch-screen-test": {
+   "Clear": "Xóa"
+  },
+  "gamepad-tester": {
+   "Meaning": "Ý nghĩa"
+  },
+  "audio-cutter": {
+   "Format": "Định dạng",
+   "Good for": "Phù hợp cho",
+   "Stop": "Dừng",
+   "Save as": "Lưu dưới dạng"
+  },
+  "gif-maker": {
+   "Use": "Mục đích",
+   "Speed": "Tốc độ",
+   "Width": "Chiều rộng"
+  },
+  "blur-image": {
+   "Effect": "Hiệu ứng",
+   "Good for": "Phù hợp cho",
+   "Undo": "Hoàn tác"
+  },
+  "rotate-image": {
+   "Quality": "Chất lượng"
+  },
+  "photo-collage-maker": {
+   "Use": "Mục đích",
+   "Layout": "Bố cục",
+   "Shape": "Hình dạng",
+   "Square": "Vuông",
+   "Before and after": "Trước và sau"
+  },
+  "gold-silver-price-today": {
+   "Gold": "Vàng",
+   "Weight": "Khối lượng",
+   "Purity": "Độ tinh khiết",
+   "Karat": "Karat",
+   "Unit": "Đơn vị",
+   "Grams": "Gram",
+   "Currency": "Loại tiền",
+   "Mark": "Dấu khắc"
   }
  },
  "zh": {
@@ -2778,6 +3679,79 @@
   },
   "xml-formatter": {
    "Format": "格式化"
+  },
+  "live-currency-converter": {
+   "What it means": "说明",
+   "Margin": "加价",
+   "Amount": "金额",
+   "From": "从",
+   "To": "到",
+   "Cost": "费用"
+  },
+  "speaker-test": {
+   "What the result means": "结果说明",
+   "Volume": "音量",
+   "Left": "左",
+   "Right": "右",
+   "Stop": "停止"
+  },
+  "touch-screen-test": {
+   "What the result means": "结果说明",
+   "Clear": "清除"
+  },
+  "rotate-image": {
+   "You want to": "您想要",
+   "Quality": "画质"
+  },
+  "tone-generator": {
+   "Volume": "音量",
+   "Square": "方波",
+   "Left": "左声道",
+   "Right": "右声道",
+   "Stop": "停止",
+   "Sound": "音色",
+   "What it is": "说明"
+  },
+  "mouse-test": {
+   "Left": "左键",
+   "Right": "右键",
+   "Problem": "问题"
+  },
+  "gamepad-tester": {
+   "Meaning": "含义"
+  },
+  "audio-cutter": {
+   "Format": "格式",
+   "Good for": "适用于",
+   "Stop": "停止",
+   "Save as": "保存为"
+  },
+  "gif-maker": {
+   "Use": "用途",
+   "Speed": "速度",
+   "Width": "宽度"
+  },
+  "blur-image": {
+   "Effect": "效果",
+   "Good for": "适用于",
+   "Undo": "撤销"
+  },
+  "photo-collage-maker": {
+   "Use": "用途",
+   "Layout": "布局",
+   "Shape": "形状",
+   "Square": "正方形",
+   "Before and after": "前后对比"
+  },
+  "gold-silver-price-today": {
+   "Gold": "黄金",
+   "Weight": "重量",
+   "Purity": "纯度",
+   "Karat": "K 数",
+   "Unit": "单位",
+   "Grams": "克数",
+   "Currency": "货币",
+   "Mark": "印记"
   }
  }
 }
