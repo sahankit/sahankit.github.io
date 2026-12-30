@@ -226,6 +226,15 @@ export function buildEmbedLanding({ BASE }) {
 <li><strong>Responsive:</strong> fits widths from 280 to 600 pixels, so it works in a sidebar or an article column.</li>
 <li><strong>Private:</strong> calculations run in your reader's browser; nothing they type is sent to a server.</li>
 </ul>
+<h2>Using WordPress? Install the free plugin</h2>
+<p>The <a href="https://wordpress.org/plugins/toolhq-calculators/" target="_blank" rel="noopener">ToolHQ Calculators plugin</a> adds all six calculators to WordPress, so you don't have to copy any code:</p>
+<ol>
+<li>In your WordPress admin, go to Plugins &gt; Add New and search for "ToolHQ Calculators".</li>
+<li>Click Install, then Activate.</li>
+<li>Add the "ToolHQ Calculator" block to a post, or use a shortcode such as <code>[toolhq_calculator type="emi"]</code>.</li>
+</ol>
+<p>The calculators adjust their height automatically. The credit link is off unless you turn it on in Settings &gt; ToolHQ Calculators.</p>
+<h2>On any other website</h2>
 <p>Paste the code into an HTML or "Custom HTML" block (WordPress, Blogger, Ghost, Webflow and most site builders have one). The small credit line under the calculator links to the full tool; please keep it.</p>
 </div>
 ${cards}
