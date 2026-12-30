@@ -20,6 +20,8 @@
   /* Privacy: never on file/password tools. */
   if (!panels.length || panels.some(function (p) { return p.querySelector('input[type="file"],input[type="password"]'); })) return;
 
+  function ui(name, fallback) { return document.documentElement.getAttribute("data-ui-" + name) || fallback; }
+
   var MAX_LEN = 200;
   var TYPES = /^(number|text|range|checkbox|radio)$/;
   var SKIP_ACTION = /^\s*(copy|reset|clear|download|print|save)\b/i;
@@ -149,11 +151,11 @@
 
   /* Panels marked data-share-calc already get a "copy link" button from site-ui.js. */
   if (!panel.hasAttribute("data-share-calc")) {
-    makeButton("Copy link to this result", function () {
+    makeButton(ui("copy-link", "Copy link to this result"), function () {
       var url = shareUrl();
       function copy() {
         copyText(url).then(function (ok) {
-          say(ok ? "Link copied" : "Copy failed");
+          say(ok ? ui("link-copied", "Link copied") : ui("copy-failed", "Copy failed"));
           if (ok) track("copy");
         });
       }
@@ -169,7 +171,7 @@
     return !b.closest(".share-result") && (/\bprint\b|\bpdf\b/i.test(b.textContent) || /print\(/.test(b.getAttribute("onclick") || ""));
   });
   if (!hasPrint) {
-    makeButton("Save as PDF", function () {
+    makeButton(ui("save-pdf", "Save as PDF"), function () {
       track("print");
       window.print();
     });

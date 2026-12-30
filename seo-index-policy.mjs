@@ -121,7 +121,6 @@ const NOINDEX_MICROSITE_SLUGS = new Set([
   "health",
   "chat",
   "games",
-  "online-tests",
   "quiz",
   // brief is indexed (news hub) — keep crawlable
 ]);

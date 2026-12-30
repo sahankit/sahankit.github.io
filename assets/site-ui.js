@@ -647,16 +647,16 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-link";
-    btn.textContent = "Copy link with these inputs";
+    btn.textContent = ui("copy-link-inputs", "Copy link with these inputs");
     btn.addEventListener("click", async () => {
       const params = serializePanel(panel);
       const embed = new URLSearchParams(location.search).get("embed");
       if (embed) params.set("embed", embed);
       const url = `${location.origin}${location.pathname}?${params.toString()}`;
       const ok = await copyText(url);
-      btn.textContent = ok ? "Link copied ✓" : "Copy failed";
+      btn.textContent = ok ? ui("link-copied", "Link copied ✓") : ui("copy-failed", "Copy failed");
       setTimeout(() => {
-        btn.textContent = "Copy link with these inputs";
+        btn.textContent = ui("copy-link-inputs", "Copy link with these inputs");
       }, 1600);
     });
     bar.appendChild(btn);
@@ -727,12 +727,12 @@
     btn.type = "button";
     btn.className = "btn-link";
     btn.setAttribute("data-copy-summary-btn", "");
-    btn.textContent = "Copy summary table";
+    btn.textContent = ui("copy-summary", "Copy summary table");
     btn.addEventListener("click", async () => {
       const ok = await copyText(calcSummary(panel));
-      btn.textContent = ok ? "Summary copied ✓" : "Copy failed";
+      btn.textContent = ok ? ui("summary-copied", "Summary copied ✓") : ui("copy-failed", "Copy failed");
       setTimeout(() => {
-        btn.textContent = "Copy summary table";
+        btn.textContent = ui("copy-summary", "Copy summary table");
       }, 1600);
     });
     bar.appendChild(btn);

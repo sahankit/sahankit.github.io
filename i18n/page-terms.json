@@ -46,7 +46,8 @@
    "Volume": "المجلد",
    "Pages": "الصفحات",
    "In the text": "في النص",
-   "Style": "النمط"
+   "Style": "النمط",
+   "Publisher": "الناشر"
   },
   "compress-pdf": {
    "Original": "الأصلي"
@@ -429,6 +430,50 @@
    "Grams": "গ্রাম",
    "Currency": "মুদ্রা",
    "Mark": "হলমার্ক নম্বর"
+  },
+  "sign-pdf": {
+   "Tip": "পরামর্শ",
+   "Option": "বিকল্প"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "কোন বোতাম কী করে"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "নিচে ডান দিকে",
+   "Document": "নথি",
+   "Good to know": "জেনে রাখুন",
+   "Style": "স্টাইল"
+  },
+  "add-watermark": {
+   "Strength": "গাঢ়ত্ব",
+   "Where": "জায়গা"
+  },
+  "heic-to-jpg": {
+   "Larger": "আরও বড়",
+   "Format": "ফরম্যাট",
+   "Convert": "রূপান্তর করুন"
+  },
+  "exam-photo-resizer": {
+   "File": "ফাইল",
+   "Zoom": "জুম"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "তথ্য",
+   "Location": "লোকেশন",
+   "Where it comes from": "কোথা থেকে আসে",
+   "Lens": "লেন্স",
+   "Exposure": "এক্সপোজার",
+   "Aperture": "অ্যাপারচার"
+  },
+  "citation-generator": {
+   "Book": "বই",
+   "Website": "ওয়েবসাইট",
+   "Source": "উৎস",
+   "Volume": "খণ্ড",
+   "Pages": "পৃষ্ঠা",
+   "In the text": "লেখার ভেতরে",
+   "Style": "স্টাইল",
+   "Publisher": "প্রকাশক"
   }
  },
  "de": {
@@ -479,7 +524,8 @@
    "Volume": "Band",
    "Pages": "Seiten",
    "In the text": "Im Text",
-   "Style": "Stil"
+   "Style": "Stil",
+   "Publisher": "Verlag"
   },
   "crypto-tax-calculator": {
    "A": "Zudem werden"
@@ -788,7 +834,8 @@
    "Volume": "Volumen",
    "Pages": "Páginas",
    "In the text": "En el texto",
-   "Style": "Estilo"
+   "Style": "Estilo",
+   "Publisher": "Editorial"
   },
   "coin-flip": {
    "Heads": "Cara",
@@ -1030,7 +1077,8 @@
    "Volume": "Volume",
    "Pages": "Pages",
    "In the text": "Dans le texte",
-   "Style": "Style"
+   "Style": "Style",
+   "Publisher": "Éditeur"
   },
   "color-picker": {
    "Fail": "Non conforme",
@@ -1431,6 +1479,50 @@
    "Grams": "ग्राम",
    "Currency": "मुद्रा",
    "Mark": "हॉलमार्क नंबर"
+  },
+  "sign-pdf": {
+   "Tip": "सुझाव",
+   "Option": "विकल्प"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "हर बटन क्या करता है"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "नीचे दाएँ",
+   "Document": "दस्तावेज़",
+   "Good to know": "जानने लायक बातें",
+   "Style": "स्टाइल"
+  },
+  "add-watermark": {
+   "Strength": "गहराई",
+   "Where": "जगह"
+  },
+  "heic-to-jpg": {
+   "Larger": "ज़्यादा बड़ी",
+   "Format": "फ़ॉर्मैट",
+   "Convert": "कन्वर्ट करें"
+  },
+  "exam-photo-resizer": {
+   "File": "फ़ाइल",
+   "Zoom": "ज़ूम"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "जानकारी",
+   "Location": "लोकेशन",
+   "Where it comes from": "कहाँ से आती है",
+   "Lens": "लेंस",
+   "Exposure": "एक्सपोज़र",
+   "Aperture": "अपर्चर"
+  },
+  "citation-generator": {
+   "Book": "किताब",
+   "Website": "वेबसाइट",
+   "Source": "स्रोत",
+   "Volume": "खंड",
+   "Pages": "पेज",
+   "In the text": "टेक्स्ट में",
+   "Style": "स्टाइल",
+   "Publisher": "प्रकाशक"
   }
  },
  "id": {
@@ -1611,6 +1703,50 @@
    "Grams": "Gram",
    "Currency": "Mata uang",
    "Mark": "Cap"
+  },
+  "sign-pdf": {
+   "Tip": "Tips",
+   "Option": "Cara"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "Fungsi setiap tombol"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Kanan bawah",
+   "Document": "Dokumen",
+   "Good to know": "Perlu diketahui",
+   "Style": "Gaya"
+  },
+  "add-watermark": {
+   "Strength": "Kepekatan",
+   "Where": "Posisi"
+  },
+  "heic-to-jpg": {
+   "Larger": "Lebih besar",
+   "Format": "Format",
+   "Convert": "Konversi"
+  },
+  "exam-photo-resizer": {
+   "File": "File",
+   "Zoom": "Perbesar"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "Detail",
+   "Location": "Lokasi",
+   "Where it comes from": "Asal datanya",
+   "Lens": "Lensa",
+   "Exposure": "Waktu pencahayaan",
+   "Aperture": "Bukaan diafragma"
+  },
+  "citation-generator": {
+   "Book": "Buku",
+   "Website": "Situs web",
+   "Source": "Sumber",
+   "Volume": "Volume",
+   "Pages": "Halaman",
+   "In the text": "Dalam teks",
+   "Style": "Gaya sitasi",
+   "Publisher": "Penerbit"
   }
  },
  "ja": {
@@ -1713,7 +1849,8 @@
    "Volume": "巻",
    "Pages": "ページ",
    "In the text": "本文中の表記",
-   "Style": "スタイル"
+   "Style": "スタイル",
+   "Publisher": "出版社"
   },
   "coin-flip": {
    "Heads": "表",
@@ -2324,6 +2461,50 @@
    "Grams": "그램",
    "Currency": "통화",
    "Mark": "각인"
+  },
+  "sign-pdf": {
+   "Tip": "팁",
+   "Option": "방법"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "각 버튼의 기능"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "오른쪽 아래",
+   "Document": "문서",
+   "Good to know": "알아 두세요",
+   "Style": "스타일"
+  },
+  "add-watermark": {
+   "Strength": "진하기",
+   "Where": "위치"
+  },
+  "heic-to-jpg": {
+   "Larger": "더 큼",
+   "Format": "형식",
+   "Convert": "변환"
+  },
+  "exam-photo-resizer": {
+   "File": "파일",
+   "Zoom": "확대/축소"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "정보",
+   "Location": "위치",
+   "Where it comes from": "정보의 출처",
+   "Lens": "렌즈",
+   "Exposure": "노출 시간",
+   "Aperture": "조리개"
+  },
+  "citation-generator": {
+   "Book": "책",
+   "Website": "웹사이트",
+   "Source": "출처 유형",
+   "Volume": "권",
+   "Pages": "페이지",
+   "In the text": "본문 인용",
+   "Style": "스타일",
+   "Publisher": "출판사"
   }
  },
  "pt": {
@@ -2372,7 +2553,8 @@
    "Volume": "Volume",
    "Pages": "Páginas",
    "In the text": "No texto",
-   "Style": "Estilo"
+   "Style": "Estilo",
+   "Publisher": "Editora"
   },
   "compress-pdf": {
    "Original": "Original"
@@ -2612,7 +2794,8 @@
    "Volume": "Том",
    "Pages": "Страницы",
    "In the text": "В тексте",
-   "Style": "Стиль"
+   "Style": "Стиль",
+   "Publisher": "Издательство"
   },
   "compress-pdf": {
    "Strong": "Сильное"
@@ -3126,6 +3309,50 @@
    "Grams": "Gram",
    "Currency": "Para birimi",
    "Mark": "Damga"
+  },
+  "sign-pdf": {
+   "Tip": "İpucu",
+   "Option": "Seçenek"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "Her düğme ne yapar"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Sağ alt",
+   "Document": "Belge",
+   "Good to know": "Bilmenizde yarar var",
+   "Style": "Stil"
+  },
+  "add-watermark": {
+   "Strength": "Yoğunluk",
+   "Where": "Yer"
+  },
+  "heic-to-jpg": {
+   "Larger": "Daha büyük",
+   "Format": "Biçim",
+   "Convert": "Dönüştür"
+  },
+  "exam-photo-resizer": {
+   "File": "Dosya",
+   "Zoom": "Yakınlaştırma"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "Bilgi",
+   "Location": "Konum",
+   "Where it comes from": "Nereden gelir",
+   "Lens": "Lens",
+   "Exposure": "Pozlama süresi",
+   "Aperture": "Diyafram"
+  },
+  "citation-generator": {
+   "Book": "Kitap",
+   "Website": "Web sitesi",
+   "Source": "Kaynak türü",
+   "Volume": "Cilt",
+   "Pages": "Sayfalar",
+   "In the text": "Metin içinde",
+   "Style": "Stil",
+   "Publisher": "Yayınevi"
   }
  },
  "vi": {
@@ -3349,6 +3576,50 @@
    "Grams": "Gram",
    "Currency": "Loại tiền",
    "Mark": "Dấu khắc"
+  },
+  "sign-pdf": {
+   "Tip": "Mẹo",
+   "Option": "Cách ký"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "Chức năng của từng nút"
+  },
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Góc dưới bên phải",
+   "Document": "Tài liệu",
+   "Good to know": "Những điều nên biết",
+   "Style": "Kiểu số"
+  },
+  "add-watermark": {
+   "Strength": "Độ đậm",
+   "Where": "Vị trí"
+  },
+  "heic-to-jpg": {
+   "Larger": "Lớn hơn",
+   "Format": "Định dạng",
+   "Convert": "Chuyển đổi"
+  },
+  "exam-photo-resizer": {
+   "File": "Tệp",
+   "Zoom": "Thu phóng"
+  },
+  "photo-metadata-viewer": {
+   "Detail": "Thông tin",
+   "Location": "Vị trí",
+   "Where it comes from": "Nguồn thông tin",
+   "Lens": "Ống kính",
+   "Exposure": "Thời gian phơi sáng",
+   "Aperture": "Khẩu độ"
+  },
+  "citation-generator": {
+   "Book": "Sách",
+   "Website": "Trang web",
+   "Source": "Nguồn",
+   "Volume": "Tập",
+   "Pages": "Trang",
+   "In the text": "Trong bài",
+   "Style": "Kiểu trích dẫn",
+   "Publisher": "Nhà xuất bản"
   }
  },
  "zh": {
@@ -3437,7 +3708,8 @@
    "Volume": "卷",
    "Pages": "页码",
    "In the text": "正文引用",
-   "Style": "格式"
+   "Style": "格式",
+   "Publisher": "出版社"
   },
   "coin-flip": {
    "Heads": "正面",
