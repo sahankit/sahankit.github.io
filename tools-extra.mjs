@@ -225,21 +225,30 @@ document.getElementById('go').onclick=()=>{
 </div>
 <script type="module">
 const inp=document.getElementById('files'), btn=document.getElementById('go');
-inp.onchange=()=>{ btn.disabled=!inp.files.length; };
+const msg=document.getElementById('msg');
+const say=(cls,t)=>{ msg.className='tool-feedback '+cls; msg.textContent=t; };
+inp.onchange=()=>{ btn.disabled=!inp.files.length; say('',''); };
 btn.onclick=async()=>{
-  const { PDFDocument }=await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
-  const out=await PDFDocument.create();
-  for(const f of inp.files){
-    const bytes=await f.arrayBuffer();
-    const doc=await PDFDocument.load(bytes);
-    const pages=await out.copyPages(doc, doc.getPageIndices());
-    pages.forEach(p=>out.addPage(p));
-  }
-  const merged=await out.save();
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([merged],{type:'application/pdf'}));
-  a.download='merged.pdf'; a.click();
-  document.getElementById('msg').textContent='Merged '+inp.files.length+' file(s).';
+  btn.disabled=true; say('','Merging…');
+  let current=null;
+  try{
+    const { PDFDocument }=await import('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm');
+    const out=await PDFDocument.create();
+    for(const f of inp.files){
+      current=f.name;
+      const doc=await PDFDocument.load(await f.arrayBuffer());
+      const pages=await out.copyPages(doc, doc.getPageIndices());
+      pages.forEach(p=>out.addPage(p));
+    }
+    current=null;
+    const url=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'}));
+    const a=document.createElement('a');
+    a.href=url; a.download='merged.pdf'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+    say('ok','Merged '+inp.files.length+' file(s).');
+  }catch(e){
+    say('error',!current?'Could not merge these files. Check your connection and try again.':/encrypted/i.test((e&&e.message)||'')?'“'+current+'” is password-protected. Remove the password first, then try again.':'“'+current+'” could not be read. Check that it is a PDF and that it opens on your device.');
+  }finally{ btn.disabled=!inp.files.length; }
 };
 </script>`,
     },
