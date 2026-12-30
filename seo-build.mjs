@@ -311,7 +311,9 @@ function defaultHowTo(tool) {
       { name: "Get the result", text: actionText },
       {
         name: "Use or copy it",
-        text: "Copy or download the output. Nothing is stored—refresh the page to start over.",
+        text: /localStorage\.setItem/.test(tool.body || "")
+          ? "This page keeps your entries or best score in this browser only, so they are still here next time. To remove them, delete this site's data in your browser settings."
+          : "Copy or download the output. Nothing is stored—refresh the page to start over.",
       },
     ],
   };
