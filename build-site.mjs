@@ -221,6 +221,7 @@ import {
 } from "./i18n.mjs";
 
 import { extractTextStrings, localizeHtml } from "./i18n-html.mjs";
+import { applyLocalePage, localePage, translateScripts } from "./locale-pages.mjs";
 import { ensureTranslations, dictFor } from "./i18n-translate.mjs";
 import { keepTranslation, MORE_PAGES_HEADING } from "./seo-locale-keep.mjs";
 
@@ -1578,7 +1579,7 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)) return null; const [y,m,d]=s.split('-').map(Number); const dt=new Date(y,m-1,d); return dt.getMonth()===m-1?dt:null; };
-const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+const plural=(n,unit)=>new Intl.NumberFormat(document.documentElement.lang||'en',{style:'unit',unit,unitDisplay:'long'}).format(n);
 $('at').value=iso(new Date());
 function calc(){
   const b=parse($('dob').value), n=parse($('at').value), out=$('out');
@@ -2303,6 +2304,9 @@ function localizedMetaDescription(dict, desc, opts) {
 /** Words that need a different translation on some pages, e.g. "Height" of a person or of a box. */
 const PAGE_TERMS = JSON.parse(fs.readFileSync(new URL("./i18n/page-terms.json", import.meta.url), "utf8"));
 
+/** Results and errors printed by a page's own scripts: { locale: { page: { source string: translation } } }. */
+const SCRIPT_TEXT = JSON.parse(fs.readFileSync(new URL("./i18n/script-text.json", import.meta.url), "utf8"));
+
 function withPageTerms(dict, locale, englishPath) {
   const terms = PAGE_TERMS[locale]?.[englishPath.replace(/^\/|\/$/g, "")];
   return terms ? new Map([...dict, ...Object.entries(terms)]) : dict;
@@ -2322,10 +2326,11 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
     const opts = gated ? { ...sharedOpts, ...gated.opts } : sharedOpts;
     // Reviewed titles are stored in the form shown in <title>; the short form can be an older translation.
     const titleHit = titleKey(dict.get(fitDocumentTitle(title))) || dict.get(titleKey(title)) || dict.get(title);
-    const locTitle = titleHit || titleKey(title);
+    const own = localePage(code, englishPath);
+    const locTitle = own?.title || titleHit || titleKey(title);
     // No translated title means the copy is mostly English: an indexable duplicate of the English page.
     const untranslated = !titleHit || titleHit === titleKey(title) || titleHit === title;
-    const locDesc = localizedMetaDescription(dict, desc, opts);
+    const locDesc = own?.desc || localizedMetaDescription(dict, desc, opts);
     const locMain = withLeadFallback(main, opts, dict);
     const baseNoindex = typeof opts.noindexFor === "function" ? opts.noindexFor(code) : opts.noindex;
     const noindex = Boolean(baseNoindex || untranslated || !keepTranslation(code, englishPath));
@@ -2335,7 +2340,7 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
       const name = label && label !== opts.seoLabel ? label : locTitle.split(/\s+[—–|]\s+/)[0].trim();
       keptPages.get(code).push({ href: urlPath, name });
     }
-    const html = localizeHtml(
+    let html = localizeHtml(
       page(urlPath, locTitle, locDesc, locMain, breadcrumb, {
         ...localizePageOpts({ ...opts, jsonDesc: locDesc }, dict, code),
         lang: code,
@@ -2352,6 +2357,8 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
       code,
       dict,
     );
+    html = translateScripts(html, SCRIPT_TEXT[code]?.[englishPath.replace(/^\/|\/$/g, "")]);
+    if (own) html = applyLocalePage(html, own);
     write(localeFile(code, englishPath), html);
   }
 }

@@ -1,0 +1,3402 @@
+{
+"ru": {
+"13th-month-pay-calculator": {
+"'Enter basic salary earned.": "Введите заработанный базовый оклад.",
+"'Prorate if you did not work the full year. Company Christmas bonuses may count toward the ₱90,000 ceiling.": "Если вы работали не весь год, сумма рассчитывается пропорционально. Рождественские бонусы компании могут учитываться в лимите ₱90,000."
+},
+"401k-calculator": {
+"'About $": "Примерно $",
+"' in ": " через ",
+"' years · you put in $": " г. · ваши взносы $",
+"' · employer match about $": " · взносы работодателя примерно $"
+},
+"aadhaar-format-checker": {
+"'Enter exactly 12 digits.": "Введите ровно 12 цифр.",
+"'Aadhaar numbers do not start with 0 or 1.": "Номера Aadhaar не начинаются с 0 или 1.",
+"'Format check passed (Verhoeff). Not verified with UIDAI.": "Проверка формата пройдена (Verhoeff). В UIDAI номер не проверялся.",
+"'Check digit failed—likely typo. Not a government lookup.": "Контрольная цифра не совпала — скорее всего, опечатка. Это не проверка по государственной базе."
+},
+"acronym-generator": {
+"'<p class=\"tool-feedback\">Type a phrase of two or more words.</p>": "<p class=\"tool-feedback\">Введите фразу из двух или более слов.</p>"
+},
+"add-page-numbers-to-pdf": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"add-watermark": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"advance-tax-calculator": {
+"'15 Jun ": "15 июня ",
+"' · 15 Sep ": " · 15 сентября ",
+"' cum. · 15 Dec ": " нараст. итогом · 15 декабря ",
+"' cum. · 15 Mar ": " нараст. итогом · 15 марта "
+},
+"africa-vat-calculator": {
+"'Enter amount and rate.": "Введите сумму и ставку.",
+"'Currency follows your invoice (₦, KES, R, GHS, EGP, etc.). Rates are standard-rate presets only.": "Валюта — как в вашем счете (₦, KES, R, GHS, EGP и т. д.). В списке только стандартные ставки."
+},
+"age-calculator": {
+"'Pick a valid date of birth and target date.": "Выберите правильную дату рождения и дату расчета.",
+"'Date of birth must be on or before the target date.": "Дата рождения не может быть позже даты расчета.",
+"'Today!": "Сегодня!",
+"'Born on a ": "День недели при рождении: ",
+"'. Next birthday: ": ". Следующий день рождения: ",
+"'), turning ": "), исполнится лет: "
+},
+"age-difference-calculator": {
+"'Pick both dates.": "Выберите обе даты.",
+"' years, ": " г., ",
+"' months, ": " мес., ",
+"' days · ": " дн. · всего ",
+"' days in total": " дн."
+},
+"age-in-days-calculator": {
+"'Date of birth is in the future.": "Дата рождения еще не наступила.",
+"' days old (~": " дн. со дня рождения (~",
+"' years). That is ": " года). Это ",
+"' full weeks or ": " полн. нед. или ",
+"' full months.": " полн. мес."
+},
+"ai-meta-description-generator": {
+"' characters": " симв.",
+"' — trim for SERP display": " — сократите для показа в поиске"
+},
+"ai-writer": {
+"'Writer API not found. Enable chrome://flags/#writer-api in Chrome.": "Writer API не найден. Включите chrome://flags/#writer-api в Chrome.",
+"'Writing…": "Пишем…",
+"'Done.": "Готово."
+},
+"amazon-title-character-counter": {
+"'</strong>Characters</div><div class=\"stat\"><strong>": "</strong>Символы</div><div class=\"stat\"><strong>",
+"'</strong>Left of 75 limit</div>": "</strong>Осталось из 75</div>"
+},
+"amortization-calculator": {
+"'Enter a loan amount and term.": "Введите сумму кредита и срок.",
+"'Month · Payment · Interest · Principal · Balance": "Месяц · Платеж · Проценты · Основной долг · Остаток",
+"'Payment $": "Платеж $",
+"'/mo · total interest $": "/мес. · всего процентов $",
+"' over ": " за ",
+"' months": " мес.",
+"'\\n… first 12 months shown.": "\\n… показаны первые 12 месяцев."
+},
+"amortization-schedule": {
+"'Enter a principal, a rate of 0 or more and at least 1 month.": "Введите сумму кредита, ставку от 0 и срок не меньше 1 месяца."
+},
+"anagram-checker": {
+"'Anagram!": "Анаграмма!",
+"'Not an anagram": "Не анаграмма"
+},
+"apy-calculator": {
+"'APY can be joined between age 18 and 40.": "Вступить в APY можно в возрасте от 18 до 40 лет.",
+"'About ₹": "Около ₹",
+"'/month until age 60 for ₹": " в месяц до 60 лет, чтобы получать пенсию ₹",
+"' pension": " в месяц"
+},
+"aspect-ratio": {
+"'Enter a width and height above 0.": "Введите ширину и высоту больше 0.",
+"'Height for ": "Высота при ширине ",
+"' px width: ": " px: ",
+"' px (ratio ": " px (соотношение "
+},
+"attendance-calculator": {
+"'es": "",
+"'You can’t attend more classes than will be held.": "Нельзя посетить больше занятий, чем будет проведено.",
+"'After ": "Ближайшие занятия: ",
+"' more class": "",
+"', attending ": ", из них вы посетите ",
+"' — at or above": " — не ниже",
+"' — below": " — ниже",
+"' the required ": " требуемых ",
+"'Enter classes held (more than 0) and classes attended.": "Введите число проведенных занятий (больше 0) и число посещенных.",
+"'Enter a required percentage between 1 and 100.": "Введите требуемый процент от 1 до 100.",
+"'Classes attended can’t be more than classes held.": "Посещенных занятий не может быть больше, чем проведенных.",
+"'You’re above ": "Ваша посещаемость выше ",
+"'%. You can skip the next ": "%. Можно пропустить ближайших занятий: ",
+"' class": "",
+"' and still have ": ", и у вас все еще будет ",
+"'You’re right at ": "У вас ровно ",
+"'% — attend the next class to stay safe.": "% — посетите следующее занятие, чтобы не опуститься ниже.",
+"'You need 100% but have already missed ": "Нужно 100%, но уже пропущено занятий: ",
+"', so 100% is no longer possible.": ", поэтому 100% уже недостижимы.",
+"'You’re below ": "Ваша посещаемость ниже ",
+"'%. Attend the next ": "%. Посетите занятий подряд: ",
+"' in a row to reach ": ", чтобы достичь "
+},
+"audio-cutter": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"australia-income-tax-calculator": {
+"'Enter an annual salary of A$0 or more.": "Введите годовую зарплату от A$0.",
+"'Taxable income ": "Налогооблагаемый доход ",
+"'). Tax on taxable income ": "). Налог с этого дохода ",
+"' less LITO ": " минус LITO ",
+"' Salary before super: ": " Зарплата без пенсионных взносов: ",
+"' The $1,000 standard deduction starts in 2026–27, so it was not applied.": " Стандартный вычет $1,000 действует с 2026–27, поэтому он не применен.",
+"' Medicare levy low-income thresholds for 2026–27 are not yet published; 2025–26 thresholds are used.": " Пороги сбора Medicare для низких доходов на 2026–27 еще не опубликованы; использованы пороги 2025–26.",
+"' HELP is worked out on taxable income here; your real repayment income also adds reportable super, fringe benefits and net investment losses.": " HELP здесь рассчитан по налогооблагаемому доходу; в реальный доход для погашения также входят отчетные пенсионные взносы, дополнительные льготы от работодателя и чистые инвестиционные убытки."
+},
+"australia-mortgage-calculator": {
+"' yr ": " г. ",
+"' mo": " мес",
+"'Enter a loan amount above A$0.": "Введите сумму кредита больше A$0.",
+"'Enter an interest rate between 0% and 30%.": "Введите процентную ставку от 0% до 30%.",
+"'Enter a term between 1 and 40 years.": "Введите срок от 1 до 40 лет.",
+"'month": "месяц",
+"'fortnight": "две недели",
+"'week": "неделю",
+"'Monthly repayment on ": "Ежемесячный платеж по кредиту ",
+"' at ": " под ",
+"'% over ": "%, срок (лет): ",
+"' years: ": " — ",
+"' Paying ": " Если платить ",
+"'half": "половину",
+"'a quarter": "четверть",
+"' of that every ": " этой суммы раз в ",
+"' adds the equivalent of one extra monthly repayment a year, so the loan finishes in ": ", за год получится один лишний месячный платеж, и кредит закроется за ",
+"' without offset or extras.": " без учета зачетного счета и дополнительных платежей.",
+"' A true ": " Точный эквивалент раз в ",
+"'ly repayment of ": " — платеж ",
+"' repays the loan over the full ": "; так кредит гасится за весь срок (лет: ",
+"' years.": ").",
+"' Saved versus no offset or extras: ": " Экономия по сравнению с вариантом без зачетного счета и дополнительных платежей: ",
+"' interest and ": " на процентах и ",
+"' Repayments do not cover the interest, so the loan is never repaid.": " Платежи не покрывают проценты, поэтому кредит никогда не будет погашен.",
+"' Interest is charged on the balance minus the offset each ": " Проценты начисляются на остаток за вычетом зачетного счета раз в ",
+"'; lenders calculate daily, so real figures differ slightly.": "; кредиторы считают их ежедневно, поэтому реальные суммы немного отличаются."
+},
+"average-calculator": {
+"'Enter at least one number.": "Введите хотя бы одно число.",
+"'Average: ": "Среднее: "
+},
+"bahrain-vat-calculator": {
+"'Enter a non-negative amount.": "Введите ноль или положительную сумму.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Операции с нулевой ставкой и без НДС не учтены. Уточните в налоговой службе."
+},
+"barcode-generator": {
+"'Invalid value": "Неверное значение"
+},
+"base64-encoder": {
+"'Invalid Base64.": "Неверный Base64."
+},
+"bike-loan-calculator": {
+"'Enter a tenure of at least 1 month.": "Введите срок не меньше 1 месяца.",
+"'Loan ₹": "Кредит ₹"
+},
+"bill-split-calculator": {
+"'Enter subtotal and people.": "Введите сумму счета и число человек.",
+"'Total $": "Итого $",
+"' · each pays $": " · с каждого $",
+"' people) · tax $": " чел.) · налог $",
+"' · tip $": " · чаевые $"
+},
+"bir-withholding-tax-calculator": {
+"'Enter taxable compensation.": "Введите облагаемую налогом зарплату.",
+"'Brackets: 0% to ₱20,833; then 15%/20%/25%/30%/35% with fixed amounts per BIR table. Semi-monthly payroll uses half-period tables.": "Ступени: 0% до ₱20,833; затем 15%/20%/25%/30%/35% плюс фиксированные суммы по таблице BIR. При выплате зарплаты два раза в месяц применяют таблицы за полмесяца."
+},
+"blood-alcohol-calculator": {
+"'Enter weight in kg.": "Введите вес в кг.",
+"'Estimated BAC ≈ ": "Расчетный BAC ≈ "
+},
+"blood-pressure-category": {
+"'Enter both readings.": "Введите оба показателя.",
+"'Normal": "Нормальное",
+"'Crisis — seek care": "Криз — обратитесь за медицинской помощью",
+"'High (Stage 2)": "Высокое (стадия 2)",
+"'High (Stage 1)": "Высокое (стадия 1)",
+"'Elevated": "Повышенное",
+"' mmHg)": " мм рт. ст.)"
+},
+"blur-image": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"bmi-calculator": {
+"'WHO adult cut-offs": "Пороговые значения ВОЗ для взрослых",
+"'Asian cut-offs used in India (WHO expert consultation, Indian consensus guidelines)": "Азиатские пороговые значения, принятые в Индии (экспертная консультация ВОЗ, индийские согласованные рекомендации)",
+"'Chinese cut-offs (WGOC)": "Китайские пороговые значения (WGOC)",
+"'Under 18.5": "Ниже 18,5",
+"'Enter a realistic height and weight.": "Введите реальные рост и вес.",
+"'Underweight": "Недостаточный вес",
+"'Healthy weight": "Здоровый вес",
+"'Overweight": "Избыточный вес",
+"'Obese": "Ожирение",
+"'BMI ": "ИМТ ",
+"' lb": " фунт.",
+"' kg": " кг",
+"'Healthy weight range for your height: ": "Здоровый вес для вашего роста: ",
+"'; not medical advice.": "; это не медицинская рекомендация."
+},
+"bmr-calculator": {
+"' kcal/day": " ккал/день"
+},
+"board-feet-calculator": {
+"' board feet total.": " досковых фут. всего."
+},
+"body-fat-calculator": {
+"'Check the measurements: the waist must be larger than the neck.": "Проверьте измерения: талия должна быть больше шеи.",
+"'Estimated body fat: ": "Примерная доля жира в организме: ",
+"'%. Not a medical measurement.": "%. Это не медицинское измерение."
+},
+"bra-size-calculator": {
+"'Bust must be larger than underbust.": "Обхват груди должен быть больше обхвата под грудью.",
+"'US about ": "США: около ",
+"' · UK about ": " · Великобритания: около ",
+"' (diff ": " (разница ",
+"' in)": " дюйм.)"
+},
+"break-even-calculator": {
+"'Break-even: ": "Точка безубыточности: ",
+"' units": " ед.",
+"'Margin must be positive": "Цена должна быть выше переменных затрат"
+},
+"brick-calculator": {
+"'Enter the brick face area.": "Введите площадь лицевой стороны кирпича.",
+"'About ": "Кирпичей: около ",
+"' bricks (includes ~5% waste).": " (с запасом ~5% на отходы)."
+},
+"brokerage-calculator": {
+"'Enter buy price, sell price and quantity.": "Введите цену покупки, цену продажи и количество.",
+"'Net ": "Чистый итог ",
+"' · gross ": " · валовая прибыль ",
+"' · brokerage ": " · комиссия брокера "
+},
+"btu-calculator": {
+"'Roughly ": "Нужно примерно ",
+"' BTU/hr needed (rule-of-thumb ~20 BTU per sq ft).": " BTU/ч (грубое правило: ~20 BTU на кв. фут)."
+},
+"budget-50-30-20": {
+"'Enter take-home pay.": "Введите зарплату на руки.",
+"'Needs, wants and savings must add up to 100. They add up to ": "Потребности, желания и сбережения в сумме должны давать 100. Сейчас сумма равна ",
+"'Needs ": "Потребности ",
+"' · wants ": " · желания ",
+"' · savings ": " · сбережения "
+},
+"business-days-calculator": {
+"'Pick both dates.": "Выберите обе даты.",
+"' weekdays · ": " будн. дн. · ",
+"' calendar days, including both dates": " календ. дн., включая обе даты"
+},
+"business-loan-calculator": {
+"'Enter a tenure of at least 1 month.": "Введите срок не меньше 1 месяца."
+},
+"cagr-calculator": {
+"'Enter a beginning value and years above 0, and an ending value of 0 or more.": "Введите начальное значение и число лет больше 0, а конечное значение — от 0."
+},
+"calorie-calculator": {
+"'About ": "Примерно ",
+"' kcal/day to maintain · BMR ": " ккал/день для поддержания веса · BMR ",
+"' kcal": " ккал"
+},
+"calorie-deficit-calculator": {
+"'Enter maintenance calories and a weekly loss above zero.": "Введите калории для поддержания веса и потерю веса в неделю больше нуля.",
+"'This goal needs a cut of ": "Для этой цели нужно сократить рацион на ",
+"' kcal/day and leaves less than 1,200 kcal/day. Choose a slower loss or speak to a doctor or dietitian.": " ккал/день, и останется меньше 1,200 ккал/день. Выберите более медленный темп или посоветуйтесь с врачом или диетологом.",
+"'Eat about ": "Ешьте около ",
+"' kcal/day (−": " ккал/день (−",
+"' kcal/day deficit) to lose ~": " ккал/день к норме), чтобы терять ~",
+"' lb/week. Not for minors or medical conditions without professional guidance.": " фунт. в неделю. Не подходит детям и подросткам, а также людям с заболеваниями без консультации специалиста."
+},
+"calories-burned-running-calculator": {
+"'About ": "Примерно ",
+"' kcal (moderate run pace estimate).": " ккал (оценка для умеренного темпа бега)."
+},
+"calories-burned-walking-calculator": {
+"'About ": "Сожжено примерно ",
+"' kcal burned (moderate pace estimate).": " ккал (оценка для умеренного темпа)."
+},
+"canada-income-tax-calculator": {
+"\"Ontario": "Онтарио",
+"\"British Columbia": "Британская Колумбия",
+"\"Alberta": "Альберта",
+"\"Saskatchewan": "Саскачеван",
+"\"Nova Scotia": "Новая Шотландия",
+"\"New Brunswick": "Нью-Брансуик",
+"'Enter annual employment income of C$0 or more.": "Введите годовой доход от работы по найму: C$0 или больше.",
+"'Taxable income ": "Налогооблагаемый доход: ",
+"' in ": ", провинция: ",
+"'. Income tax ": ". Подоходный налог: ",
+"'% of income).": "% дохода).",
+"' Ontario tax includes surtax ": " Налог Онтарио включает дополнительный налог (surtax) ",
+"' and Health Premium ": " и взнос Health Premium ",
+"', less the Ontario tax reduction ": " за вычетом налоговой скидки Онтарио ",
+"' Includes the Alberta supplemental credit of ": " Учтен дополнительный налоговый кредит Альберты: ",
+"' Includes the BC tax reduction of ": " Учтена налоговая скидка Британской Колумбии: ",
+"' CPP2 (4% between $74,600 and $85,000) is ": " CPP2 (4% с дохода от $74,600 до $85,000): ",
+"' Marginal rate includes CPP/EI where they still apply. Refundable credits (GST/HST credit, Canada Workers Benefit) are not included.": " Предельная ставка включает CPP/EI там, где они еще взимаются. Возвратные кредиты (GST/HST credit, Canada Workers Benefit) не учтены."
+},
+"canada-mortgage-calculator": {
+"'Enter a home price above C$0.": "Введите цену жилья больше C$0.",
+"'Enter a down payment of C$0 or more and less than the price.": "Введите первоначальный взнос от C$0, но меньше цены жилья.",
+"'Enter an interest rate between 0% and 25%.": "Введите процентную ставку от 0% до 25%.",
+"'The minimum down payment on ": "Минимальный первоначальный взнос при цене ",
+"' is ": " — ",
+"' (20% — homes priced at $1.5 million or more cannot be insured).": " (20%: жилье ценой от $1.5 млн застраховать нельзя).",
+"' (5% of the first $500,000 and 10% of the portion above $500,000).": " (5% от первых $500,000 и 10% от части свыше $500,000).",
+"'Insured mortgages (under 20% down) can use a 30-year amortization only for first-time buyers or newly built homes. Tick the box if that applies, or choose 25 years.": "Застрахованную ипотеку (взнос меньше 20%) можно взять на 30 лет только при покупке первого жилья или новостройки. Поставьте галочку, если это ваш случай, или выберите 25 лет.",
+"'month": "мес.",
+"'2 weeks": "2 нед.",
+"'week": "нед.",
+"'Not required": "Не требуется",
+"'Loan-to-value ": "Кредит к стоимости жилья: ",
+"'%. Effective monthly rate ": "%. Эффективная месячная ставка: ",
+"'% (semi-annual compounding). Monthly equivalent ": "% (капитализация раз в полгода). В пересчете на месяц: ",
+"' Accelerated payments clear the mortgage in about ": " При ускоренных платежах ипотека будет погашена примерно за ",
+"' years instead of ": " г. вместо ",
+"' The premium is added to the mortgage": " Премия прибавляется к сумме ипотеки",
+"' and includes the 0.20% surcharge for amortizations over 25 years": " и включает надбавку 0.20% за срок погашения больше 25 лет",
+"'; in Ontario, Quebec and Saskatchewan provincial sales tax on the premium is paid up front.": "; в Онтарио, Квебеке и Саскачеване провинциальный налог с продаж на премию платят сразу.",
+"' With 20% or more down, mortgage default insurance is normally not required.": " При взносе от 20% страхование ипотеки обычно не требуется.",
+"' Stress test: you must qualify at ": " Стресс-тест: вы должны пройти проверку по ставке ",
+"'% (the greater of your rate + 2% or 5.25%). Total interest assumes today\\'s rate for the whole amortization.": "% (большее из двух: ваша ставка + 2% или 5.25%). Общая сумма процентов рассчитана по сегодняшней ставке на весь срок погашения."
+},
+"canonical-tag-generator": {
+"'Enter a URL.": "Введите URL."
+},
+"cap-rate-calculator": {
+"'Enter a property value above 0.": "Введите стоимость недвижимости больше 0.",
+"'Cap rate: ": "Ставка капитализации: "
+},
+"capital-gains-tax-calculator": {
+"'Gain tax about $": "Налог на прирост около $",
+"' (short $": " (краткосрочный $",
+"' · long $": " · долгосрочный $",
+"' at ": " по средней ставке ",
+"'% average)": "%)"
+},
+"car-lease-calculator": {
+"'Enter the lease term in months.": "Введите срок аренды в месяцах.",
+"'About $": "Около $",
+"'/mo · ~": "/мес. · ~",
+"'% APR equivalent · depreciation $": "% в пересчете на APR · амортизационная часть $",
+"' + finance $": " + финансовая часть $"
+},
+"car-loan-calculator": {
+"'Loan ": "Кредит ",
+"'/month · Total ": "/мес. · Всего "
+},
+"car-payment-calculator": {
+"'Enter a vehicle price and loan term.": "Введите цену автомобиля и срок кредита.",
+"'Loan amount $": "Сумма кредита $",
+"' · payment about $": " · платеж примерно $",
+"'/mo for ": "/мес., срок: ",
+"' months": " мес."
+},
+"carbon-footprint-calculator": {
+"' kg CO₂/month": " кг CO₂ в месяц"
+},
+"cat-age-calculator": {
+"'Enter an age above 0.": "Введите возраст больше 0.",
+"'About ": "Возраст в человеческих годах: примерно ",
+"' human years (common chart estimate).": " (по распространенной таблице)."
+},
+"cd-calculator": {
+"'Maturity $": "Сумма к выплате $",
+"' · interest $": " · проценты $",
+"' over ": " за ",
+"' months at ": " мес. при "
+},
+"child-tax-credit-calculator": {
+"'Child tax credit about $": "Налоговый кредит на детей: примерно $",
+"' children)": " реб.)"
+},
+"churn-rate-calculator": {
+"'Churn = ": "Отток = "
+},
+"cidr-calculator": {
+"'Invalid IPv4": "Неверный адрес IPv4",
+"'Prefix must be 0–32": "Префикс должен быть от 0 до 32",
+"'Network: ": "Сеть: ",
+"'\\nMask: ": "\\nМаска: ",
+"'\\nUsable hosts (approx): ": "\\nДоступных хостов (примерно): "
+},
+"citation-generator": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"class-rank-calculator": {
+"'Rank must be between 1 and class size.": "Место должно быть от 1 до числа учеников в классе.",
+"' percentile · top ": " — процентиль · лучшие ",
+"'% of class (rank ": "% класса (место ",
+"' of ": " из "
+},
+"click-speed-test": {
+"'Click here to start": "Нажмите здесь, чтобы начать",
+"'Lightning fast": "Молниеносно",
+"'Excellent": "Отлично",
+"'Above average": "Выше среднего",
+"'Average": "Средне",
+"'Warming up": "Разминка",
+"' clicks in ": " клик. за ",
+"' · New personal best!": " · Новый личный рекорд!",
+"'Done! Click to try again": "Готово! Нажмите, чтобы попробовать снова",
+"'Click! Click! Click!": "Жмите! Жмите! Жмите!"
+},
+"closing-cost-calculator": {
+"'About $": "Около $",
+"' cash to close (fees $": " нужно на закрытие сделки (расходы $",
+"' + points $": " + пункты $"
+},
+"cm-to-feet-converter": {
+"'Enter feet and inches, for example 5 7.": "Введите футы и дюймы, например 5 7.",
+"' feet ": " фут. ",
+"' inches = ": " дюйм. = ",
+"' cm": " см",
+"' cm ≈ ": " см ≈ ",
+"' inches": " дюйм."
+},
+"coast-fire-calculator": {
+"'FIRE number about $": "Сумма для FIRE — около $",
+"'You are at or past Coast FIRE with today\\'s assets (no future savings needed for that number).": "Вы уже достигли Coast FIRE с нынешними активами: для этой суммы новые накопления не нужны.",
+"'With $": "При взносах $",
+"'/mo for ": "/мес., лет: ",
+"' years, projected $": " · прогноз: $",
+"' reaches the target.": " — цель достигнута.",
+"'Assets alone need about $": "Чтобы дойти до цели, сегодня нужно около $",
+"' today to coast. Projected with savings: $": " (без новых накоплений). Прогноз с накоплениями: $"
+},
+"coin-flip": {
+"'Heads": "Орёл",
+"'Tails": "Решка"
+},
+"color-contrast-checker": {
+"'Pass": "Пройдено",
+"'Fail": "Не пройдено",
+"'Enter colours as hex, for example #333 or #1D1527.": "Введите цвета в формате HEX, например #333 или #1D1527."
+},
+"color-picker": {
+"'Contrast ratio: ": "Контрастность: ",
+"' (aim ≥ 4.5 for body text)": " (для основного текста нужно ≥ 4.5)"
+},
+"commission-calculator": {
+"'Commission: $": "Комиссия: $"
+},
+"compound-interest": {
+"'Maturity: ₹": "Итоговая сумма: ₹",
+"' (interest ₹": " (проценты ₹"
+},
+"compress-pdf": {
+"' MB": " МБ",
+"' KB": " КБ",
+"'Please choose a PDF file.": "Выберите PDF-файл.",
+"'Image encoding failed": "Не удалось сжать изображение",
+"'Optimising PDF structure…": "Оптимизируем структуру PDF…",
+"'Loading PDF engine…": "Загружаем модуль PDF…",
+"'Compressing page ": "Сжимаем страницу ",
+"' of ": " из ",
+"'This PDF is already well optimised — keep your original, or try Recommended if it contains scanned pages or photos.": "Этот PDF уже хорошо оптимизирован — оставьте оригинал или попробуйте «Рекомендуемое», если в нем есть сканы или фотографии.",
+"'This PDF is mostly text, so it’s already compact — image compression would make it larger. Try Lossless, or keep your original.": "В этом PDF в основном текст, поэтому он уже компактный — сжатие в изображения только увеличит его. Выберите «Без потерь» или оставьте оригинал.",
+"'The result would be larger than your original. Try Strong for scanned PDFs, or Lossless for text-based PDFs.": "Результат получился бы больше оригинала. Для сканов выберите «Сильное», для текстовых PDF — «Без потерь».",
+"'Done! Reduced from ": "Готово! Размер уменьшен с ",
+"' to ": " до ",
+"'This PDF is password-protected. Remove the password first, then try again.": "Этот PDF защищен паролем. Сначала снимите пароль, затем попробуйте снова.",
+"'Could not compress this PDF: ": "Не удалось сжать этот PDF: ",
+"'unknown error": "неизвестная ошибка"
+},
+"concrete-calculator": {
+"'</strong>Cubic yards</div>": "</strong>Куб. ярды</div>",
+"'</strong>Cubic feet</div>": "</strong>Куб. футы</div>",
+"'</strong>80-lb bags (rule of thumb)</div>": "</strong>Мешки по 80 фунт. (приблизительно)</div>"
+},
+"cost-of-living-calculator": {
+"'Enter an index for both cities.": "Введите индекс для обоих городов.",
+"' in city A ≈ $": " в городе A ≈ $",
+"' in city B · moving the other way needs $": " в городе B · при переезде в обратную сторону нужно $"
+},
+"countdown-timer": {
+"'Done!": "Готово!"
+},
+"credit-card-emi-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Enter the purchase amount.": "Введите сумму покупки.",
+"'Enter an interest rate between 0% and 48% a year.": "Введите процентную ставку от 0% до 48% годовых.",
+"'Enter a valid processing fee (0–10% or a ₹ amount).": "Введите правильную комиссию за оформление (0–10% или сумма в ₹).",
+"'Enter GST between 0% and 40%.": "Введите GST от 0% до 40%.",
+"'You repay ": "Всего вы выплатите ",
+"' in total for a ": " за покупку на сумму ",
+"' purchase over ": ", срок: ",
+"' months. The card statement shows the EMI plus that month’s GST, so the first bill is about ": " мес. В выписке по карте указан EMI плюс GST за этот месяц, поэтому первый счет составит примерно ",
+"'; the fee and its GST usually appear on the first statement.": "; комиссия и GST на нее обычно попадают в первую выписку.",
+"'<table style=\"width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:10px\"><thead><tr><th>Month</th><th>EMI</th><th>Interest</th><th>GST</th><th>Billed</th><th>Balance</th></tr></thead><tbody>": "<table style=\"width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:10px\"><thead><tr><th>Месяц</th><th>EMI</th><th>Проценты</th><th>GST</th><th>К оплате</th><th>Остаток</th></tr></thead><tbody>"
+},
+"credit-card-payoff-calculator": {
+"'Minimum payment must exceed monthly interest.": "Минимальный платеж должен быть больше ежемесячных процентов.",
+"'At this payment the balance lasts more than 50 years. Increase the monthly payment.": "При таком платеже долг не погасится и за 50 лет. Увеличьте ежемесячный платеж.",
+"'Debt-free in ~": "Вы погасите долг примерно через ",
+"' months. Interest paid ~ $": " мес. Проценты составят около $",
+"'. Pay more to finish sooner.": ". Платите больше, чтобы закончить раньше."
+},
+"cron-helper": {
+"'Invalid cron expression": "Неверное выражение cron",
+"'Could not list run times.": "Не удалось показать время запусков."
+},
+"cron-next-run-calculator": {
+"'  ·  local ": "  ·  местное время ",
+"'Invalid cron": "Неверное выражение cron"
+},
+"crypto-tax-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Enter the sale value.": "Введите сумму продажи.",
+"'Enter the cost of acquisition (0 if received free, for example an airdrop taxed earlier).": "Введите стоимость приобретения (0, если получено бесплатно, например аирдроп, с которого налог уже уплачен).",
+"'Fees cannot be negative.": "Комиссии не могут быть отрицательными.",
+"'Total income must be a positive number or left blank.": "Общий доход должен быть положительным числом, или оставьте поле пустым.",
+"'Loss ": "Убыток ",
+"'Excess TDS ": "Излишек TDS ",
+"'Loss of ": "Убыток ",
+"': no tax on this transfer, but the loss cannot be set off against salary, other income or gains on other crypto, and cannot be carried forward.": ": налога с этой сделки нет, но убыток нельзя зачесть против зарплаты, других доходов или прибыли от другой криптовалюты и нельзя перенести на будущие годы.",
+"'Effective rate on the gain is 31.2% (30% + 4% cess). The ": "Эффективная ставка с прибыли — 31.2% (30% + сбор 4%). Комиссии ",
+"' in fees is ignored — only the cost of acquisition is deductible.": " не учитываются: вычесть можно только стоимость приобретения.",
+"' The ": " TDS в размере ",
+"' TDS appears in your Form 26AS/AIS and is credited against your total tax when you file": " отражается в вашей форме Form 26AS/AIS и засчитывается в счет общего налога при подаче декларации",
+"'; the excess can be claimed as a refund.": "; излишек можно вернуть.",
+"' Your total income is above ₹50 lakh, so a surcharge may also apply on this tax — check with a tax professional (not computed here).": " Ваш общий доход выше ₹50 лакхов, поэтому к этому налогу может добавиться дополнительный налог (surcharge) — уточните у налогового специалиста (здесь он не рассчитан)."
+},
+"ctc-to-in-hand-calculator": {
+"'Est. in-hand ₹": "Примерно на руки ₹",
+"'/month · tax ₹": "/мес. · налог ₹",
+"' · your PF ₹": " · ваш PF ₹",
+"' + employer PF ₹": " + PF работодателя ₹",
+"' a year": " в год"
+},
+"currency-converter": {
+"'Converted amount: ": "Сумма после конвертации: "
+},
+"daily-compound-interest-calculator": {
+"'Future value ": "Будущая стоимость ",
+"' · Interest ": " · Проценты "
+},
+"data-usage-calculator": {
+"'Check the plan, usage and days.": "Проверьте объем тарифа, расход и дни.",
+"'no usage yet": "неизвестно (расхода пока нет)",
+"'the rest of the cycle": "до конца периода",
+"' days at this pace": " дн. при таком расходе",
+"' GB left · ": " ГБ осталось · ",
+"' GB per remaining day · lasts ": " ГБ на каждый оставшийся день · хватит на срок: "
+},
+"date-add-days": {
+"'Enter a valid start date.": "Введите правильную начальную дату."
+},
+"days-between-dates": {
+"' day(s)": " дн."
+},
+"days-between-dates-calculator": {
+"'Choose both dates.": "Выберите обе даты.",
+"' days · ": " дн. · ",
+"' weeks · about ": " нед. · около ",
+"' months": " мес."
+},
+"days-until-calculator": {
+"'That date is today.": "Эта дата — сегодня.",
+"' days until ": " дн. до ",
+"' days since ": " дн. прошло с "
+},
+"dead-pixel-test": {
+"'Start with ": "Начать с цвета: ",
+"' of ": " из ",
+"' — click or press → for next, Esc to exit": " — щелкните или нажмите → для следующего цвета, Esc для выхода",
+"'Test complete. A dot that stays black on every colour is a dead pixel; a dot that stays lit or coloured is a stuck pixel.": "Проверка завершена. Точка, которая остается черной на всех цветах, — битый пиксель; точка, которая всегда светится или остается цветной, — застрявший пиксель."
+},
+"debt-avalanche-calculator": {
+"'Bal $<input class=\"b\" type=\"number\" value=\"": "Остаток $<input class=\"b\" type=\"number\" value=\"",
+"'\" style=\"width:5rem\"/> APR <input class=\"a\" type=\"number\" step=\"0.1\" value=\"": "\" style=\"width:5rem\"/> Ставка <input class=\"a\" type=\"number\" step=\"0.1\" value=\"",
+"'\" style=\"width:3.5rem\"/>% Min $<input class=\"m\" type=\"number\" value=\"": "\" style=\"width:3.5rem\"/>% Мин. платеж $<input class=\"m\" type=\"number\" value=\"",
+"'Add debts.": "Добавьте долги.",
+"'Not paid off within 50 years. The payments must be higher than the monthly interest.": "Долг не будет погашен за 50 лет. Платежи должны быть больше ежемесячных процентов.",
+"'Debt-free in about ": "Вы избавитесь от долгов примерно через ",
+"' months · total paid $": " мес. · всего выплачено $",
+"' (avalanche)": " (метод «лавина»)"
+},
+"debt-payoff-calculator": {
+"'Payment too low to cover interest. Increase monthly payment.": "Платеж не покрывает проценты. Увеличьте ежемесячный платеж.",
+"'At this payment the balance lasts more than 50 years. Increase the monthly payment.": "При таком платеже долг будет погашаться больше 50 лет. Увеличьте ежемесячный платеж.",
+"'Pay off in ~": "Срок погашения: ~",
+"' months (": " мес. (",
+"' years). Total interest ~ $": " г.). Всего процентов: ~ $"
+},
+"debt-snowball-calculator": {
+"'Bal $<input class=\"b\" type=\"number\" value=\"": "Остаток $<input class=\"b\" type=\"number\" value=\"",
+"'\" style=\"width:5rem\"/> APR <input class=\"a\" type=\"number\" step=\"0.1\" value=\"": "\" style=\"width:5rem\"/> Ставка (APR) <input class=\"a\" type=\"number\" step=\"0.1\" value=\"",
+"'\" style=\"width:3.5rem\"/>% Min $<input class=\"m\" type=\"number\" value=\"": "\" style=\"width:3.5rem\"/>% Мин. платеж $<input class=\"m\" type=\"number\" value=\"",
+"'Add debts with balances.": "Добавьте долги с остатками.",
+"'Not paid off within 50 years. The payments must be higher than the monthly interest.": "Долги не погашаются за 50 лет. Платежи должны быть больше ежемесячных процентов.",
+"'Debt-free in about ": "Долги будут погашены примерно за ",
+"' months · total paid $": " мес. · всего выплачено $",
+"' (snowball order)": " (по методу «снежный ком»)"
+},
+"deck-calculator": {
+"'Enter a board width and length.": "Введите ширину и длину доски.",
+"'About ": "Нужно досок: примерно ",
+"' boards (": " (длина доски ",
+"' ft lengths).": " фут.)."
+},
+"dice-roller": {
+"' (sum ": " (сумма "
+},
+"discord-character-counter": {
+"'</strong>Characters</div><div class=\"stat\"><strong>": "</strong>Символы</div><div class=\"stat\"><strong>",
+"'</strong>Left of 2,000</div>": "</strong>Осталось из 2,000</div>"
+},
+"dividend-yield-calculator": {
+"'Enter a share price greater than $0.": "Введите цену акции больше $0.",
+"'Enter a dividend per share of $0 or more.": "Введите дивиденд на акцию: $0 или больше.",
+"'Enter dividend growth between -50% and 50% a year.": "Введите рост дивидендов от -50% до 50% в год.",
+"'n/a (no earnings)": "н/д (нет прибыли)",
+"'Annual dividend per share ": "Годовой дивиденд на акцию: ",
+"' on a ": " при цене акции ",
+"' share price.": ".",
+"' Bought at ": " При покупке по ",
+"', your yield on cost is ": " доходность к цене покупки составляет ",
+"' After ": " Через ",
+"' years at ": " г. при росте дивидендов ",
+"'% dividend growth": "% в год",
+"' with dividends reinvested": " с реинвестированием дивидендов",
+"' without reinvesting": " без реинвестирования",
+"', you would hold ": " у вас будет ",
+"' shares earning about ": " акц. с доходом около ",
+"' a year (": " в год (",
+"'/mo). Projection assumes the share price stays at ": "/мес.). Прогноз исходит из того, что цена акции останется ",
+"' and ignores taxes; real prices and dividends change.": ", и не учитывает налоги; реальные цены и дивиденды меняются.",
+"' A yield above 8% is unusually high: check whether the dividend is covered by earnings or cash flow before relying on it.": " Доходность выше 8% необычно высока: прежде чем на нее рассчитывать, проверьте, покрыт ли дивиденд прибылью или денежным потоком."
+},
+"dms-to-decimal": {
+"'Minutes and seconds must be from 0 to below 60.": "Минуты и секунды должны быть от 0 до 60 (не включая 60)."
+},
+"dog-age-calculator": {
+"'Enter an age above 0.": "Введите возраст больше 0.",
+"' DNA-based formula: about ": " По формуле на основе ДНК: около ",
+"'About ": "В человеческих годах: около ",
+"' human years (estimate, not veterinary advice).": " (оценка, а не консультация ветеринара)."
+},
+"domain-age": {
+"'Enter a valid domain (e.g. example.com).": "Введите правильный домен (например, example.com).",
+"'Looking up domain…": "Ищем домен…",
+"'Looking up RDAP…": "Запрашиваем RDAP…",
+"'Domain not found in RDAP.": "Домен не найден в RDAP.",
+"'Lookup failed (": "Ошибка запроса (",
+"'). Try again later.": "). Попробуйте позже.",
+"'Registration date not published for this domain.": "Дата регистрации этого домена не опубликована.",
+"' yr, ": " г. ",
+"' mo · ": " мес. · ",
+"' days": " дн.",
+"'Not listed": "Не указано",
+"'Lookup failed.": "Не удалось получить данные."
+},
+"down-payment-calculator": {
+"'Down $": "Первый взнос $",
+"'%) · loan $": "%) · кредит $",
+"' · under 20% often needs PMI.": " · при взносе меньше 20% часто нужна PMI."
+},
+"download-time-calculator": {
+"'Enter a speed above 0.": "Введите скорость больше 0.",
+"' hr ": " ч ",
+"' min ": " мин ",
+"' sec (approx)": " сек (примерно)"
+},
+"dpi-calculator": {
+"'Enter pixels and inches.": "Введите пиксели и дюймы.",
+"' mm wide": " мм в ширину",
+"'Enter inches and DPI.": "Введите дюймы и DPI.",
+"' pixels wide": " px в ширину"
+},
+"drywall-calculator": {
+"'About ": "Нужно листов: примерно ",
+"' sheets of 4×8 (32 sq ft each).": " (4×8 фут., по 32 кв. фут. каждый)."
+},
+"dti-calculator": {
+"'Enter an income above 0.": "Введите доход больше 0.",
+"'Often considered strong for lenders.": "Кредиторы часто считают это хорошим показателем.",
+"'High for many mortgage programs—pay down debt or increase income.": "Высоко для многих ипотечных программ — погасите часть долга или увеличьте доход."
+},
+"duplicate-word-finder": {
+"'No duplicates": "Повторов нет"
+},
+"e-way-bill-format-checker": {
+"'12-digit format OK. Status not checked on government portal.": "Формат из 12 цифр верный. Статус на государственном портале не проверялся.",
+"'Enter exactly 12 digits.": "Введите ровно 12 цифр."
+},
+"ebay-title-character-counter": {
+"'</strong>Used</div><div class=\"stat\"><strong>": "</strong>Использовано</div><div class=\"stat\"><strong>",
+"'</strong>Left of 80</div>": "</strong>Осталось из 80</div>"
+},
+"education-loan-calculator": {
+"'Enter a tenure of at least 1 month.": "Введите срок не меньше 1 месяца.",
+"' · Total ₹": " · Всего ₹"
+},
+"egypt-income-tax-calculator": {
+"'Enter a non-negative amount.": "Введите сумму не меньше нуля.",
+"'Social insurance (employee/employer) and personal exemptions are not modelled. Confirm payroll with your HR / ETA.": "Социальное страхование (работник/работодатель) и личные вычеты не учитываются. Уточните расчет зарплаты в отделе кадров или в ETA."
+},
+"egypt-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму не меньше нуля.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Поставки по нулевой ставке и освобожденные от налога не учитываются. Уточните в своем налоговом органе."
+},
+"eighth-pay-commission-calculator": {
+"'Enter a positive basic and fitment factor.": "Введите положительные базовый оклад и фитмент-фактор.",
+"'Scenario only. DA default ": "Это только сценарий. DA по умолчанию ",
+"'% reflects recent Cabinet updates for 7th CPC pay; confirm live rates and wait for the official 8th CPC report.": "% отражает последние решения правительства по выплатам 7-й CPC; проверьте действующие ставки и дождитесь официального отчета 8-й CPC."
+},
+"eitc-calculator": {
+"'Estimated EITC about $": "Примерная сумма EITC: около $"
+},
+"email-validator": {
+"'Enter an email.": "Введите адрес эл. почты.",
+"'Format looks valid (syntax only—not deliverability).": "Формат верный (проверен только синтаксис, а не доставка писем).",
+"'Format looks invalid.": "Формат неверный."
+},
+"emergency-fund-calculator": {
+"'Target emergency fund: $": "Целевой размер резервного фонда: $",
+"' months).": " мес.)."
+},
+"emi-calculator": {
+"'Enter a loan amount above zero.": "Введите сумму кредита больше нуля.",
+"'Enter an interest rate between 0 and 50%.": "Введите процентную ставку от 0 до 50%.",
+"'Enter a tenure between 1 month and 50 years.": "Введите срок от 1 месяца до 50 лет.",
+"'<table><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr></thead><tbody>": "<table><thead><tr><th>Год</th><th>Погашено основного долга</th><th>Уплачено процентов</th><th>Остаток</th></tr></thead><tbody>"
+},
+"english-number-to-words": {
+"'Enter a number.": "Введите число.",
+"'Enter a number with up to 18 digits before the decimal point.": "Введите число, в котором не больше 18 цифр до десятичной точки."
+},
+"epf-calculator": {
+"'</strong>Your share / month</div>": "</strong>Ваш взнос в месяц</div>",
+"'</strong>Employer to EPF / month</div>": "</strong>Работодатель в EPF в месяц</div>",
+"'</strong>Employer to EPS (pension)</div>": "</strong>Работодатель в EPS (пенсия)</div>",
+"'</strong>Into your EPF / month</div>": "</strong>Всего на ваш EPF в месяц</div>",
+"'EPF corpus after ": "Накопления EPF через ",
+"' years ≈ ": " г. ≈ ",
+"' (contributions ": " (взносы ",
+"', interest ": ", проценты "
+},
+"epoch-converter": {
+"'Enter a number": "Введите число"
+},
+"etsy-fee-calculator": {
+"'Fees ~": "Комиссии ~",
+"' · you keep ~": " · вам остается ~",
+"' on ": " при сумме ",
+"' order": " за заказ"
+},
+"etsy-title-character-counter": {
+"'</strong>Chars</div><div class=\"stat\"><strong>": "</strong>Символы</div><div class=\"stat\"><strong>",
+"'</strong>Left of ~140 guide</div>": "</strong>Осталось из ~140</div>"
+},
+"eu-fuel-cost-calculator": {
+"'Fuel ~": "Топливо ~",
+"' L · cost €": " л · стоимость €",
+"' for ": " на ",
+"' km": " км"
+},
+"eu-to-us-shoe-size": {
+"'Enter an EU size between 33 and 50.": "Введите размер EU от 33 до 50.",
+"'US men ~": "US мужской ~",
+"' · US women ~": " · US женский ~"
+},
+"eu-vat-calculator": {
+"'VAT ": "НДС ",
+"' € · total ": " € · итого ",
+"' € · rate ": " € · ставка "
+},
+"euro-to-pound-calculator": {
+"' at rate ": " по курсу "
+},
+"exam-photo-resizer": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"facebook-character-counter": {
+"'Short": "Короткая",
+"'Long": "Длинная",
+"'</strong>~250 char tip</div>": "</strong>Совет: до ~250 символов</div>"
+},
+"factorial-calculator": {
+"'Use a whole number, 0–170": "Введите целое число от 0 до 170"
+},
+"fancy-text-generator": {
+"'Bold": "Жирный",
+"'Italic": "Курсив",
+"'Bold italic": "Жирный курсив",
+"'Script": "Рукописный",
+"'Bold script": "Жирный рукописный",
+"'Gothic (Fraktur)": "Готический (фрактура)",
+"'Bold gothic": "Жирный готический",
+"'Double-struck": "С двойным штрихом",
+"'Sans-serif": "Без засечек",
+"'Sans bold": "Без засечек, жирный",
+"'Sans italic": "Без засечек, курсив",
+"'Sans bold italic": "Без засечек, жирный курсив",
+"'Monospace": "Моноширинный",
+"'Bubble": "Кружки",
+"'Bubble dark": "Темные кружки",
+"'Squares": "Квадраты",
+"'Squares dark": "Темные квадраты",
+"'Full width": "Полная ширина",
+"'Small caps": "Капитель",
+"'Upside down": "Вверх ногами",
+"'Strikethrough": "Зачеркнутый",
+"'Underline": "Подчеркнутый",
+"'Spaced out": "Вразрядку",
+"'<span class=\"fancy-name\"></span><span class=\"fancy-out\"></span><button type=\"button\" class=\"copy-mini\">Copy</button>": "<span class=\"fancy-name\"></span><span class=\"fancy-out\"></span><button type=\"button\" class=\"copy-mini\">Копировать</button>",
+"'Copied ✓": "Скопировано ✓",
+"'Press Ctrl+C": "Нажмите Ctrl+C",
+"'Copy": "Копировать"
+},
+"favicon-generator": {
+"'My website": "Мой сайт",
+"'PNG export failed": "Не удалось создать PNG",
+"'Choose an image first.": "Сначала выберите изображение.",
+"'Could not load the ZIP library.": "Не удалось загрузить библиотеку ZIP.",
+"'Upload these files to the root of your website, then add these tags to <head>:": "Загрузите эти файлы в корневую папку сайта, затем добавьте эти теги в <head>:",
+"'Downloaded favicon-package.zip with favicon.ico, 5 PNG icons and site.webmanifest.": "Скачан favicon-package.zip: favicon.ico, 5 значков PNG и site.webmanifest.",
+"'Downloaded favicon.ico (16, 32 and 48 px).": "Скачан favicon.ico (16, 32 и 48 px).",
+"'Could not open this image.": "Не удалось открыть это изображение."
+},
+"fd-calculator": {
+"'Maturity ≈ ₹": "Сумма к выплате ≈ ₹"
+},
+"fd-vs-liquid-fund-calculator": {
+"'</strong>A · FD post-tax</div><div class=\"stat\"><strong>": "</strong>А · FD после налога</div><div class=\"stat\"><strong>",
+"'</strong>A · MF post-tax</div><div class=\"stat\"><strong>": "</strong>А · Фонд после налога</div><div class=\"stat\"><strong>",
+"'</strong>A · MF − FD</div>": "</strong>А · Фонд − FD</div>",
+"'</strong>B · FD post-tax</div><div class=\"stat\"><strong>": "</strong>Б · FD после налога</div><div class=\"stat\"><strong>",
+"'</strong>B · MF post-tax</div><div class=\"stat\"><strong>": "</strong>Б · Фонд после налога</div><div class=\"stat\"><strong>",
+"'</strong>B · MF − FD</div>": "</strong>Б · Фонд − FD</div>"
+},
+"federal-income-tax-calculator": {
+"'</strong>Federal income tax</div>": "</strong>Федеральный подоходный налог</div>",
+"'</strong>Taxable income</div>": "</strong>Налогооблагаемый доход</div>",
+"'%</strong>Marginal rate</div>": "%</strong>Предельная ставка</div>",
+"'%</strong>Effective rate on income</div>": "%</strong>Эффективная ставка от дохода</div>",
+"'About ": "Примерно ",
+"' a month. Social Security and Medicare (FICA) and state tax are extra.": " в месяц. Social Security и Medicare (FICA) и налог штата считаются отдельно."
+},
+"feet-inches-to-cm-converter": {
+"' cm": " см"
+},
+"fence-calculator": {
+"'Enter a fence length and post spacing.": "Введите длину забора и расстояние между столбами.",
+"' posts · ": " столб. · ",
+"' sections (": " секц. (не более ",
+"' ft maximum between posts).": " фут. между столбами)."
+},
+"fha-loan-calculator": {
+"'Payment about $": "Платеж около $",
+"'/mo (P&I $": "/мес. (долг и проценты $",
+"') · base loan $": ") · базовый кредит $",
+"' · with upfront MIP $": " · с начальной MIP $"
+},
+"fica-tax-calculator": {
+"'Enter wages and a positive wage base.": "Введите зарплату и положительную базу зарплаты.",
+"'Employee share only. Employer typically matches SS + base Medicare (not the 0.9% Additional Medicare Tax). Edit the wage base when the IRS publishes a new amount.": "Только доля работника. Работодатель обычно платит столько же по Social Security и базовому Medicare (но не дополнительный налог Medicare 0.9%). Измените базу зарплаты, когда IRS опубликует новую сумму."
+},
+"file-checksum-checker": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"final-grade-calculator": {
+"'\" placeholder=\"Grade %\" style=\"width:5rem\" /> <input type=\"number\" class=\"w\" min=\"0\" max=\"100\" value=\"": "\" placeholder=\"Оценка, %\" style=\"width:5rem\" /> <input type=\"number\" class=\"w\" min=\"0\" max=\"100\" value=\"",
+"'\" placeholder=\"Weight %\" style=\"width:5rem\" />": "\" placeholder=\"Вес, %\" style=\"width:5rem\" />",
+"'Add at least one weight.": "Добавьте хотя бы один вес.",
+"'Course grade ": "Оценка за курс: ",
+"'% (weights sum ": "% (сумма весов "
+},
+"flesch-reading": {
+"'Enter some text": "Введите текст",
+"'Score: ": "Оценка: ",
+"' (approx syllables) · ": " (слоги посчитаны примерно) · слов: ",
+"' words": ""
+},
+"form-16-calculator": {
+"'Est. tax ₹": "Примерный налог ₹",
+"'Pay ₹": "К доплате ₹",
+"'Refund ₹": "К возврату ₹"
+},
+"fraction-calculator": {
+"'A denominator cannot be 0": "Знаменатель не может быть равен 0",
+"'Cannot divide by 0": "На 0 делить нельзя"
+},
+"fraction-to-percent-converter": {
+"'Denominator cannot be 0.": "Знаменатель не может быть равен 0."
+},
+"france-income-tax-calculator": {
+"'Income tax about €": "Подоходный налог около €",
+"'/year · €": "/год · €",
+"'/month (€": "/мес. (€",
+"' per part)": " на одну долю)"
+},
+"fuel-cost-calculator": {
+"'Enter a mileage above 0.": "Введите пробег на литр больше 0.",
+"' L · about ₹": " л · около ₹"
+},
+"gamepad-tester": {
+"' MB": " МБ",
+"' KB": " КБ",
+"'Gamepad ": "Геймпад "
+},
+"gcc-vat-calculator": {
+"'Enter amount and rate.": "Введите сумму и ставку.",
+"'Currency follows your invoice (AED, SAR, BHD, OMR). Zero-rated and exempt supplies are not modelled.": "Валюта — как в вашем счете (AED, SAR, BHD, OMR). Поставки с нулевой ставкой и без НДС не учитываются."
+},
+"gcd-lcm-calculator": {
+"'Enter whole numbers.": "Введите целые числа.",
+"'GCD=": "НОД=",
+"' · LCM=": " · НОК="
+},
+"germany-income-tax-calculator": {
+"'Income tax ~€": "Подоходный налог ~€",
+"' + solidarity €": " + надбавка солидарности €",
+"' on €": " с дохода €"
+},
+"ghana-paye-calculator": {
+"'Enter a non-negative amount.": "Введите ноль или положительную сумму.",
+"'SSNIT (employee ~5.5% of basic) and tax reliefs are not deducted here. Confirm with GRA / your payroll provider.": "SSNIT (взнос работника ~5.5% от базового оклада) и налоговые льготы здесь не вычитаются. Уточните в GRA или у своего расчетчика зарплаты."
+},
+"gif-maker": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"gold-jewellery-price-calculator": {
+"'Enter today\\'s 24K gold rate per 10 grams.": "Введите сегодняшний курс золота 24K за 10 граммов.",
+"'Enter the weight of the jewellery.": "Введите вес украшения.",
+"'Exchange deduction must be between 0% and 100%.": "Удержание при обмене должно быть от 0% до 100%.",
+"' to you": " — получите вы",
+"' tola = ": " тола = ",
+"' troy oz. Making charges are ": " тр. унц. Плата за изготовление — ",
+"'% of gold value; the final price is ": "% стоимости золота; итоговая цена выше стоимости самого золота на ",
+"'% above the bare gold value.": "%.",
+"' Hallmarking ": " Клеймение ",
+"' is shown outside GST; some bills include GST on it.": " показано без GST; в некоторых счетах GST начисляют и на него.",
+"' GST is charged on the full new jewellery; the exchange value is then subtracted.": " GST начисляется на полную цену нового украшения, а затем вычитается стоимость обмена.",
+"'<table class=\"ref-table\"><thead><tr><th scope=\"col\">Purity</th><th scope=\"col\">Gold rate per gram</th><th scope=\"col\">Per 10 g</th></tr></thead><tbody>": "<table class=\"ref-table\"><thead><tr><th scope=\"col\">Проба</th><th scope=\"col\">Цена золота за грамм</th><th scope=\"col\">За 10 г</th></tr></thead><tbody>"
+},
+"gold-loan-calculator": {
+"' · Interest cost ₹": " · Проценты за весь срок ₹"
+},
+"gold-silver-price-today": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"golden-ratio-calculator": {
+"'Long segment: ": "Длинный отрезок: ",
+"' · short: ": " · короткий: ",
+"' (ratio ≈ ": " (отношение ≈ "
+},
+"gpa-calculator": {
+"'<label>Grade points (0–4)</label><input type=\"number\" step=\"0.01\" min=\"0\" max=\"4\" value=\"3\" data-g /><label>Credits</label><input type=\"number\" step=\"1\" min=\"1\" value=\"3\" data-c /><button type=\"button\" class=\"rs-link-btn\" data-r>Remove</button>": "<label>Баллы за оценку (0–4)</label><input type=\"number\" step=\"0.01\" min=\"0\" max=\"4\" value=\"3\" data-g /><label>Кредиты</label><input type=\"number\" step=\"1\" min=\"1\" value=\"3\" data-c /><button type=\"button\" class=\"rs-link-btn\" data-r>Удалить</button>",
+"'GPA: ": "Средний балл: ",
+"' credits)": " кред.)",
+"'Add at least one course.": "Добавьте хотя бы один предмет."
+},
+"grade-calculator": {
+"'Grade: ": "Оценка: ",
+"'% (weights sum ": "% (сумма весов: ",
+"'Add rows": "Добавьте строки"
+},
+"grammar-checker": {
+"'Proofreader API not found. Use desktop Chrome and enable chrome://flags/#proofreader-api": "Proofreader API не найден. Откройте страницу в Chrome на компьютере и включите chrome://flags/#proofreader-api",
+"'Checking…": "Проверка…",
+"'<strong>Suggested text:</strong><br>": "<strong>Предлагаемый текст:</strong><br>",
+"'Fix": "Исправление",
+"'<p class=\"ok\">No corrections returned—text may already be fine.</p>": "<p class=\"ok\">Исправлений нет — возможно, текст уже в порядке.</p>",
+"'Done.": "Готово."
+},
+"gravel-calculator": {
+"'</strong>Cubic yards</div>": "</strong>Куб. ярды</div>",
+"'</strong>Tons (approx)</div>": "</strong>Тонны (прибл.)</div>"
+},
+"gst-inclusive-calculator": {
+"'</strong>Taxable value</div>": "</strong>Сумма без GST</div>",
+"'</strong>Inclusive total</div>": "</strong>Итого с GST</div>"
+},
+"gst-interest-late-fee-calculator": {
+"'Pick valid dates.": "Укажите правильные даты.",
+"'Filed on or before the due date — no late fee or interest in this estimate.": "Подано не позже крайнего срока — в этом расчете нет штрафа и процентов.",
+"'Late fee uses ₹": "Штраф: ₹",
+"' SGST per day (capped). Interest ≈ cash tax × 18% × days ÷ 365 (nearest rupee). ITC-settled tax is usually excluded from interest on a late return.": " SGST в день (с пределом). Проценты ≈ налог, уплаченный деньгами × 18% × дни ÷ 365 (до целой рупии). На налог, зачтенный через ITC, проценты при поздней подаче обычно не начисляются."
+},
+"gstin-format-checker": {
+"'Pattern matches GSTIN format. Not verified on GST portal.": "Формат GSTIN верный. На портале GST не проверялся.",
+"'Invalid GSTIN pattern.": "Неверный формат GSTIN."
+},
+"gstin-validator": {
+"'GSTIN must be exactly 15 characters.": "GSTIN должен содержать ровно 15 символов.",
+"'Looks valid (format + checksum).": "Похоже, номер правильный (формат и контрольный символ).",
+"'Invalid GSTIN pattern or checksum.": "Неверный формат GSTIN или контрольный символ."
+},
+"guitar-tuner": {
+"'Play ": "Сыграть ",
+"' Hz)": " Гц)",
+"'Play a string…": "Сыграйте струну…",
+"' Hz · ": " Гц · ",
+"'In tune": "Настроено",
+"'Too low — tune up ": "Слишком низко — подтяните на ",
+"'Too high — tune down ": "Слишком высоко — ослабьте на ",
+"' cents": " цент.",
+"' · target ": " · цель ",
+"'Microphone access isn’t available in this browser.": "В этом браузере нет доступа к микрофону.",
+"'Microphone access was blocked. Allow it from the address bar and try again.": "Доступ к микрофону заблокирован. Разрешите его в адресной строке и попробуйте снова.",
+"'No microphone found.": "Микрофон не найден.",
+"'Listening — play one string at a time and let it ring.": "Слушаем — играйте по одной струне и дайте ей прозвучать.",
+"'Tuner stopped.": "Тюнер остановлен."
+},
+"hashtag-generator": {
+"'Enter a few keywords.": "Введите несколько ключевых слов."
+},
+"hat-size-calculator": {
+"'Typical adult head circumference is about 52–62 cm.": "Обычный обхват головы взрослого — примерно 52–62 см.",
+"'US fitted ~": "Размер США ~",
+"' · UK ~": " · Великобритания ~",
+"' cm (": " см (",
+"' in)": " дюйм.)"
+},
+"haversine-distance": {
+"' km (": " км (",
+"' mi)": " миль)"
+},
+"haversine-distance-calculator": {
+"'Enter valid coordinates.": "Введите правильные координаты.",
+"' km · ": " км · ",
+"' miles": " миль"
+},
+"headline-analyzer": {
+"' Consider shortening for SERP display (~60 chars).": " Попробуйте сократить заголовок для поисковой выдачи (~60 симв.).",
+"' Very short—add context for SEO.": " Очень коротко — добавьте контекст для SEO.",
+"' words · ": " сл. · ",
+"' characters · ": " симв. · сильных слов: ",
+"' power-word matches.": "."
+},
+"heart-rate-zone-calculator": {
+"'Enter an age.": "Введите возраст.",
+"' bpm (": " уд/мин (",
+"'Est. max HR: ": "Примерный макс. пульс: ",
+"' bpm\\nZone 1 (easy): ": " уд/мин\\nЗона 1 (легкая): ",
+"'\\nZone 2 (aerobic): ": "\\nЗона 2 (аэробная): ",
+"'\\nZone 3 (tempo): ": "\\nЗона 3 (темповая): ",
+"'\\nZone 4 (hard): ": "\\nЗона 4 (тяжелая): "
+},
+"heat-index-calculator": {
+"'Humidity must be between 0 and 100%.": "Влажность должна быть от 0 до 100%.",
+"'Heat index: ": "Индекс жары: ",
+"' °F (approx NOAA formula).": " °F (примерно, по формуле NOAA)."
+},
+"heic-to-jpg": {
+"' MB": " МБ",
+"' KB": " КБ",
+"' photo": " фото",
+"'s": ""
+},
+"heloc-calculator": {
+"'Enter a home value greater than $0.": "Введите стоимость дома больше $0.",
+"'Enter your mortgage balance ($0 if the home is paid off).": "Введите остаток по ипотеке ($0, если дом полностью оплачен).",
+"'Enter a maximum CLTV between 1% and 100% (most lenders allow 80%–90%).": "Введите максимальный CLTV от 1% до 100% (большинство кредиторов допускают 80%–90%).",
+"'Enter an interest rate between 0% and 30%.": "Введите процентную ставку от 0% до 30%.",
+"'Enter a draw period between 0 and 30 years.": "Введите период выборки от 0 до 30 лет.",
+"'Enter a repayment period between 1 and 40 years.": "Введите период погашения от 1 до 40 лет.",
+"'At ": "При CLTV ",
+"'% CLTV there is no equity available to borrow: your mortgage already uses ": "% свободного капитала для займа нет: ипотека уже составляет ",
+"'% of the home value.": "% стоимости дома.",
+"'The limit you asked for was capped at your available equity of ": "Запрошенный лимит уменьшен до доступного капитала: ",
+"'The amount drawn was capped at your credit line of ": "Использованная сумма уменьшена до вашего кредитного лимита: ",
+"'Combined LTV after drawing ": "Совокупный LTV после выборки ",
+"'Interest during the ": "Проценты за период выборки (",
+"'-year draw: ": " г.): ",
+"'; interest during the ": "; проценты за период погашения (",
+"'-year repayment: ": " г.): ",
+"'Assumes the rate stays at ": "Расчет предполагает, что ставка остается ",
+"'% and the balance stays at ": "%, а остаток долга — ",
+"' through the draw period. A 1-point rate rise adds ": " в течение всего периода выборки. Рост ставки на 1 п. п. добавляет ",
+"'/mo to the interest-only payment.": "/мес. к платежу только по процентам."
+},
+"hex-encoder": {
+"'Invalid hex": "Неверный hex-код"
+},
+"high-school-gpa-calculator": {
+"'Add at least one class.": "Добавьте хотя бы один курс.",
+"'GPA ": "Средний балл: ",
+"' on ": " · сумма кредитов: ",
+"' credit weights": ""
+},
+"hmac-generator": {
+"'Enter a secret key first.": "Сначала введите секретный ключ.",
+"'Could not compute HMAC: ": "Не удалось вычислить HMAC: "
+},
+"hmac-sha256-generator": {
+"'Enter a secret key.": "Введите секретный ключ."
+},
+"home-equity-calculator": {
+"'Enter a home value.": "Введите стоимость дома.",
+"'Equity $": "Собственный капитал $",
+"'% · borrowable about $": "% · можно занять около $",
+"' at ": " при "
+},
+"home-loan-calculator": {
+"'</strong>A · Monthly EMI</div><div class=\"stat\"><strong>": "</strong>А · Ежемесячный EMI</div><div class=\"stat\"><strong>",
+"'</strong>A · Total interest</div><div class=\"stat\"><strong>": "</strong>А · Всего процентов</div><div class=\"stat\"><strong>",
+"' yr ": " г. ",
+"' mo</strong>A · Tenure</div>": " мес.</strong>А · Срок</div>",
+"'</strong>B · Monthly EMI</div><div class=\"stat\"><strong>": "</strong>Б · Ежемесячный EMI</div><div class=\"stat\"><strong>",
+"'</strong>B · Total interest</div><div class=\"stat\"><strong>": "</strong>Б · Всего процентов</div><div class=\"stat\"><strong>",
+"'</strong>Interest saved in B vs A</div>": "</strong>Экономия на процентах: Б по сравнению с А</div>"
+},
+"home-loan-eligibility-calculator": {
+"'Enter income, rate and tenure.": "Введите доход, ставку и срок.",
+"'Existing EMIs already use the share of income set above.": "Действующие EMI уже занимают всю указанную выше долю дохода.",
+"'Estimated loan ": "Примерная сумма кредита: ",
+"' · maximum new EMI ": " · максимальный новый EMI: ",
+"' for ": " на ",
+"' months": " мес."
+},
+"home-loan-prepayment-calculator": {
+"' yr ": " г. ",
+"' mo": " мес",
+"'0 mo": "0 мес",
+"'Enter the outstanding loan amount.": "Введите остаток кредита.",
+"'Enter an interest rate between 0 and 20%.": "Введите процентную ставку от 0 до 20%.",
+"'Enter a remaining tenure between 1 and 40 years.": "Введите оставшийся срок от 1 до 40 лет.",
+"'Prepayment cannot be negative.": "Сумма досрочного погашения не может быть отрицательной.",
+"'The first prepayment must fall within the loan tenure.": "Первое досрочное погашение должно приходиться на срок кредита.",
+"'Enter a prepayment amount to see how much interest you save.": "Введите сумму досрочного погашения, чтобы увидеть экономию на процентах.",
+"'You save ": "Вы сэкономите ",
+"' in interest": " на процентах",
+"' and close the loan ": " и закроете кредит раньше на ",
+"' early.": ".",
+"' and your EMI drops to ": ", а EMI снизится до "
+},
+"horsepower-calculator": {
+"'Estimated horsepower: ": "Примерная мощность: ",
+"' hp": " л. с."
+},
+"hourly-to-salary": {
+"' per year": " в год"
+},
+"hourly-to-salary-calculator": {
+"'Annual salary ≈ ": "Годовая зарплата ≈ ",
+"' · monthly ": " · в месяц "
+},
+"hourly-wage-calculator": {
+"'Enter amount and hours.": "Введите сумму и количество часов.",
+"'/year ≈ $": "/год ≈ $",
+"'/hour (": "/ч (",
+"'/hour ≈ $": "/ч ≈ $",
+"'/year": "/год",
+"' hours/year)": " ч/год)"
+},
+"hours-calculator": {
+"'Total: ": "Итого: ",
+"' min (": " мин (",
+"' decimal hours)": " ч в десятичном виде)",
+"' h ": " ч "
+},
+"house-affordability-calculator": {
+"'Enter a loan term in years.": "Введите срок кредита в годах.",
+"'Rough max home price ~ $": "Примерная максимальная цена дома: ~ $",
+"' (payment ~ $": " (платеж ~ $",
+"'/mo). Taxes/insurance not included.": "/мес.). Налоги и страховка не включены."
+},
+"hra-calculator": {
+"'<p class=\"ok\"><strong>Exempt HRA (estimate): ": "<p class=\"ok\"><strong>Необлагаемая HRA (оценка): ",
+"'<ul><li>Actual HRA: ": "<ul><li>Полученная HRA: ",
+"'</li><li>Rent − 10% basic: ": "</li><li>Аренда − 10% базового оклада: ",
+"' of basic: ": " базового оклада: ",
+"'<p style=\"font-size:0.85rem\">Taxable HRA portion (approx): ": "<p style=\"font-size:0.85rem\">Облагаемая часть HRA (примерно): ",
+"'&c80c=150000&d80d=25000\">Apply ": "&c80c=150000&d80d=25000\">Подставить ",
+"' HRA exemption in the income tax calculator →</a>": " (освобождение HRA) в калькулятор подоходного налога →</a>",
+"'\">Generate 12 monthly rent receipts at ": "\">Создать 12 ежемесячных квитанций об аренде по ",
+"'/month (add landlord PAN) →</a></p>": " в месяц (добавьте PAN арендодателя) →</a></p>"
+},
+"hreflang-tag-generator": {
+"'<label>Language/region (hreflang)</label><input data-h /><label>Page URL</label><input data-u type=\"url\" /><button type=\"button\" class=\"rs-link-btn\" data-r>Remove</button>": "<label>Язык/регион (hreflang)</label><input data-h /><label>URL страницы</label><input data-u type=\"url\" /><button type=\"button\" class=\"rs-link-btn\" data-r>Удалить</button>",
+"'Add at least one locale and URL.": "Добавьте хотя бы один язык и URL."
+},
+"hsn-code-validator": {
+"'HSN must have 2, 4, 6, or 8 digits (4, 6, or 8 on invoices).": "Код HSN должен состоять из 2, 4, 6 или 8 цифр (в счетах — 4, 6 или 8).",
+"'chapter": "глава",
+"'heading": "товарная позиция",
+"'sub-heading (common on B2B)": "субпозиция (обычно для B2B)",
+"'tariff item (8-digit)": "тарифная позиция (8 цифр)",
+"'Valid numeric HSN (": "Формат HSN верный (цифр: ",
+"' digits) · ": ") · ",
+"'. Cross-check GST rate separately.": ". Ставку GST проверьте отдельно."
+},
+"hsn-gst-rate-finder": {
+"'Rice, loose": "Рис на развес",
+"'Rice, pre-packed and labelled": "Рис, фасованный с этикеткой",
+"'Sugar": "Сахар",
+"'Bread": "Хлеб",
+"'Biscuits, cakes, pastry": "Печенье, торты, выпечка",
+"'Soft drinks": "Газированные напитки",
+"'Medicines (medicaments)": "Лекарства (медикаменты)",
+"'Beauty / skincare": "Косметика / уход за кожей",
+"'Toilet soap bars": "Туалетное мыло в кусках",
+"'Plastic articles": "Изделия из пластика",
+"'Tyres (car, bike, truck)": "Шины (автомобиль, мотоцикл, грузовик)",
+"'Printed books": "Печатные книги",
+"'T-shirts up to ₹2,500": "Футболки до ₹2,500",
+"'T-shirts above ₹2,500": "Футболки дороже ₹2,500",
+"'Men’s suits, trousers up to ₹2,500": "Мужские костюмы, брюки до ₹2,500",
+"'Men’s suits, trousers above ₹2,500": "Мужские костюмы, брюки дороже ₹2,500",
+"'Footwear up to ₹2,500 a pair": "Обувь до ₹2,500 за пару",
+"'Footwear above ₹2,500 a pair": "Обувь дороже ₹2,500 за пару",
+"'Glassware": "Изделия из стекла",
+"'Steel bars": "Стальные прутки",
+"'Air conditioners (AC)": "Кондиционеры (AC)",
+"'Computers": "Компьютеры",
+"'Transformers": "Трансформаторы",
+"'Phones & parts": "Телефоны и запчасти",
+"'Monitors / TVs": "Мониторы / телевизоры",
+"'Small cars (petrol to 1200cc, diesel to 1500cc, up to 4 m)": "Небольшие автомобили (бензин до 1200 см³, дизель до 1500 см³, до 4 м)",
+"'Larger cars and SUVs": "Более крупные автомобили и внедорожники",
+"'Electric cars": "Электромобили",
+"'Auto parts": "Автозапчасти",
+"'Furniture": "Мебель",
+"'IT consulting and support (SAC)": "ИТ-консультации и поддержка (SAC)",
+"'IT design and development (SAC)": "ИТ-проектирование и разработка (SAC)",
+"'<p>No match—try phone, rice, or 8517.</p>": "<p>Ничего не найдено — попробуйте «телефон», «рис» или 8517.</p>"
+},
+"html-formatter": {
+"'The formatter failed to load.": "Не удалось запустить форматер.",
+"'Could not load the formatter. Check your connection.": "Не удалось загрузить форматер. Проверьте подключение к интернету.",
+"'Paste some code first.": "Сначала вставьте код.",
+"'Formatted as ": "Отформатировано как ",
+"' lines.": " стр. кода.",
+"'Could not format this code.": "Не удалось отформатировать этот код.",
+"'Minifying JavaScript safely needs a full compiler such as Terser. Use Beautify for JavaScript, or minify JSON, HTML and CSS here.": "Для безопасной минификации JavaScript нужен полноценный компилятор, например Terser. Нажмите «Форматировать» для JavaScript или минифицируйте здесь JSON, HTML и CSS.",
+"'Minified ": "Минифицировано: ",
+"' characters (": " симв. (меньше на ",
+"'% smaller).": "%).",
+"'Nothing to copy yet — press Beautify or Minify first.": "Пока нечего копировать: сначала нажмите «Форматировать» или «Минифицировать»."
+},
+"iban-validator": {
+"'Invalid format (need country + check digits + BBAN).": "Неверный формат (нужны код страны + контрольные цифры + BBAN).",
+"'Checksum failed (MOD-97).": "Контрольная сумма не сходится (MOD-97).",
+"'Valid IBAN format and checksum.": "Формат и контрольная сумма IBAN верны."
+},
+"ideal-weight-calculator": {
+"'Enter your height in cm.": "Введите рост в см.",
+"'Robinson ideal ≈ ": "Идеальный вес по Робинсону ≈ ",
+"' kg (": " кг (",
+"' lbs). Healthy range often ±10%.": " фунт.). Здоровый диапазон часто ±10%."
+},
+"ifsc-format": {
+"'Format looks valid.": "Формат выглядит верным.",
+"'Invalid format — expect 11 characters like HDFC0001234.": "Неверный формат — нужно 11 символов, например HDFC0001234."
+},
+"ifsc-validator": {
+"'Format OK · bank code ": "Формат верный · код банка ",
+"' · branch ": " · отделение ",
+"'IFSC must be 4 letters + 0 + 6 alphanumeric (11 chars).": "IFSC должен состоять из 4 букв + 0 + 6 букв или цифр (11 символов)."
+},
+"image-color-picker": {
+"'Copied ": "Скопировано: ",
+"'Copy ": "Скопировать ",
+"'Picked ": "Выбран цвет ",
+"' — click a value to copy it.": " — нажмите на значение, чтобы скопировать его.",
+"'Please choose an image file.": "Выберите файл изображения.",
+"'Move over the image and click to pick a colour.": "Наведите курсор на изображение и щелкните, чтобы выбрать цвет.",
+"'Could not open this image.": "Не удалось открыть это изображение."
+},
+"image-compress": {
+"' KB": " КБ"
+},
+"image-converter": {
+"' (unsupported)": " (не поддерживается)",
+"' KB · ": " КБ · ",
+"'Could not load image.": "Не удалось загрузить изображение.",
+"'Converting…": "Конвертируем…",
+"'This browser cannot export ": "Этот браузер не может сохранить файл в формате ",
+"'. Try JPEG or PNG.": ". Попробуйте JPEG или PNG.",
+"'Saved ": "Сохранено: ",
+"' KB).": " КБ)."
+},
+"image-cropper": {
+"'Crop: ": "Обрезка: ",
+"' px  (original ": " px  (исходный размер ",
+"'Please choose an image file.": "Выберите файл изображения.",
+"'This image could not be opened. Try a JPG or PNG.": "Не удалось открыть это изображение. Попробуйте JPG или PNG.",
+"'Could not export this image.": "Не удалось сохранить это изображение.",
+"'Downloaded ": "Скачано: ",
+"' KB).": " КБ)."
+},
+"image-dimensions-analyzer": {
+"' px · ratio ": " px · соотношение ",
+"' MP · type ": " Мп · тип ",
+"' KB": " КБ",
+"'This browser cannot open that image format.": "Этот браузер не может открыть такой формат изображения."
+},
+"image-to-text": {
+"'Could not load the OCR engine. Check your connection and try again.": "Не удалось загрузить модуль OCR. Проверьте подключение к интернету и попробуйте еще раз.",
+"'Please choose an image file (JPG, PNG, WebP, BMP or GIF).": "Выберите файл изображения (JPG, PNG, WebP, BMP или GIF).",
+"'Image ready—press Extract text.": "Изображение готово. Нажмите «Извлечь текст».",
+"'Choose an image first.": "Сначала выберите изображение.",
+"'Loading OCR engine (first run downloads a few MB)…": "Загружаем модуль OCR (при первом запуске скачивается несколько МБ)…",
+"'Reading text…": "Распознаем текст…",
+"'Done—": "Готово. Найдено слов: ",
+"' words found (confidence ": " (уверенность ",
+"'No text found. Try a sharper, higher-contrast image or another language.": "Текст не найден. Попробуйте более четкое и контрастное изображение или другой язык.",
+"'OCR failed. Try a smaller image.": "Не удалось распознать текст. Попробуйте изображение поменьше."
+},
+"income-tax-calculator": {
+"'Both regimes result in about the same tax.": "В обоих режимах налог примерно одинаковый.",
+"'New regime is better — you save ": "Новый режим выгоднее: вы сэкономите ",
+"' per year (": " налога в год (",
+"'/month less tax).": " в месяц).",
+"'Old regime is better — you save ": "Старый режим выгоднее: вы сэкономите ",
+"'Taxable income": "Налогооблагаемый доход",
+"'Tax before rebate": "Налог до скидки",
+"'Rebate u/s 87A": "Скидка по разделу 87A",
+"'Tax after rebate": "Налог после скидки",
+"'Health & education cess (4%)": "Сбор на здравоохранение и образование (cess, 4%)",
+"'<strong>Total tax</strong>": "<strong>Итого налог</strong>",
+"'Net in-hand (annual)": "На руки (в год)",
+"'Net in-hand (monthly)": "На руки (в месяц)",
+"'With few deductions, the new regime often wins because of higher standard deduction (₹75,000) and lower rates on middle incomes.": "Если вычетов мало, часто выгоднее новый режим: в нем выше стандартный вычет (₹75,000) и ниже ставки для средних доходов.",
+"'Old regime wins when Chapter VI-A deductions (80C, HRA, 80D, home loan interest u/s 24(b) if included in “other”, etc.) reduce taxable income enough to offset higher slab rates.": "Старый режим выгоднее, когда вычеты по главе VI-A (80C, HRA, 80D, проценты по ипотеке по разделу 24(b), если вы включили их в «другие», и т. д.) снижают налогооблагаемый доход настолько, что перекрывают более высокие ставки.",
+"'Try increasing or decreasing deductions to see when the old regime overtakes the new one for your salary.": "Попробуйте увеличить или уменьшить вычеты, чтобы увидеть, когда старый режим станет выгоднее нового при вашей зарплате."
+},
+"india-capital-gains-tax-calculator": {
+"'</strong>Gain</div><div class=\"stat\"><strong>": "</strong>Прибыль</div><div class=\"stat\"><strong>",
+"'</strong>After ₹1.25L exemption</div><div class=\"stat\"><strong>": "</strong>После льготы ₹1,25 лакха</div><div class=\"stat\"><strong>",
+"'</strong>LTCG 12.5% + cess</div>": "</strong>LTCG 12,5% + cess</div>",
+"'Listed equity LTCG: 12.5% on gains above ₹1.25 lakh, plus 4% cess.": "LTCG по биржевым акциям: 12,5% с прибыли сверх ₹1,25 лакха плюс cess 4%.",
+"'Listed equity STCG at 20% plus 4% cess (simplified).": "STCG по биржевым акциям: 20% плюс cess 4% (упрощенно).",
+"'</strong>Slab + cess</div>": "</strong>Ставка по ступени + cess</div>",
+"'Debt fund gains are generally taxed at your income slab after recent law changes.": "После недавних изменений закона прибыль по долговым фондам обычно облагается по ставке вашей налоговой ступени.",
+"'Pick a sale FY with CII ≥ purchase FY.": "Выберите год продажи, в котором CII не меньше, чем в год покупки.",
+"'20% with indexation": "20% с индексацией",
+"'12.5% without indexation": "12,5% без индексации",
+"'</strong>12.5% without indexation</div><div class=\"stat\"><strong>": "</strong>12,5% без индексации</div><div class=\"stat\"><strong>",
+"'</strong>20% with CII</div><div class=\"stat\"><strong>": "</strong>20% с CII</div><div class=\"stat\"><strong>",
+"'</strong>Indexed cost</div><div class=\"stat\"><strong>": "</strong>Индексированная стоимость</div><div class=\"stat\"><strong>",
+"'</strong>Lower tax path</div>": "</strong>Вариант с меньшим налогом</div>",
+"'Indexed cost = purchase × CII(sale) ÷ CII(purchase). Eligible pre-23 Jul 2024 property for resident individuals/HUF — confirm with a CA.": "Индексированная стоимость = цена покупки × CII(продажа) ÷ CII(покупка). Для недвижимости, купленной до 23 июля 2024 года, если владелец — резидент (физическое лицо или HUF). Уточните у налогового консультанта (CA)."
+},
+"inflation-calculator": {
+"'Need ≈ ": "Понадобится ≈ ",
+"' for same buying power": " для той же покупательной способности"
+},
+"inr-words": {
+"'Amount is too large.": "Сумма слишком большая."
+},
+"instagram-caption-counter": {
+"'</strong>Characters used</div>": "</strong>Использовано символов</div>",
+"'</strong>Remaining (2,200 limit)</div>": "</strong>Осталось (лимит 2,200)</div>",
+"'Over": "Превышен",
+"'</strong>Status</div>": "</strong>Статус</div>"
+},
+"internet-speed-test": {
+"'Upload failed": "Не удалось отправить данные",
+"'Mumbai": "Мумбаи",
+"'New Delhi": "Нью-Дели",
+"'Chennai": "Ченнаи",
+"'Bengaluru": "Бангалор",
+"'Hyderabad": "Хайдарабад",
+"'Kolkata": "Калькутта",
+"'Ahmedabad": "Ахмадабад",
+"'Kochi": "Кочи",
+"'Nagpur": "Нагпур",
+"'Chandigarh": "Чандигарх",
+"'Singapore": "Сингапур",
+"'Dubai": "Дубай",
+"'London": "Лондон",
+"'Frankfurt": "Франкфурт",
+"'Amsterdam": "Амстердам",
+"'Paris": "Париж",
+"'Ashburn": "Ашберн",
+"'Newark": "Ньюарк",
+"'Chicago": "Чикаго",
+"'Dallas": "Даллас",
+"'Los Angeles": "Лос-Анджелес",
+"'San Jose": "Сан-Хосе",
+"'Seattle": "Сиэтл",
+"'Toronto": "Торонто",
+"'Tokyo": "Токио",
+"'Hong Kong": "Гонконг",
+"'Sydney": "Сидней",
+"'Karachi": "Карачи",
+"'Dhaka": "Дакка",
+"'Colombo": "Коломбо",
+"'Kathmandu": "Катманду",
+"'Test server: Cloudflare ": "Сервер теста: Cloudflare ",
+"' · You’re connecting from ": " · Вы подключаетесь из: ",
+"'Great for 4K streaming, gaming and big downloads.": "Отлично для видео 4K, игр и больших загрузок.",
+"'Good for 4K streaming and video calls.": "Хорошо для видео 4K и видеозвонков.",
+"'Fine for HD streaming and video calls.": "Подходит для видео HD и видеозвонков.",
+"'OK for browsing and SD video.": "Хватит для просмотра сайтов и видео SD.",
+"'Slow — pages and video may struggle.": "Медленно — страницы и видео могут тормозить.",
+"'You appear to be offline.": "Похоже, нет подключения к интернету.",
+"'Measuring ping…": "Измеряем пинг…",
+"' · Your location: ": " · Ваше местоположение: ",
+"'Testing download speed…": "Измеряем скорость скачивания…",
+"'Testing upload speed…": "Измеряем скорость отдачи…",
+"'Upload": "Отдача",
+"'Download ": "Скачивание ",
+"' Mbps · Upload ": " Мбит/с · Отдача ",
+"' Mbps · Ping ": " Мбит/с · Пинг ",
+"' ms. ": " мс. ",
+"'The test could not reach the speed test server. Check your connection, VPN or ad blocker and try again.": "Не удалось связаться с сервером теста скорости. Проверьте подключение, VPN или блокировщик рекламы и попробуйте еще раз.",
+"'Download": "Загрузка",
+"'Ping": "Пинг",
+"'Ready": "Готово"
+},
+"investment-calculator": {
+"'Future value ≈ ": "Будущая стоимость ≈ ",
+"' · contributed ": " · внесено ",
+"' · growth ": " · рост "
+},
+"ipv4-to-decimal": {
+"'bad ip": "неверный IP-адрес",
+"'Enter a whole number from 0 to 4294967295": "Введите целое число от 0 до 4294967295"
+},
+"ireland-income-tax-calculator": {
+"': tax €": ": налог €",
+"' after €": " после налоговых кредитов €",
+"' credits · USC €": " · USC €",
+"' · take home €": " · на руки €"
+},
+"irr-calculator": {
+"'No IRR found. Check that the inflows are positive and the initial investment is above zero.": "IRR не найдена. Проверьте, что поступления положительные, а первоначальные инвестиции больше нуля.",
+"'Estimated IRR: ": "Примерная IRR: ",
+"'% (iterative).": "% (методом подбора)."
+},
+"isbn-validator": {
+"'Valid ISBN checksum.": "Контрольная сумма ISBN верна.",
+"'Invalid ISBN.": "Неверный ISBN."
+},
+"jpg-to-pdf": {
+"'Converting…": "Преобразуем…",
+"'Downloaded ": "Скачан файл ",
+"'Could not convert image.": "Не удалось преобразовать изображение."
+},
+"json-path-finder": {
+"'Invalid JSON: ": "Неверный JSON: ",
+"'No value at that path.": "По этому пути нет значения."
+},
+"json-to-csv": {
+"'Need non-empty JSON array": "Нужен непустой массив JSON",
+"'Error: ": "Ошибка: "
+},
+"json-to-xml-converter": {
+"'Invalid JSON": "Неверный JSON"
+},
+"json-to-yaml": {
+"'Error: ": "Ошибка: "
+},
+"jwt-decoder": {
+"'Need at least header.payload": "Нужны как минимум части header.payload",
+"'Invalid JWT: ": "Неверный JWT: "
+},
+"jwt-expiry-checker": {
+"'Paste a JWT with header.payload.signature.": "Вставьте JWT вида header.payload.signature.",
+"'Payload: ": "Содержимое (payload): ",
+"'Expires in ~": "Истекает через ~",
+"' seconds (": " сек (",
+"' min).": " мин).",
+"'Expired ~": "Срок истек ~",
+"' seconds ago.": " сек назад.",
+"'No exp claim in token.": "В токене нет поля exp.",
+"'Invalid JWT: ": "Неверный JWT: "
+},
+"jwt-generator": {
+"'Invalid JSON: ": "Неверный JSON: ",
+"'Enter a secret": "Введите секрет"
+},
+"kenya-corporate-tax-calculator": {
+"'Enter profit and rate.": "Введите прибыль и ставку.",
+"'Export-processing / preferential rates and turnover tax for small businesses may differ. Not KRA advice.": "Для экспортных зон, льготных ставок и налога с оборота для малого бизнеса правила могут отличаться. Это не консультация KRA."
+},
+"kenya-paye-calculator": {
+"'Enter gross pay.": "Введите зарплату до вычетов.",
+"'Employer also remits matching NSSF and Housing Levy on top of gross. Pension relief caps and mortgage interest are not modelled.": "Работодатель также платит сверх зарплаты такие же взносы NSSF и Housing Levy. Лимиты льготы по пенсионным взносам и проценты по ипотеке не учтены."
+},
+"kenya-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму от 0.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Поставки с нулевой ставкой и освобожденные от налога не учтены. Уточните в вашей налоговой службе."
+},
+"keyboard-tester": {
+"'Detected ": "Обнаружена клавиша ",
+"' (not drawn on this layout).": " (ее нет на этой схеме)."
+},
+"keyword-density-checker": {
+"' words counted (2+ letter tokens).": " — столько слов учтено (от 2 букв).",
+"'<tr><th style=\"text-align:left;border-bottom:1px solid #ccc;padding:6px\">Keyword</th><th style=\"border-bottom:1px solid #ccc;padding:6px\">Count</th><th style=\"border-bottom:1px solid #ccc;padding:6px\">Density</th></tr>": "<tr><th style=\"text-align:left;border-bottom:1px solid #ccc;padding:6px\">Ключевое слово</th><th style=\"border-bottom:1px solid #ccc;padding:6px\">Количество</th><th style=\"border-bottom:1px solid #ccc;padding:6px\">Плотность</th></tr>"
+},
+"kmpl-calculator": {
+"'Enter fuel used": "Введите расход топлива",
+"' km/l": " км/л"
+},
+"kph-to-mph-converter": {
+"' km/h = ": " км/ч = ",
+"' mph": " миль/ч"
+},
+"kvp-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Minimum KVP investment is ₹1,000.": "Минимальная сумма вложения в KVP — ₹1,000.",
+"'KVP is bought in multiples of ₹100.": "KVP покупают на сумму, кратную ₹100.",
+"'Enter an interest rate between 1% and 15%.": "Введите процентную ставку от 1% до 15%.",
+"' months (": " мес. (",
+"'<tr><td>Year ": "<tr><td>Год ",
+"'<tr><td><strong>Maturity (": "<tr><td><strong>Срок погашения (",
+"'<table style=\"width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:10px\"><thead><tr><th>Time</th><th>Value</th><th>Interest so far</th></tr></thead><tbody>": "<table style=\"width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:10px\"><thead><tr><th>Время</th><th>Стоимость</th><th>Накопленные проценты</th></tr></thead><tbody>",
+"'Doubling time from the rate = ln 2 ÷ ln(1 + ": "Время удвоения при этой ставке = ln 2 ÷ ln(1 + ",
+"' years. Encashment is allowed after 2 years 6 months at the value in the post office’s published table (the 2.5-year figure here is an annual-compounding estimate). Interest is taxable — either each year on accrual or in full at maturity.": " г. Досрочно получить деньги можно через 2 года 6 месяцев по стоимости из официальной таблицы почты (сумма за 2.5 года здесь — оценка с ежегодной капитализацией). Проценты облагаются налогом: либо каждый год по мере начисления, либо целиком в конце срока.",
+"' y ": " г. ",
+"' m)": " мес.)",
+"' months)</strong></td><td><strong>": " мес.)</strong></td><td><strong>"
+},
+"l-per-100km-calculator": {
+"'Enter distance.": "Введите расстояние.",
+"' L/100km · ": " л/100 км · ",
+"' L over ": " л на ",
+"' km": " км"
+},
+"labour-code-salary-calculator": {
+"'Enter your annual CTC in rupees.": "Введите годовой CTC в рупиях.",
+"'Enter your current basic + DA (a percentage of CTC or a rupee amount).": "Введите текущий базовый оклад + DA (процент от CTC или сумму в рупиях).",
+"'Basic cannot be more than 100% of CTC.": "Базовый оклад не может быть больше 100% CTC.",
+"'Basic + HRA + other allowances (": "Базовый оклад + HRA + другие надбавки (",
+"' a year) are more than your gross salary after employer PF": " в год) больше вашей зарплаты до вычетов после PF работодателя",
+"' and gratuity": " и gratuity",
+"'). Check the amounts.": "). Проверьте суммы.",
+"'CTC is too small for this structure.": "CTC слишком мал для такой структуры.",
+"'<table class=\"ref-table\"><thead><tr><th scope=\"col\">Per month unless stated</th><th scope=\"col\">Now</th><th scope=\"col\">Under labour codes</th><th scope=\"col\">Change</th></tr></thead><tbody>": "<table class=\"ref-table\"><thead><tr><th scope=\"col\">В месяц, если не указано иное</th><th scope=\"col\">Сейчас</th><th scope=\"col\">По трудовым кодексам</th><th scope=\"col\">Изменение</th></tr></thead><tbody>",
+"'Basic + DA (wages)": "Базовый оклад + DA (wages)",
+"'Other allowances": "Другие надбавки",
+"'Special allowance (balance)": "Специальная надбавка (остаток)",
+"'Employee PF (12%)": "PF работника (12%)",
+"'Employer PF (12%)": "PF работодателя (12%)",
+"'Gratuity provision (≈4.81%)": "Резерв на gratuity (≈4,81%)",
+"'Income tax, new regime (per year)": "Подоходный налог, новый режим (в год)",
+"'Professional tax (per year)": "Профессиональный налог (в год)",
+"'Monthly in-hand": "На руки в месяц",
+"'Your basic is already at least 50% of your gross pay, so the 50% wage rule should not change your structure.": "Ваш базовый оклад уже составляет не менее 50% зарплаты до вычетов, поэтому правило 50% не должно изменить структуру зарплаты.",
+"'Wages must rise from ": "Сумма wages должна вырасти с ",
+"' to about ": " примерно до ",
+"' a month. In-hand pay changes by ": " в месяц. Сумма на руки изменится на ",
+"' a month, while PF (both sides) and gratuity build up ": " в месяц, а PF (обе части) и gratuity изменят пенсионные накопления на ",
+"' more a year for retirement.": " в год.",
+"' Because your PF is capped at the ₹25,000 wage ceiling, PF does not change; only the gratuity provision grows.": " Поскольку ваш PF ограничен потолком wages ₹25,000, PF не меняется; растет только резерв на gratuity.",
+"' Employers may restructure differently (for example by treating special allowance as wages); check your new salary letter.": " Работодатель может изменить структуру иначе (например, включить специальную надбавку в wages); проверьте новое письмо о зарплате."
+},
+"language-detector": {
+"'LanguageDetector API not found. Use Chrome 138+ desktop.": "LanguageDetector API не найден. Используйте Chrome 138 или новее на компьютере.",
+"'Detecting…": "Определяем язык…",
+"'Done.": "Готово.",
+"'No result.": "Нет результата."
+},
+"leap-year-checker": {
+"'Enter a whole year.": "Введите год целым числом.",
+"' is a leap year (366 days).": " — високосный год (366 дней).",
+"' is not a leap year (365 days).": " — невисокосный год (365 дней)."
+},
+"leave-encashment-calculator": {
+"'Approx encashment ₹": "Компенсация примерно ₹",
+"' (basic÷30 × leave days). Tax rules vary—check employer policy.": " (базовый оклад÷30 × дни отпуска). Налоговые правила различаются — уточните правила работодателя."
+},
+"led-resistor-calculator": {
+"'Supply voltage must be higher than the LED forward voltage, and current above zero.": "Напряжение питания должно быть выше прямого напряжения светодиода, а ток — больше нуля.",
+"'Resistor ≈ ": "Резистор ≈ ",
+"' Ω · use ≥": " Ω · мощность не менее ",
+"' W rated (2× headroom).": " Вт (запас 2×)."
+},
+"letter-grade-calculator": {
+"' (about ": " (около ",
+"' on a 4.0 scale)": " по шкале 4.0)"
+},
+"levenshtein-distance": {
+"'Distance: ": "Расстояние: "
+},
+"life-insurance-calculator": {
+"'Enter zero or a positive number in every field.": "Введите ноль или положительное число в каждом поле.",
+"'Enter 50 or fewer years of income to replace.": "Введите не больше 50 лет возмещения дохода.",
+"'Enter 20 or fewer children.": "Введите не больше 20 детей.",
+"'until your youngest turns 22": "пока младшему не исполнится 22 года",
+"'until the mortgage is paid off": "пока не выплачена ипотека",
+"'for the years of income you want to replace": "это срок, за который вы хотите возместить доход",
+"' years": " лет",
+"'DIME breakdown: debts and final expenses ": "Расчет DIME: долги и последние расходы ",
+"' + income ": " + доход ",
+"' + mortgage ": " + ипотека ",
+"' + education ": " + образование ",
+"'. Minus existing coverage and savings of ": ". Минус имеющаяся страховка и сбережения: ",
+"' Your current coverage and savings already meet the DIME estimate.": " Ваши страховка и сбережения уже покрывают сумму по DIME.",
+"'-year term covers about ": " лет подойдет: покрытие нужно примерно на столько лет: ",
+"' years ": " — ",
+"' (30 years is the longest common term; consider laddering or reviewing later).": " (30 лет — самый долгий из обычных сроков; можно взять несколько полисов на разные сроки или пересмотреть покрытие позже).",
+"' Need as a multiple of income: ": " Нужное покрытие в годовых доходах: ",
+"' A ": " Полис на "
+},
+"live-currency-converter": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"llms-txt-generator": {
+"'Empty file.": "Файл пуст.",
+"'Missing a top-level # heading.": "Нет заголовка верхнего уровня с #.",
+"'Include at least one absolute https:// URL.": "Добавьте хотя бы один полный URL с https://.",
+"'Over 100 KB — shorten it.": "Больше 100 КБ, сократите файл.",
+"'Over 2,000 lines.": "Больше 2000 строк.",
+"'Fix: ": "Исправьте: ",
+"'Looks valid (": "Файл выглядит правильно (",
+"' chars). Host this file at ": " симв.). Разместите его по адресу "
+},
+"loan-against-property-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Enter the property’s market value.": "Введите рыночную стоимость недвижимости.",
+"'Enter an LTV between 1% and 90% (most lenders allow 50–70% for LAP).": "Введите LTV от 1% до 90% (для LAP большинство кредиторов допускает 50–70%).",
+"'Enter the loan amount you want.": "Введите желаемую сумму кредита.",
+"'Enter an interest rate between 0% and 30%.": "Введите процентную ставку от 0% до 30%.",
+"'Enter a tenure between 1 and 15 years.": "Введите срок от 1 до 15 лет.",
+"'Enter income, existing EMIs and a FOIR between 10% and 80%.": "Введите доход, текущие EMI и FOIR от 10% до 80%.",
+"'EMI shown is for ": "EMI рассчитан для суммы ",
+"' — your request was capped at ": " — ваш запрос ограничен до ",
+"'% of the property value.": "% стоимости недвижимости.",
+"' Your existing EMIs already use the full ": " Ваши текущие EMI уже занимают весь лимит FOIR ",
+"'% FOIR limit, so a lender is unlikely to approve more credit.": "%, поэтому кредитор вряд ли одобрит новый кредит.",
+"' This EMI (": " Этот EMI (",
+"') is above the ": ") выше суммы ",
+"' your income supports at ": ", которую позволяет ваш доход при FOIR ",
+"'% FOIR — choose a longer tenure, a smaller loan or add a co-applicant.": "%. Выберите более долгий срок, меньшую сумму или добавьте созаемщика.",
+"' This EMI fits within the ": " Этот EMI укладывается в ",
+"' a month your income supports at ": " в месяц — столько позволяет ваш доход при FOIR ",
+"'% FOIR.": "%."
+},
+"loan-comparison": {
+"'Enter at least 1 month for both loans.": "Введите не меньше 1 месяца для обоих кредитов.",
+"'EMI A: ₹": "EMI А: ₹",
+"' · EMI B: ₹": " · EMI Б: ₹",
+"' · Diff ₹": " · Разница ₹"
+},
+"loan-to-value-calculator": {
+"'Enter a property value above 0.": "Введите стоимость недвижимости больше 0.",
+"'%. Equity ~ ": "%. Собственная доля ~ "
+},
+"lottery-numbers": {
+"'Enter whole numbers of 1 or more": "Введите целые числа не меньше 1"
+},
+"lta-calculator": {
+"'Only two journeys can be claimed in a block.": "В одном блоке можно заявить только две поездки.",
+"'Exempt about ": "Не облагается около ",
+"' · taxable LTA ": " · облагаемая LTA ",
+"' — no journey claimed, exemption may be zero in practice.": " — поездки не заявлены, на практике льгота может быть нулевой."
+},
+"ltcg-tax-calculator": {
+"'Gain ₹": "Прибыль ₹",
+"' · Taxable ₹": " · Облагается налогом ₹",
+"' · Est. LTCG tax ₹": " · Примерный налог LTCG ₹"
+},
+"luhn-checker": {
+"'Enter at least 2 digits.": "Введите не меньше 2 цифр.",
+"'Luhn check passed.": "Проверка Луна пройдена.",
+"'Failed Luhn check. With the other digits unchanged, the last digit would need to be ": "Проверка Луна не пройдена. Если остальные цифры верны, последняя цифра должна быть "
+},
+"lumpsum-investment-calculator": {
+"'Future value ≈ ₹": "Будущая стоимость ≈ ₹",
+"' (not guaranteed).": " (без гарантии)."
+},
+"macro-calculator": {
+"'g</strong>Protein (": "г</strong>Белки (",
+"'g</strong>Carbs (": "г</strong>Углеводы (",
+"'g</strong>Fat (": "г</strong>Жиры ("
+},
+"marathon-pace-calculator": {
+"'Enter a finish time and distance.": "Введите время на финише и дистанцию.",
+"'Pace: ": "Темп: ",
+"' min/mile (": " мин/миля (",
+"' min/mi).": " мин/миля)."
+},
+"margin-calculator": {
+"'Enter a selling price.": "Введите цену продажи.",
+"'Margin ": "Маржа ",
+"'% · markup ": "% · наценка ",
+"'% · profit ": "% · прибыль "
+},
+"markup-calculator": {
+"'Sell at $": "Цена продажи $",
+"' · Profit $": " · Прибыль $",
+"' · Markup ": " · Наценка "
+},
+"mean-median-mode-calculator": {
+"'Enter numbers.": "Введите числа.",
+"'none": "нет",
+"'Mean ": "Среднее ",
+"' · median ": " · медиана ",
+"' · mode ": " · мода ",
+"' · range ": " · размах "
+},
+"median-calculator": {
+"'Enter numbers": "Введите числа",
+"'Median: ": "Медиана: "
+},
+"meeting-planner": {
+"'Pick a date and time.": "Выберите дату и время.",
+"'In ": "Время в "
+},
+"meme-generator": {
+"'Choose an image — or use this blank background": "Выберите изображение или используйте этот пустой фон",
+"'Please choose an image file.": "Выберите файл изображения.",
+"'Could not open this image.": "Не удалось открыть это изображение.",
+"'Saved ": "Сохранено: "
+},
+"meta-description-checker": {
+"'Title: <strong>": "Заголовок: <strong>",
+"'</strong> characters — ": "</strong> симв. — ",
+"'<span class=\"ok\">Good range (≈30–60)</span>": "<span class=\"ok\">Хорошая длина (≈30–60)</span>",
+"'<span class=\"error\">Aim for ~30–60 chars</span>": "<span class=\"error\">Нужно примерно 30–60 символов</span>",
+"'Description: <strong>": "Описание: <strong>",
+"'<span class=\"ok\">Good range (≈120–160)</span>": "<span class=\"ok\">Хорошая длина (≈120–160)</span>",
+"'<span class=\"error\">Aim for ~120–160 chars</span>": "<span class=\"error\">Нужно примерно 120–160 символов</span>"
+},
+"meta-keywords-from-text": {
+"'Paste more text to extract keywords.": "Вставьте больше текста, чтобы извлечь ключевые слова."
+},
+"meta-length-checker": {
+"'short": "коротко",
+"'long": "длинно",
+"'in range": "в норме",
+"'Title ": "Заголовок: ",
+"' characters (": " симв. (",
+"' for 50–60) · description ": ", цель 50–60) · описание: ",
+"' for 120–160)": ", цель 120–160)"
+},
+"metronome": {
+"'Grave": "Граве",
+"'Largo": "Ларго",
+"'Larghetto": "Ларгетто",
+"'Adagio": "Адажио",
+"'Andante": "Анданте",
+"'Moderato": "Модерато",
+"'Allegro": "Аллегро",
+"'Presto": "Престо",
+"'Prestissimo": "Престиссимо",
+"'Stop": "Стоп",
+"'Start": "Старт"
+},
+"mic-test": {
+"'Microphone ": "Микрофон ",
+"'silent": "тишина",
+"'Your microphone is working — we can hear you.": "Микрофон работает — вас слышно.",
+"'This browser cannot access microphones. Use a recent browser over HTTPS.": "Этот браузер не может получить доступ к микрофону. Откройте страницу по HTTPS в современном браузере.",
+"'Requesting microphone permission…": "Запрашиваем доступ к микрофону…",
+"'Listening… say something.": "Слушаем… скажите что-нибудь.",
+"'No sound detected yet. Check the microphone selected below, any mute switch, and your system input volume.": "Звука пока нет. Проверьте, какой микрофон выбран ниже, не выключен ли он кнопкой и какая громкость входа задана в системе.",
+"'Microphone permission was blocked. Click the icon in the address bar, allow the microphone, then try again.": "Доступ к микрофону заблокирован. Нажмите значок в адресной строке, разрешите микрофон и попробуйте снова.",
+"'No microphone was found. Plug one in or enable it in system settings.": "Микрофон не найден. Подключите его или включите в настройках системы.",
+"'The microphone is in use by another app. Close it and retry.": "Микрофон занят другим приложением. Закройте его и попробуйте снова.",
+"'Could not start the microphone: ": "Не удалось включить микрофон: ",
+"'Microphone stopped.": "Микрофон выключен.",
+"'Recording ready — press play to hear yourself.": "Запись готова — нажмите кнопку воспроизведения, чтобы услышать себя.",
+"'Recording 5 seconds…": "Идет запись, 5 секунд…"
+},
+"military-time-converter": {
+"' hrs)": " ч)"
+},
+"mime-type-lookup": {
+"'Enter a file name, extension, or MIME type.": "Введите имя файла, расширение или MIME-тип.",
+"' · common extension: .": " · обычное расширение: .",
+"'No common MIME on file for .": "Нет известного MIME-типа для ."
+},
+"mod-calculator": {
+"'B cannot be 0": "B не может быть равно 0"
+},
+"molarity-calculator": {
+"'Enter mass, molar mass and volume above zero.": "Введите массу, молярную массу и объем больше нуля.",
+"'Molarity = ": "Молярность = "
+},
+"mortgage-amortization-calculator": {
+"'Enter a principal and a term above 0.": "Введите сумму кредита и срок больше 0.",
+"' · First ": " · Первые ",
+"' mo: principal ": " мес.: основной долг ",
+"', interest ": ", проценты "
+},
+"mortgage-calculator": {
+"'Total ": "Итого ",
+"'/mo · P&I ": "/мес. · P&I ",
+"' · tax ": " · налог ",
+"' · insurance ": " · страховка ",
+"' · loan ": " · кредит "
+},
+"mortgage-payment-calculator": {
+"'Enter a loan amount and term.": "Введите сумму кредита и срок.",
+"'Monthly P&I: $": "Основной долг и проценты в месяц: $",
+"' (excludes tax, insurance, HOA).": " (без налога, страховки и HOA)."
+},
+"mouse-test": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"mpesa-fee-calculator": {
+"'Enter an amount greater than zero.": "Введите сумму больше нуля.",
+"'Agent deposits, till payments, and business tariffs differ. Always confirm the fee shown in M-Pesa before sending.": "Для пополнений у агента, платежей на кассу (till) и бизнес-тарифов комиссии другие. Перед отправкой всегда проверяйте комиссию в M-Pesa."
+},
+"mph-to-kph-converter": {
+"' mph = ": " миль/ч = ",
+"' km/h": " км/ч"
+},
+"mulch-calculator": {
+"'</strong>Cubic yards</div>": "</strong>Кубические ярды</div>",
+"'</strong>2 cu ft bags (approx)</div>": "</strong>Мешки по 2 куб. фута (примерно)</div>"
+},
+"mutual-fund-returns-calculator": {
+"'Future value ₹": "Будущая стоимость ₹",
+"' · Gain ₹": " · Прибыль ₹"
+},
+"net-worth-calculator": {
+"'Net worth $": "Чистый капитал $",
+"' · assets $": " · активы $",
+"' · liabilities $": " · обязательства $"
+},
+"netherlands-mortgage-calculator": {
+"'Enter a term in years.": "Введите срок в годах.",
+"'About €": "Около €",
+"'/month annuity mortgage on €": "/мес. по аннуитетной ипотеке на €"
+},
+"netmask-to-cidr": {
+"'Invalid mask": "Неверная маска",
+"'Not a valid netmask": "Это не маска подсети"
+},
+"nigeria-corporate-tax-calculator": {
+"'Enter taxable profit.": "Введите налогооблагаемую прибыль.",
+"'Small (0% CIT)": "Малая (0% CIT)",
+"'Standard": "Обычная",
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Минимальный эффективный налог для крупных групп и налоговая амортизация не учтены. Уточните в FIRS."
+},
+"nigeria-paye-calculator": {
+"'Enter a non-negative amount.": "Введите сумму от 0.",
+"'Bands are annual. Pension, rent relief and other deductions must be applied before this step. Minimum-wage exemptions may apply—confirm with your state tax authority.": "Ступени указаны за год. Пенсионные взносы, льготу на аренду и другие вычеты нужно учесть до этого расчета. Для минимальной зарплаты может действовать освобождение — уточните в налоговой службе вашего штата."
+},
+"nigeria-vat-calculator": {
+"'Enter a non-negative amount.": "Введите ноль или положительную сумму.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Операции с нулевой ставкой и без НДС не учтены. Уточните в налоговой службе."
+},
+"no-cost-emi-calculator": {
+"'Enter a positive price, tenure, and rate.": "Введите цену, срок и ставку больше нуля.",
+"'You pay ": "Вы платите ",
+"' of principal/price, plus <strong>": " основной суммы (цены), плюс <strong>",
+"'</strong> in GST and fees. Merchant discount that funds “no-cost” ≈ ": "</strong> на GST и комиссии. Скидка продавца, за счет которой рассрочка «беспроцентная», ≈ "
+},
+"no-tax-on-overtime-calculator": {
+"'Enter overtime hours, hourly rate and weeks as positive numbers.": "Введите сверхурочные часы, почасовую ставку и число недель положительными числами.",
+"'Enter the overtime amount as a positive number.": "Введите сумму сверхурочных положительным числом.",
+"'Enter your modified AGI as a positive number.": "Введите свой модифицированный AGI положительным числом.",
+"'Married couples must file jointly to claim the overtime deduction, so it is $0 on a separate return.": "Супруги должны подать совместную декларацию, чтобы получить вычет за сверхурочные, поэтому при раздельной декларации он равен $0.",
+"'Premium = one-third of time-and-a-half pay (": "Надбавка = одна треть полуторной оплаты (",
+"'Capped at ": "Действует предел ",
+"'MAGI phase-out removes ": "Из-за уровня MAGI вычет уменьшен на ",
+"'Taxable income falls from ": "Налогооблагаемый доход снижается с ",
+"' to ": " до ",
+"'; federal tax ": "; федеральный налог ",
+"'. Overtime required only by state law or a union contract does not count, and Social Security/Medicare still apply.": ". Сверхурочные, которых требует только закон штата или профсоюзный договор, не учитываются, а взносы Social Security/Medicare все равно платят."
+},
+"no-tax-on-tips-calculator": {
+"'Enter MAGI, tips and (if self-employed) net profit as positive numbers.": "Введите MAGI, чаевые и (для самозанятых) чистую прибыль положительными числами.",
+"'Married couples must file jointly to claim the tips deduction, so it is $0 on a separate return.": "Супруги должны подать совместную декларацию, чтобы получить вычет за чаевые, поэтому при раздельных декларациях он равен $0.",
+"'Tips earned in a specified service trade or business (or working for one) do not qualify — check the IRS instructions.": "Чаевые, полученные в бизнесе из особой категории услуг (или при работе на него), не подходят — проверьте инструкции IRS.",
+"'Taxable income falls from ": "Налогооблагаемый доход снижается с ",
+"' to ": " до ",
+"' (standard deduction ": " (стандартный вычет ",
+"'). Top bracket ": "). Верхняя ставка: ",
+"'%. Without the deduction federal income tax is ": "%. Без вычета федеральный подоходный налог составил бы ",
+"' Only $25,000 of tips can count.": " Учитывается не более $25,000 чаевых.",
+"' Social Security and Medicare (7.65% for employees) are still due on all tips.": " Взносы Social Security и Medicare (7.65% для наемных работников) по-прежнему платятся со всех чаевых."
+},
+"notice-period-calculator": {
+"'Pick a date and a notice length.": "Выберите дату и срок уведомления.",
+"'Last working day: ": "Последний рабочий день: ",
+"' calendar days from ": " календ. дн., считая с "
+},
+"nps-tier-1-calculator": {
+"'Old regime: extra self NPS under 80CCD(1B) (capped ₹50k) plus employer NPS under 80CCD(2) reduce taxable salary.": "Старый режим: ваш дополнительный взнос в NPS по 80CCD(1B) (не более ₹50k) и взнос работодателя по 80CCD(2) уменьшают налогооблагаемую зарплату.",
+"'New regime: only employer contribution up to 14% of salary (80CCD(2)) is deductible—not your 80CCD(1B) top-up.": "Новый режим: вычитается только взнос работодателя до 14% зарплаты (80CCD(2)), а ваш дополнительный взнос по 80CCD(1B) — нет.",
+"'<p class=\"ok\"><strong>Est. annual tax saved: ": "<p class=\"ok\"><strong>Экономия на налоге за год (оценка): ",
+"'<ul><li>Employer NPS modeled: ": "<ul><li>Взнос работодателя в NPS: ",
+"'/year</li><li>Self Tier 1 counted: ": "/год</li><li>Учтено ваших взносов Tier 1: ",
+"'</li><li>Marginal rate used (illustrative): ": "</li><li>Предельная ставка (для примера): ",
+"'% + 4% cess</li></ul>": "% + сбор (cess) 4%</li></ul>",
+"'/month)": "/мес.)"
+},
+"npv-calculator": {
+"' (project adds value at this rate)": " (проект выгоден при этой ставке)",
+"' (negative at this rate)": " (отрицательная при этой ставке)"
+},
+"nsc-calculator": {
+"'Enter an amount, a rate and the years.": "Введите сумму, ставку и число лет.",
+"'Maturity ": "Сумма к погашению ",
+"' · invested ": " · вложено ",
+"' · interest ": " · проценты "
+},
+"number-to-words": {
+"'Enter a number.": "Введите число.",
+"'Enter a number below 1,000 trillion.": "Введите число меньше 1,000 триллионов."
+},
+"ohms-law-calculator": {
+"'Cannot divide by zero.": "На ноль делить нельзя.",
+"' (all filled)": " (все поля заполнены)",
+"'Enter any two values; leave the third blank.": "Введите любые два значения, третье оставьте пустым.",
+"'Updated missing value using V = I × R.": "Недостающее значение рассчитано по формуле V = I × R."
+},
+"old-vs-new-tax-regime-calculator": {
+"'New regime is lower by ": "Налог по новому режиму меньше на ",
+"'Old regime is lower by ": "Налог по старому режиму меньше на ",
+"'Tax is about the same in both regimes.": "Налог в обоих режимах примерно одинаковый.",
+"'Old ": "Старый режим: облагаемый доход ",
+"' taxable → ": " → налог ",
+"' · New ": " · Новый режим: облагаемый доход "
+},
+"oman-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму не меньше 0.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Поставки с нулевой ставкой и без НДС не учитываются. Уточните в налоговом органе."
+},
+"one-rep-max-calculator": {
+"'Enter at least 1 rep.": "Введите хотя бы 1 повторение.",
+"'Estimated 1RM: ": "Примерный 1ПМ: ",
+"' (Epley). Use a spotter for true max tests.": " (формула Эпли). Проверяйте настоящий максимум только со страховкой."
+},
+"online-alarm-clock": {
+"' min": " мин",
+"'Alarm ": "Будильник ",
+"' on or off": ": включить или выключить",
+"'rings in ": "прозвенит через ",
+"'off": "выключен",
+"'ALARM!": "БУДИЛЬНИК!",
+"'Alarm — ": "Будильник — ",
+"'Your alarm is ringing": "Ваш будильник звонит",
+"'Pick an alarm time.": "Выберите время будильника.",
+"'Alarm set for ": "Будильник установлен на ",
+"' — rings in ": " — прозвенит через ",
+"'. Keep this tab open.": ". Не закрывайте эту вкладку.",
+"'Snoozed for 5 minutes.": "Отложено на 5 минут.",
+"'You have alarms set. Click anywhere on this page once so the alarm sound is allowed to play.": "У вас установлены будильники. Щелкните один раз в любом месте этой страницы, чтобы браузер разрешил звук будильника.",
+"' h ": " ч "
+},
+"online-notepad": {
+"'Storage is blocked—notes will not be saved.": "Хранилище заблокировано — заметки не сохранятся.",
+"' words · ": " сл. · ",
+"' characters": " симв.",
+"'Saved ": "Сохранено в ",
+"'Could not save (storage full or blocked).": "Не удалось сохранить (хранилище заполнено или заблокировано).",
+"'Saving…": "Сохранение…",
+"'Clear this note? This cannot be undone.": "Очистить эту заметку? Отменить это нельзя."
+},
+"overtime-calculator": {
+"'Gross pay: $": "Начислено до вычетов: $",
+"' (regular $": " (обычные часы $",
+"' + OT $": " + сверхурочные $",
+"'). Rules vary by region.": "). Правила зависят от региона."
+},
+"ovulation-calculator": {
+"'Enter a cycle length from 21 to 45 days.": "Введите длину цикла от 21 до 45 дней.",
+"'Estimated ovulation ~ ": "Примерная дата овуляции: ~ ",
+"'. Fertile window ~ ": ". Фертильное окно: ~ ",
+"' (cycle ": " (цикл ",
+"' days).": " дн.)."
+},
+"pag-ibig-contribution-calculator": {
+"'Enter compensation.": "Введите зарплату.",
+"'Voluntary higher contributions and MP2 are not modelled. Confirm with Pag-IBIG Fund / your payroll.": "Повышенные добровольные взносы и MP2 не учтены. Уточните в Pag-IBIG Fund или у своего расчетчика зарплаты."
+},
+"paint-calculator": {
+"'Enter a coverage above 0.": "Введите расход краски (площадь на галлон) больше 0.",
+"'About ": "Нужно примерно ",
+"' gallons needed (add 10% for waste on big jobs).": " галлона краски (для больших работ добавьте 10% на отходы)."
+},
+"palindrome-checker": {
+"'Enter some text": "Введите текст",
+"'Palindrome!": "Палиндром!",
+"'Not a palindrome": "Не палиндром"
+},
+"pan-card-validator": {
+"'Person": "Физическое лицо",
+"'Company": "Компания",
+"'HUF": "Неразделенная индуистская семья (HUF)",
+"'Firm": "Товарищество или LLP",
+"'Association of persons": "Объединение лиц",
+"'Trust": "Траст",
+"'Body of individuals": "Группа физических лиц",
+"'Local authority": "Местный орган власти",
+"'Artificial juridical person": "Искусственное юридическое лицо",
+"'Government": "Государственный орган",
+"'PAN must match AAAAA9999A (5 letters, 4 digits, 1 letter).": "PAN должен иметь вид AAAAA9999A (5 букв, 4 цифры, 1 буква).",
+"'Unknown type": "Неизвестный тип",
+"'Format OK · 4th letter suggests: ": "Формат верный · тип по 4-й букве: "
+},
+"pan-format": {
+"'Format looks valid.": "Формат выглядит правильным.",
+"'Invalid PAN format.": "Неверный формат PAN."
+},
+"paragraph-counter": {
+"'</strong>Paragraphs</div><div class=\"stat\"><strong>": "</strong>Абзацы</div><div class=\"stat\"><strong>",
+"'</strong>Words</div>": "</strong>Слова</div>"
+},
+"passphrase-generator": {
+"' words from a list of ": " слов(а) из списка, в котором всего слов: ",
+"' · about ": " · около ",
+"' bits of randomness": " бит случайности"
+},
+"passport-size-photo": {
+"'Could not open this image. Try a JPG or PNG.": "Не удалось открыть это изображение. Попробуйте JPG или PNG.",
+"'Drag the photo to position your face, and use Zoom to adjust its size.": "Перетащите фото, чтобы выровнять лицо, и измените размер ползунком «Увеличить».",
+"'Photo saved: ": "Фото сохранено: ",
+"' px at 300 dpi (": " px при 300 dpi (",
+"' mm).": " мм).",
+"' photos on a ": " фото на листе ",
+"'4 × 6 inch": "4 × 6 дюймов",
+"' sheet. Print at 100% / actual size, not “fit to page”.": ". Печатайте в масштабе 100% (реальный размер), а не «по размеру страницы»."
+},
+"password-strength": {
+"'Use 12+ characters": "Используйте не меньше 12 символов",
+"'Mix upper & lower case": "Сочетайте заглавные и строчные буквы",
+"'Add numbers": "Добавьте цифры",
+"'Add symbols": "Добавьте специальные символы",
+"'Weak": "Слабый",
+"'Fair": "Средний",
+"'Good": "Хороший",
+"'Strong": "Надежный",
+"'Very strong": "Очень надежный"
+},
+"pay-raise-calculator": {
+"'New salary ": "Новая зарплата ",
+"' · Increase ": " · Прибавка ",
+"' per year": " в год"
+},
+"payback-period": {
+"' years": " года",
+"'Enter positive inflow": "Введите положительный денежный приток"
+},
+"paycheck-calculator": {
+"'Enter a gross amount.": "Введите сумму до вычетов.",
+"'Net about ": "На руки примерно ",
+"' · federal ": " · федеральный налог ",
+"' · state ": " · налог штата "
+},
+"pdf-info-viewer": {
+"'Pages: ": "Страниц: ",
+"' · Size: ": " · Размер: ",
+"' KB · Title: ": " КБ · Название: ",
+"' · Author: ": " · Автор: ",
+"'Could not read this PDF. It may be damaged or encrypted.": "Не удалось прочитать этот PDF. Возможно, он поврежден или зашифрован."
+},
+"pdf-merge": {
+"'Merging…": "Объединяем…",
+"'Merged ": "Объединено файлов: ",
+"' file(s).": ".",
+"'Could not merge these files. Check your connection and try again.": "Не удалось объединить эти файлы. Проверьте подключение к интернету и попробуйте еще раз.",
+"'” is password-protected. Remove the password first, then try again.": "”: файл защищен паролем. Снимите пароль и попробуйте еще раз.",
+"'” could not be read. Check that it is a PDF and that it opens on your device.": "”: не удалось прочитать файл. Проверьте, что это PDF и что он открывается на вашем устройстве."
+},
+"pdf-page-counter": {
+"'Reading PDF…": "Чтение PDF…",
+"'This PDF has ": "Страниц в этом PDF: ",
+"' page": "",
+"'Could not read PDF.": "Не удалось прочитать PDF.",
+"'s": ""
+},
+"pdf-rotate": {
+"'Processing…": "Обработка…",
+"'Downloaded rotated PDF.": "Повернутый PDF скачан.",
+"'Could not rotate PDF.": "Не удалось повернуть PDF."
+},
+"pdf-to-jpg": {
+"' MB": " МБ",
+"' KB": " КБ",
+"'Invalid page range: ": "Неверный диапазон страниц: ",
+"'No pages in that range — this PDF has ": "В этом диапазоне нет страниц. Всего в PDF: ",
+"' page": " стр",
+"'Image encoding failed": "Не удалось создать изображение",
+"'Loading PDF engine…": "Загружаем модуль PDF…",
+"'Converting page ": "Преобразуем страницу ",
+"' of ": " из ",
+"'<a target=\"_blank\" rel=\"noopener\"><img alt=\"\" loading=\"lazy\" /></a><figcaption><span></span><a class=\"thumb-dl\">Download</a></figcaption>": "<a target=\"_blank\" rel=\"noopener\"><img alt=\"\" loading=\"lazy\" /></a><figcaption><span></span><a class=\"thumb-dl\">Скачать</a></figcaption>",
+"'Page ": "Страница ",
+"'Done! ": "Готово! ",
+"' image": " изобр.",
+"' ready": " можно скачать",
+"' (first 150 pages — use a page range for the rest)": " (первые 150 страниц; для остальных укажите диапазон страниц)",
+"'This PDF is password-protected. Remove the password first.": "Этот PDF защищен паролем. Сначала снимите пароль.",
+"'Could not read this PDF.": "Не удалось прочитать этот PDF.",
+"'Could not load the ZIP library.": "Не удалось загрузить библиотеку ZIP.",
+"'s": ""
+},
+"pdf-to-word": {
+"'Loading PDF…": "Загружаем PDF…",
+"'Reading page ": "Читаем страницу ",
+"' of ": " из ",
+"'(No extractable text in this PDF—it may be scanned images.)": "(В этом PDF нет текста, который можно извлечь: возможно, это сканы.)",
+"'Building Word file…": "Создаем файл Word…",
+"'Downloaded ": "Скачан файл ",
+"'.docx (": ".docx (",
+"' page(s)). Scanned PDFs need OCR elsewhere.": " стр.). Для сканов PDF нужна другая программа с распознаванием текста (OCR)."
+},
+"pem-certificate-viewer": {
+"'Subject: ": "Субъект: ",
+"'Issuer: ": "Издатель: ",
+"'Valid from: ": "Действует с: ",
+"'Valid to: ": "Действует до: ",
+"'Serial: ": "Серийный номер: ",
+"'Could not parse PEM: ": "Не удалось разобрать PEM: "
+},
+"percentage-calculator": {
+"'Enter both numbers": "Введите оба числа",
+"'The whole cannot be zero": "Целое не может быть равно нулю",
+"'Enter both values": "Введите оба значения",
+"'Old value cannot be zero": "Старое значение не может быть равно нулю",
+"'increase": "увеличение",
+"'decrease": "уменьшение",
+"'no change": "без изменений",
+"' · difference ": " · разница "
+},
+"percentage-change": {
+"'% change": "% (изменение)"
+},
+"percentage-change-calculator": {
+"'Old value cannot be 0.": "Старое значение не может быть равно 0.",
+"'Increase ": "Увеличение на ",
+"'Decrease ": "Уменьшение на "
+},
+"percentage-difference-calculator": {
+"'Enter two values with the same sign.": "Введите два значения с одинаковым знаком.",
+"'Enter non-zero values.": "Введите значения, отличные от нуля.",
+"'Difference ": "Разница ",
+"'% between ": "% между ",
+"' and ": " и "
+},
+"percentile-calculator": {
+"'The first number cannot be larger than the total.": "Первое число не может быть больше общего.",
+"' percentile · about ": " — ваш процентиль · выше вас примерно ",
+"' candidates scored above you": " чел."
+},
+"period-calculator": {
+"'Next period may start around ": "Следующие месячные могут начаться примерно в этот день: "
+},
+"pf-withdrawal-calculator": {
+"'Est. withdrawable ₹": "Можно снять примерно ₹",
+"' (confirm EPFO rules for your case)": " (уточните правила EPFO для вашего случая)"
+},
+"philhealth-contribution-calculator": {
+"'Enter basic salary.": "Введите базовый оклад.",
+"'Employee share ranges ₱250–₱2,500 at these floors/ceilings. Confirm PhilHealth circulars for your membership type.": "При этих нижней и верхней границах доля работника составляет от ₱250 до ₱2,500. Уточните правила для вашего типа участия в циркулярах PhilHealth."
+},
+"philippines-income-tax-calculator": {
+"'Enter annual taxable income.": "Введите годовой налогооблагаемый доход.",
+"'First ₱250,000 annual taxable income is taxed at 0%. Optional standard deduction and 8% freelancers tax are not modelled.": "Первые ₱250,000 годового налогооблагаемого дохода облагаются по ставке 0%. Необязательный стандартный вычет и налог 8% для фрилансеров не учтены."
+},
+"philippines-salary-calculator": {
+"'Enter monthly gross.": "Введите месячное валовое вознаграждение.",
+"'Taxable compensation ₱": "Налогооблагаемое вознаграждение ₱",
+"'. Employer shares and 13th-month year-end adjustments are separate.": ". Взносы работодателя и годовой перерасчет с 13-й зарплатой считаются отдельно."
+},
+"photo-collage-maker": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"photo-metadata-viewer": {
+"' MB": " МБ",
+"' KB": " КБ",
+"' mm": " мм"
+},
+"pincode-format": {
+"'Format OK (6 digits, not starting with 0).": "Формат верный (6 цифр, не начинается с 0).",
+"'Invalid PIN format.": "Неверный формат PIN-кода."
+},
+"pinterest-description-counter": {
+"'</strong>Chars</div><div class=\"stat\"><strong>": "</strong>Символы</div><div class=\"stat\"><strong>",
+"'</strong>Left of 800</div>": "</strong>Осталось из 800</div>"
+},
+"pmi-calculator": {
+"'Enter a home price.": "Введите цену дома.",
+"'No PMI expected · start LTV ": "PMI, скорее всего, не потребуется · начальный LTV ",
+"'% (80% or less)": "% (80% или меньше)",
+"'PMI about $": "PMI примерно $",
+"'/mo · start LTV ": "/мес. · начальный LTV ",
+"'% · rough cancel around month ": "% · отмена PMI примерно на месяце № "
+},
+"png-to-pdf": {
+"'Converting…": "Конвертация…",
+"'Downloaded ": "Скачан файл ",
+"'Could not convert.": "Не удалось конвертировать."
+},
+"pomodoro-timer": {
+"'Focus": "Концентрация",
+"'Break": "Перерыв"
+},
+"pool-volume-calculator": {
+"'About ": "Около ",
+"' US gallons (": " галл. США ("
+},
+"post-office-mis-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Minimum deposit is ₹1,000.": "Минимальный вклад — ₹1,000.",
+"'Deposits must be in multiples of ₹1,000.": "Сумма вклада должна быть кратна ₹1,000.",
+"'Maximum for a ": "Максимум для ",
+"' account is ": " счета: ",
+"'Enter the interest rate (for example 7.4).": "Введите процентную ставку (например, 7.4).",
+"'Enter whole months between 12 and 60.": "Введите целое число месяцев от 12 до 60.",
+"'An MIS account cannot be closed before 1 year from the date of deposit.": "Счет MIS нельзя закрыть раньше чем через 1 год с даты внесения вклада.",
+"'None": "Нет",
+"'At maturity after 5 years you get your ": "По окончании 5 лет вам вернут ",
+"' back after receiving ": ", а за весь срок вы получите ",
+"' as monthly interest.": " в виде ежемесячных процентов.",
+"'Closing after ": "При закрытии через ",
+"' months deducts ": " мес. удерживают ",
+"'% of the deposit (": "% вклада (",
+"'between 1 and 3 years": "срок от 1 до 3 лет",
+"'after 3 years but before 5": "срок от 3 до 5 лет",
+"' Interest is fully taxable at your slab rate; the post office does not deduct TDS on MIS interest, so declare it in your return.": " Проценты полностью облагаются налогом по ставке вашей ступени; почта не удерживает TDS с процентов по MIS, поэтому укажите их в декларации."
+},
+"ppf-calculator": {
+"' after ": " через ",
+"' years": " г."
+},
+"pregnancy-due-date-calculator": {
+"'This date is in the future. Enter the first day of your last period.": "Эта дата еще не наступила. Введите первый день последней менструации.",
+"'This date is more than 45 weeks ago. Check the year.": "С этой даты прошло больше 45 недель. Проверьте год.",
+"'Estimated due date: ": "Предполагаемая дата родов: ",
+"'About ": "Примерно ",
+"' weeks ": " нед. ",
+"' days since LMP (estimate).": " дн. с первого дня последней менструации (оценка)."
+},
+"pregnancy-week-calculator": {
+"'Choose a date that is not in the future.": "Выберите дату не позже сегодняшней.",
+"'About ": "Срок беременности: примерно ",
+"' weeks ": " нед. ",
+"' days pregnant (gestational age from LMP). Confirm with prenatal care.": " дн. (акушерский срок от первого дня последней менструации). Уточните срок у врача."
+},
+"pregnancy-weight-gain-calculator": {
+"'Enter height and weight above 0.": "Введите рост и вес больше 0.",
+"'12.5–18 kg": "12.5–18 кг",
+"'11.5–16 kg": "11.5–16 кг",
+"'7–11.5 kg": "7–11.5 кг",
+"'5–9 kg": "5–9 кг",
+"'BMI ": "ИМТ ",
+"' · Suggested total gain: ": " · Рекомендуемая прибавка за беременность: "
+},
+"present-value-calculator": {
+"'Present value: $": "Приведенная стоимость: $"
+},
+"prime-checker": {
+"'Enter a whole number.": "Введите целое число.",
+"'Enter a number up to 100,000,000,000,000.": "Введите число не больше 100,000,000,000,000.",
+"' is not prime. Primes start at 2.": " — не простое число. Простые числа начинаются с 2.",
+"' is prime.": " — простое число.",
+"' is not prime: ": " — не простое число: "
+},
+"prime-factorization": {
+"'Enter n ≥ 2": "Введите n ≥ 2",
+"'Enter a number up to 9007199254740991": "Введите число до 9007199254740991"
+},
+"pro-rata-calculator": {
+"'Days in period must be above 0.": "Число дней в периоде должно быть больше 0.",
+"'Pro-rata amount: $": "Пропорциональная сумма: $"
+},
+"professional-tax-calculator": {
+"'No professional tax at this salary.": "При такой зарплате профессиональный налог не платится.",
+"'Professional tax: ₹": "Профессиональный налог: ₹",
+"' a month": " в месяц",
+"' in February)": " в феврале)",
+"' a year.": " в год."
+},
+"profit-margin": {
+"'Profit ": "Прибыль ",
+"' · Margin ": " · Маржа ",
+"' · Markup ": " · Наценка "
+},
+"property-tax-calculator": {
+"'Est. annual property tax ₹": "Примерный налог на недвижимость в год ₹"
+},
+"protect-pdf": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"protein-intake-calculator": {
+"'About ": "Около ",
+"' g protein per day. Adjust with a dietitian if needed.": " г белка в день. При необходимости уточните норму у диетолога."
+},
+"qatar-gratuity-calculator": {
+"'Enter positive basic wage and service years.": "Введите положительные значения базовой зарплаты и стажа.",
+"'Statutory gratuity generally applies after one year of continuous service.": "Пособие по закону обычно полагается после одного года непрерывной работы.",
+"' days": " дн.",
+"'Three weeks is the legal floor; raise “weeks per year” if your contract grants more. Confirm with the Ministry of Labour.": "Три недели — это минимум по закону; увеличьте «Недель в году», если по договору положено больше. Уточните в Министерстве труда."
+},
+"qr-code-generator": {
+"'Loading QR library… retry in a moment.": "Загрузка библиотеки QR… Повторите через минуту."
+},
+"qr-code-scanner": {
+"'Could not load the QR decoder. Check your connection.": "Не удалось загрузить декодер QR-кодов. Проверьте подключение к интернету.",
+"'QR code found.": "QR-код найден.",
+"'Camera access is not available in this browser. Upload an image instead.": "В этом браузере нет доступа к камере. Загрузите изображение.",
+"'Requesting camera permission…": "Запрашиваем доступ к камере…",
+"'Point the camera at a QR code…": "Наведите камеру на QR-код…",
+"'Camera permission was blocked. Allow it from the address bar, or upload an image instead.": "Доступ к камере заблокирован. Разрешите его в адресной строке или загрузите изображение.",
+"'Could not start the camera. Upload an image instead.": "Не удалось включить камеру. Загрузите изображение.",
+"'Camera stopped.": "Камера остановлена.",
+"'Reading image…": "Читаем изображение…",
+"'No QR code found in this image. Try a sharper photo or crop closer to the code.": "На этом изображении нет QR-кода. Попробуйте более четкое фото или обрежьте его ближе к коду.",
+"'Could not read this image.": "Не удалось прочитать это изображение."
+},
+"quadratic-solver": {
+"'a must not be 0": "a не может быть равно 0",
+"'No real roots (D=": "Нет действительных корней (D=",
+"'Double root x=": "Двойной корень x="
+},
+"random-number": {
+"'No whole number in this range": "В этом диапазоне нет целых чисел"
+},
+"random-picker": {
+"'Add at least one line": "Добавьте хотя бы одну строку"
+},
+"rd-calculator": {
+"'Enter a deposit, a rate and a whole number of months (1 to 600).": "Введите взнос, ставку и целое число месяцев (от 1 до 600).",
+"'Maturity ≈ ₹": "Сумма в конце срока ≈ ₹",
+"' (deposited ₹": " (внесено ₹"
+},
+"reaction-time-test": {
+"'Wait for green…": "Ждите зеленого…",
+"'Do not click yet.": "Пока не нажимайте.",
+"'CLICK!": "ЖМИТЕ!",
+"'Too soon!": "Слишком рано!",
+"'Click to try again.": "Нажмите, чтобы попробовать еще раз.",
+"' ms": " мс",
+"'Click to keep going.": "Нажмите, чтобы продолжить.",
+"'Click to start a new round.": "Нажмите, чтобы начать новую серию.",
+"'Exceptional reflexes": "Исключительная реакция",
+"'Faster than most people": "Быстрее, чем у большинства",
+"'About average": "Примерно средний результат",
+"'A little slow—try again": "Немного медленно, попробуйте еще раз",
+"'Slow—check for input lag": "Медленно, проверьте задержку ввода",
+"'Average of 5: ": "Среднее из 5: ",
+"' ms · ": " мс · "
+},
+"reading-time": {
+"' words · about ": " сл. · примерно ",
+"' sec": " сек",
+"' min": " мин",
+"' at ": " при скорости ",
+"' wpm": " сл./мин"
+},
+"reddit-title-character-counter": {
+"'</strong>Characters</div><div class=\"stat\"><strong>": "</strong>Символы</div><div class=\"stat\"><strong>",
+"'</strong>Left of ~300</div>": "</strong>Осталось из ~300</div>"
+},
+"reduce-image-size-in-kb": {
+"' MB": " МБ",
+"' KB": " КБ",
+"'Please choose an image file (JPG, PNG or WebP).": "Выберите файл изображения (JPG, PNG или WebP).",
+"'Your browser can’t open this image format. Convert it to JPG first.": "Ваш браузер не может открыть изображение в этом формате. Сначала преобразуйте его в JPG.",
+"'Encoding failed": "Не удалось сохранить изображение",
+"'Enter a target size of at least 2 KB.": "Введите нужный размер не меньше 2 КБ.",
+"'Compressing…": "Сжатие…",
+"'Maximum size is 8000 × 8000 pixels.": "Максимальный размер — 8000 × 8000 пикселей.",
+"'Original": "Исходное",
+"'Your image is already ": "Размер вашего изображения уже ",
+"' — under ": " — меньше ",
+"' KB, so no compression is needed.": " КБ, поэтому сжимать не нужно.",
+"'Can’t reach ": "Не удается получить ",
+"' KB at ": " КБ при размере ",
+"' px. Increase the target size or reduce the pixel size.": " px. Увеличьте нужный размер файла или уменьшите размер в пикселях.",
+"' KB for this image. Try a larger target.": " КБ для этого изображения. Укажите размер побольше.",
+"'Done! ": "Готово! ",
+"' (resized to ": " (размер изменен до ",
+"' px to fit)": " px, чтобы уложиться)",
+"' Warning: file is under the ": " Внимание: файл меньше ",
+"' KB minimum some portals require — crop less or raise quality.": " КБ, а это минимум на некоторых порталах. Обрежьте меньше или повысьте качество.",
+"'Could not process this image.": "Не удалось обработать это изображение."
+},
+"refinance-calculator": {
+"'Enter a loan balance and years left.": "Введите остаток кредита и число оставшихся лет.",
+"'Old $": "Старый платеж $",
+"'/mo · new $": "/мес. · новый $",
+"'/mo · save $": "/мес. · экономия $",
+"'/mo · life-of-loan savings after $": "/мес. · экономия за весь срок с учетом затрат $",
+"' costs about $": " примерно $"
+},
+"refresh-rate-test": {
+"' Hz": " Гц",
+"'Your display is refreshing at about ": "Ваш экран обновляется с частотой около ",
+"'. Have a high-refresh monitor? Check your display settings, cable and that battery saver is off.": ". У вас монитор с высокой частотой? Проверьте настройки экрана и кабель и убедитесь, что режим экономии заряда выключен.",
+"' — nice and smooth.": " — изображение плавное.",
+"'Measuring… keep this tab in front and don’t move the window.": "Измеряем… держите эту вкладку открытой и не двигайте окно.",
+"'— Hz": "— Гц"
+},
+"regex-builder": {
+"'^ start": "^ начало",
+"'$ end": "$ конец",
+"'\\\\d+ digits": "\\\\d+ цифры",
+"'\\\\w+ word": "\\\\w+ слово",
+"'\\\\s+ space": "\\\\s+ пробел",
+"'.+ any": ".+ любые",
+"'.*? lazy": ".*? ленивый",
+"'( ) group": "( ) группа",
+"'(?: ) non-cap": "(?: ) без захвата",
+"'[ ] class": "[ ] класс",
+"'| or": "| или",
+"'Enter a pattern.": "Введите шаблон.",
+"' match(es)": " совп.",
+"' groups: ": " группы: "
+},
+"regex-tester": {
+"' match(es)": " совп.",
+"'(none)": "(нет)"
+},
+"remove-duplicate-lines": {
+"'Kept ": "Оставлено строк: ",
+"' of ": " из ",
+"' lines (": " (удалено: ",
+"' removed).": ")."
+},
+"rent-affordability": {
+"'Suggested max rent: ": "Рекомендуемая максимальная аренда: "
+},
+"rent-receipt-generator": {
+"'Enter tenant name.": "Введите имя арендатора.",
+"'Enter landlord name.": "Введите имя арендодателя.",
+"'Enter a valid rent amount.": "Введите правильную сумму аренды.",
+"'1 receipt ready to print.": "1 квитанция готова к печати.",
+"' receipts ready (one per month). Save as PDF from the print dialog.": " квит. готово (по одной на месяц). Сохраните их как PDF в окне печати."
+},
+"rent-vs-buy-calculator": {
+"'5y rent ~$": "Аренда за 5 лет ~$",
+"' · 5y buy cash out ~$": " · расходы на покупку за 5 лет ~$",
+"' (down + 60 payments, no equity/sale). Difference ~$": " (взнос + 60 платежей, без учета доли в жилье и продажи). Разница ~$"
+},
+"rental-yield-calculator": {
+"'Enter a property price.": "Введите цену недвижимости.",
+"'Gross rental yield: ": "Валовая доходность аренды: ",
+"'% (before expenses).": "% (до вычета расходов)."
+},
+"reorder-pdf-pages": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"resume-builder": {
+"'<label>Company</label><input data-k=\"company\" type=\"text\" value=\"": "<label>Компания</label><input data-k=\"company\" type=\"text\" value=\"",
+"'\" placeholder=\"Acme Pvt Ltd\" />": "\" placeholder=\"ООО «Пример»\" />",
+"'<label>Job title</label><input data-k=\"title\" type=\"text\" value=\"": "<label>Должность</label><input data-k=\"title\" type=\"text\" value=\"",
+"'\" placeholder=\"Senior Engineer\" />": "\" placeholder=\"Старший инженер\" />",
+"'<label>Dates</label><input data-k=\"dates\" type=\"text\" value=\"": "<label>Даты</label><input data-k=\"dates\" type=\"text\" value=\"",
+"'\" placeholder=\"Jan 2022 – Present\" />": "\" placeholder=\"янв. 2022 – настоящее время\" />",
+"'<label>Bullet points (one per line)</label><textarea data-k=\"bullets\" rows=\"3\" placeholder=\"Shipped X which improved Y by Z%\">": "<label>Пункты списка (по одному в строке)</label><textarea data-k=\"bullets\" rows=\"3\" placeholder=\"Внедрил X, что улучшило Y на Z%\">",
+"'<button type=\"button\" class=\"rs-link-btn\" data-remove>Remove role</button>": "<button type=\"button\" class=\"rs-link-btn\" data-remove>Удалить место работы</button>",
+"'Draft saved in this browser.": "Черновик сохранен в этом браузере.",
+"'Could not save draft (storage full or private mode).": "Не удалось сохранить черновик (хранилище заполнено или включен приватный режим).",
+"'Clear all fields and remove saved draft?": "Очистить все поля и удалить сохраненный черновик?",
+"'Draft cleared.": "Черновик удален.",
+"'Could not load ": "Не удалось загрузить ",
+"'. Check your connection and try again.": ". Проверьте подключение и попробуйте еще раз.",
+"'Preparing PDF…": "Готовим PDF…",
+"'PDF downloaded.": "PDF скачан."
+},
+"retirement-calculator": {
+"'</strong>Estimated balance</div><div class=\"stat\"><strong>": "</strong>Примерный баланс</div><div class=\"stat\"><strong>",
+"'</strong>Total contributed</div>": "</strong>Всего внесено</div>"
+},
+"reverse-gst-calculator": {
+"'Enter amount and rate.": "Введите сумму и ставку.",
+"'Taxable value ": "Облагаемая стоимость ",
+"' · total ": " · всего ",
+"' at ": " по ставке "
+},
+"reverse-percentage-calculator": {
+"'Percent cannot be 0.": "Процент не может быть равен 0.",
+"'Whole = ": "Целое = ",
+"' is ": " — это "
+},
+"reverse-sales-tax-calculator": {
+"'Pre-tax: $": "До налога: $",
+"' · Tax: $": " · Налог: $"
+},
+"reverse-vat-calculator": {
+"'Net ": "Без НДС ",
+"' € · VAT ": " € · НДС ",
+"' € · gross ": " € · с НДС "
+},
+"ring-size-calculator": {
+"'above Z": "больше Z",
+"'above 32": "больше 32",
+"'Typical finger circumference is 44–70 mm.": "Обычная окружность пальца — 44–70 мм.",
+"' · India ~": " · Индия ~",
+"' · diameter ~": " · диаметр ~",
+"' mm": " мм"
+},
+"rmd-calculator": {
+"'RMDs generally begin at age 73 for many accounts.": "Для многих счетов RMD обычно начинаются с 73 лет.",
+"'RMD about $": "RMD около $",
+"' this year (divisor ": " в этом году (делитель "
+},
+"roi-calculator": {
+"'Enter a cost above 0": "Введите затраты больше 0"
+},
+"roof-pitch-calculator": {
+"'Pitch ": "Уклон ",
+"'° · area factor ×": "° · коэффициент площади ×",
+"' vs flat footprint.": " к площади плоской проекции."
+},
+"roofing-calculator": {
+"' sq ft adjusted · ": " кв. фут. с учетом уклона · ",
+"' squares · ~": " кровельн. квадр. · ~",
+"' shingle bundles (3/square rule of thumb).": " пач. черепицы (примерно 3 на квадрат)."
+},
+"rotate-image": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"roth-ira-calculator": {
+"'About $": "Примерно $",
+"' · contributions $": " · взносы $",
+"' · growth $": " · рост $"
+},
+"rule-of-72": {
+"' years to double": " г. до удвоения",
+"'Enter positive rate": "Введите ставку больше 0"
+},
+"running-pace": {
+"'Enter a distance and a time above 0.": "Введите расстояние и время больше 0.",
+"' min/km · ": " мин/км · ",
+"' km/h": " км/ч"
+},
+"running-pace-calculator": {
+"'Enter a distance above 0.": "Введите расстояние больше 0.",
+"' min ": " мин ",
+"' sec per km (": " сек на км (",
+"' min/km)": " мин/км)"
+},
+"sac-code-validator": {
+"'SAC must be exactly 6 digits and start with 99, for example 998314.": "SAC должен состоять ровно из 6 цифр и начинаться с 99, например 998314.",
+"'Format OK · 6-digit SAC. Match description and GST rate to your invoice.": "Формат верный · 6-значный SAC. Сверьте описание и ставку GST со своим счетом."
+},
+"salary-breakup-calculator": {
+"'Optimized breakup may save about ": "Оптимизированная структура может сэкономить около ",
+"'/year vs flat split (old regime, before your 80D/extra 80C).": " в год по сравнению с простой (старый режим, без учета ваших 80D и дополнительных 80C).",
+"'Optimized and flat splits are close on tax—still compare in-hand and employer policy.": "Оптимизированная и простая структуры почти одинаковы по налогу. Сравните также сумму на руки и правила работодателя.",
+"'Basic": "Базовый оклад",
+"'HRA exempt (est.)": "Необлагаемая часть HRA (оценка)",
+"'Special / flexi allowance": "Специальная / гибкая надбавка",
+"'Exempt perks (meal + phone)": "Необлагаемые льготы (питание + телефон)",
+"'Employee PF (12% Basic)": "PF работника (12% от базового оклада)",
+"'Employer PF + Gratuity + NPS (in CTC)": "PF работодателя + Gratuity + NPS (в составе CTC)",
+"'<strong>Cash to you (before tax)</strong>": "<strong>Выплаты вам (до налога)</strong>",
+"'<strong>Old regime tax (with your 80D/80C):</strong> optimized ": "<strong>Налог по старому режиму (с вашими 80D/80C):</strong> оптимизированная ",
+"' vs flat ": " против простой ",
+"'<strong>Est. annual in-hand (old):</strong> ": "<strong>Примерная сумма на руки за год (старый режим):</strong> ",
+"' vs ": " против ",
+"'New regime taxes: ": "Налог по новому режиму: ",
+"' (no HRA/80C).": " (без HRA/80C).",
+"'Suggested Basic is about ": "Рекомендуемый базовый оклад — около ",
+"'% of CTC so employer PF, HRA, and ": "% от CTC, чтобы PF работодателя, HRA и ",
+"'employer NPS (80CCD(2)) ": "NPS работодателя (80CCD(2)) ",
+"'fit inside CTC. Share this table with HR as a starting point—actual breakup depends on company policy.": "укладывались в CTC. Покажите эту таблицу отделу кадров как отправную точку: фактическая структура зависит от правил компании.",
+"' With no rent, HRA tax benefit is limited; consider negotiating reimbursements or employer NPS instead.": " Если вы не платите аренду, налоговая выгода от HRA ограничена. Попробуйте договориться о компенсациях или NPS работодателя."
+},
+"salary-calculator": {
+"' / month in-hand after PF and new-regime tax": " в месяц на руки после PF и налога по новому режиму"
+},
+"salary-hike-calculator": {
+"'Enter a positive current salary.": "Введите текущую зарплату больше нуля.",
+"'Enter a hike % or an absolute raise.": "Введите процент повышения или абсолютную прибавку.",
+"'From ": "Было ",
+"'/year to ": " в год, станет ",
+"'/year (+": " в год (+",
+"'). Compare offers with the CTC to in-hand calculator.": "). Сравните предложения в калькуляторе «CTC в зарплату на руки»."
+},
+"salary-slip-generator": {
+"'Enter employee name.": "Введите имя сотрудника.",
+"' slip(s) ready.": " шт. — расчетные листки готовы."
+},
+"salary-to-hourly": {
+"' per hour": " в час"
+},
+"sample-size-calculator": {
+"'Enter the proportion and margin of error as decimals between 0 and 1.": "Введите долю и погрешность десятичными дробями от 0 до 1.",
+"'Minimum sample size ≈ ": "Минимальный размер выборки ≈ ",
+"' (simple random sample, no finite correction).": " (простая случайная выборка, без поправки на конечную совокупность)."
+},
+"saudi-end-of-service-calculator": {
+"'Enter wage and service years.": "Введите оклад и число лет службы.",
+"'100% (full)": "100% (полностью)",
+"'1/3 (2–5 years)": "1/3 (2–5 лет)",
+"'2/3 (5–10 years)": "2/3 (5–10 лет)",
+"'100% (10+ years)": "100% (10+ лет)",
+"'Wage should follow the Labor Law definition (often includes regular allowances). GOSI / HRSD rules and contract terms can change the settlement.": "Оклад нужно считать по определению Закона о труде (часто в него входят регулярные надбавки). Правила GOSI / HRSD и условия контракта могут изменить сумму."
+},
+"saudi-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму от 0.",
+"'Rate rose from 5% to 15% on 1 July 2020. Confirm e-invoicing (Fatoora) and registration rules with ZATCA.": "1 июля 2020 года ставка выросла с 5% до 15%. Правила электронных счетов (Fatoora) и регистрации уточните в ZATCA."
+},
+"savings-goal-calculator": {
+"'Save about $": "Откладывайте около $",
+"'/month to reach $": "/мес., чтобы накопить $"
+},
+"schema-markup-generator": {
+"'<div id=\"pairs\"><div class=\"job-block\"><label>Question</label><input type=\"text\" data-q placeholder=\"How does this tool work?\" /><label>Answer</label><textarea rows=\"2\" data-a></textarea></div></div><button type=\"button\" class=\"primary rs-secondary\" id=\"add\">+ Add FAQ</button>": "<div id=\"pairs\"><div class=\"job-block\"><label>Вопрос</label><input type=\"text\" data-q placeholder=\"How does this tool work?\" /><label>Ответ</label><textarea rows=\"2\" data-a></textarea></div></div><button type=\"button\" class=\"primary rs-secondary\" id=\"add\">+ Добавить вопрос</button>",
+"'<label for=\"name\">HowTo name</label><input id=\"name\" type=\"text\" value=\"Compress a photo to 50 KB\" /><label for=\"steps\">Steps (one per line)</label><textarea id=\"steps\" rows=\"4\" placeholder=\"Open the compressor\"></textarea>": "<label for=\"name\">Название HowTo</label><input id=\"name\" type=\"text\" value=\"Compress a photo to 50 KB\" /><label for=\"steps\">Шаги (по одному в строке)</label><textarea id=\"steps\" rows=\"4\" placeholder=\"Open the compressor\"></textarea>",
+"'<label for=\"name\">Name</label><input id=\"name\" type=\"text\" value=\"ToolHQ GST calculator\" /><label for=\"appCat\">applicationCategory</label><input id=\"appCat\" type=\"text\" value=\"UtilitiesApplication\" /><label for=\"offers\">Price (0 for free)</label><input id=\"offers\" type=\"number\" value=\"0\" /><label for=\"os\">operatingSystem</label><input id=\"os\" type=\"text\" value=\"Any\" />": "<label for=\"name\">Название</label><input id=\"name\" type=\"text\" value=\"ToolHQ GST calculator\" /><label for=\"appCat\">applicationCategory</label><input id=\"appCat\" type=\"text\" value=\"UtilitiesApplication\" /><label for=\"offers\">Цена (0, если бесплатно)</label><input id=\"offers\" type=\"number\" value=\"0\" /><label for=\"os\">operatingSystem</label><input id=\"os\" type=\"text\" value=\"Any\" />",
+"'<label for=\"headline\">Headline</label><input id=\"headline\" type=\"text\" /><label for=\"author\">Author</label><input id=\"author\" type=\"text\" /><label for=\"date\">datePublished (YYYY-MM-DD)</label><input id=\"date\" type=\"date\" />": "<label for=\"headline\">Заголовок</label><input id=\"headline\" type=\"text\" /><label for=\"author\">Автор</label><input id=\"author\" type=\"text\" /><label for=\"date\">datePublished (ГГГГ-ММ-ДД)</label><input id=\"date\" type=\"date\" />",
+"'<label>Question</label><input type=\"text\" data-q /><label>Answer</label><textarea rows=\"2\" data-a></textarea>": "<label>Вопрос</label><input type=\"text\" data-q /><label>Ответ</label><textarea rows=\"2\" data-a></textarea>",
+"'FAQPage needs at least one Question.": "Для FAQPage нужен хотя бы один вопрос (Question).",
+"'FAQ ": "FAQ, вопрос ",
+"' missing name or acceptedAnswer.text": " — не заполнено name или acceptedAnswer.text",
+"'HowTo needs name.": "Для HowTo нужно поле name.",
+"'HowTo should have at least two steps.": "В HowTo должно быть не меньше двух шагов.",
+"'SoftwareApplication needs name.": "Для SoftwareApplication нужно поле name.",
+"'Add applicationCategory (e.g. UtilitiesApplication).": "Добавьте applicationCategory (например, UtilitiesApplication).",
+"'Add offers with price and priceCurrency.": "Добавьте offers с полями price и priceCurrency.",
+"'Article needs headline.": "Для Article нужно поле headline.",
+"'Article needs author.": "Для Article нужно поле author.",
+"'Article needs datePublished.": "Для Article нужно поле datePublished.",
+"'Needs work: ": "Нужно исправить: ",
+"'Required fields look present. Test a live URL at search.google.com/test/rich-results": "Обязательные поля заполнены. Проверьте опубликованную страницу на search.google.com/test/rich-results"
+},
+"scientific-calculator": {
+"'Invalid number": "Неверное число",
+"'Unknown function": "Неизвестная функция",
+"'Unexpected ": "Неожиданный символ: ",
+"'Incomplete expression": "Выражение не закончено",
+"'Missing )": "Не хватает )",
+"'Math error": "Ошибка вычисления",
+"'Result too large": "Слишком большой результат",
+"'Error": "Ошибка"
+},
+"screen-ppi-calculator": {
+"'Enter positive width, height, and diagonal.": "Введите ширину, высоту и диагональ больше нуля.",
+"' on ": " при диагонали ",
+"'″ diagonal": "″"
+},
+"screen-recorder": {
+"'Screen recording isn’t supported on this device. Use Chrome, Edge or Firefox on a computer.": "Запись экрана не поддерживается на этом устройстве. Используйте Chrome, Edge или Firefox на компьютере.",
+"'Screen sharing was cancelled or blocked.": "Показ экрана отменен или заблокирован.",
+"'Could not start screen capture: ": "Не удалось начать запись экрана: ",
+"'Download video (.": "Скачать видео (.",
+"' MB)": " МБ)",
+"'Recording saved. Preview it above or download it.": "Запись сохранена. Посмотрите ее выше или скачайте.",
+"' (Microphone was unavailable.)": " (Микрофон был недоступен.)",
+"'Recording… press Stop here, or “Stop sharing” in your browser, to finish.": "Идет запись… Чтобы закончить, нажмите «Остановить запись» здесь или «Закрыть доступ» в браузере."
+},
+"screen-resolution": {
+"' physical": " физических",
+"' (flipped)": " (перевернутая)",
+"'landscape": "альбомная",
+"'portrait": "книжная",
+"'Screen: ": "Экран: ",
+"' CSS px (": " CSS px (",
+"' physical, ": " физических, ",
+"')\\nViewport: ": ")\\nОбласть просмотра: ",
+"'\\nDevice pixel ratio: ": "\\nСоотношение пикселей: ",
+"'\\nColour depth: ": "\\nГлубина цвета: ",
+"'-bit": " бит"
+},
+"scss-calculator": {
+"'Enter a deposit, a rate and the years.": "Введите сумму вклада, ставку и число лет.",
+"'Quarterly interest ": "Проценты за квартал: ",
+"' · interest over ": " · проценты за весь срок (лет: ",
+"' years ": "): ",
+"' · principal returned ": " · возврат вклада: "
+},
+"section-80c-calculator": {
+"'Claimable 80C ₹": "Вычет по 80C: ₹",
+"' · Remaining room ₹": " · Остаток лимита: ₹"
+},
+"self-employment-tax-calculator": {
+"'Enter net earnings and wage base.": "Введите чистый доход и базу зарплаты.",
+"'You may deduct half of SE tax when computing income tax. Additional Medicare Tax may apply at higher incomes—use a tax pro for filing.": "При расчете подоходного налога можно вычесть половину налога SE. При высоких доходах может добавиться Additional Medicare Tax — для подачи декларации обратитесь к налоговому специалисту."
+},
+"seller-net-proceeds-calculator": {
+"'Net proceeds about $": "Чистая выручка около $",
+"' · commission $": " · комиссия $",
+"' · payoff $": " · погашение ипотеки $"
+},
+"semester-gpa-calculator": {
+"'\" style=\"width:4rem\" placeholder=\"Credits\" /> <input class=\"gp\" type=\"number\" min=\"0\" max=\"4\" step=\"0.01\" value=\"": "\" style=\"width:4rem\" placeholder=\"Кредиты\" /> <input class=\"gp\" type=\"number\" min=\"0\" max=\"4\" step=\"0.01\" value=\"",
+"'\" style=\"width:4rem\" placeholder=\"Grade pts\" />": "\" style=\"width:4rem\" placeholder=\"Баллы\" />",
+"'Add at least one course with credits.": "Добавьте хотя бы один курс с кредитами.",
+"'Semester GPA ": "Средний балл за семестр ",
+"' total credits": " кред. всего"
+},
+"semver-compare": {
+"'use major.minor.patch": "используйте формат major.minor.patch",
+"'A is greater": "A больше",
+"'B is greater": "B больше",
+"'Versions are equal": "Версии равны"
+},
+"senior-deduction-calculator": {
+"'Enter your modified AGI as a positive number.": "Введите модифицированный AGI (MAGI) положительным числом.",
+"'Enter total itemized deductions as a positive number.": "Введите общую сумму постатейных вычетов положительным числом.",
+"'Married couples must file jointly to claim the $6,000 senior deduction, so it is $0 on a separate return (the regular 65+ add-on still applies).": "Чтобы получить вычет $6,000 для пожилых, супруги должны подать совместную декларацию, поэтому при раздельной подаче он равен $0 (обычная надбавка для людей от 65 лет сохраняется).",
+"'No one on the return is 65+ by December 31, 2026, so the senior deduction is $0.": "Никому из указанных в декларации не исполнится 65 лет к 31 декабря 2026 года, поэтому вычет для пожилых равен $0.",
+"' eligible ": " чел. ",
+"'person": "с правом на вычет",
+"'people": "с правом на вычет",
+"'Phase-out: 6% of ": "Уменьшение: 6% от ",
+"' over the threshold. ": " сверх порога. ",
+"'No phase-out at this MAGI. ": "При таком MAGI вычет не уменьшается. ",
+"'Taxable income falls from ": "Налогооблагаемый доход снижается с ",
+"' to ": " до ",
+"'; federal tax ": "; федеральный налог: "
+},
+"sentence-splitter": {
+"' sentence(s)": " предл."
+},
+"serp-snippet-preview": {
+"'Page title preview": "Пример заголовка страницы",
+"'Meta description preview — write a compelling summary for searchers.": "Пример метаописания — напишите понятное и интересное описание для тех, кто ищет.",
+"'Title ": "Заголовок: ",
+"' chars · Description ": " симв. · Описание: ",
+"' chars (typical targets ~30–60 title, ~120–160 description).": " симв. (обычно ~30–60 для заголовка, ~120–160 для описания)."
+},
+"sign-pdf": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"signature-maker": {
+"'Your Name": "Ваше имя",
+"'Draw your signature first.": "Сначала нарисуйте подпись.",
+"'Type your name first.": "Сначала введите имя.",
+"'Saved ": "Сохранено: ",
+"', transparent background": ", прозрачный фон"
+},
+"simple-interest": {
+"'Interest ": "Проценты ",
+"' · Total ": " · Всего "
+},
+"sip-calculator": {
+"'</strong>A · Invested</div><div class=\"stat\"><strong>": "</strong>A · Вложено</div><div class=\"stat\"><strong>",
+"'</strong>A · Est. maturity</div><div class=\"stat\"><strong>": "</strong>A · Итоговая сумма (оценка)</div><div class=\"stat\"><strong>",
+"'</strong>A · Est. gains</div>": "</strong>A · Прибыль (оценка)</div>",
+"'</strong>B · Invested</div><div class=\"stat\"><strong>": "</strong>Б · Вложено</div><div class=\"stat\"><strong>",
+"'</strong>B · Est. maturity</div><div class=\"stat\"><strong>": "</strong>Б · Итоговая сумма (оценка)</div><div class=\"stat\"><strong>",
+"'</strong>B − A maturity</div>": "</strong>Б − A, разница итоговых сумм</div>"
+},
+"sleep-calculator": {
+"'Enter a time.": "Введите время.",
+"'Try going to bed at:": "Попробуйте лечь спать в:",
+"'Try waking at:": "Попробуйте проснуться в:",
+"' cycles)</li>": " цикл.)</li>"
+},
+"social-security-calculator": {
+"'About $": "Около $",
+"'/mo ($": "/мес. ($",
+"'/year) at age ": " в год) в возрасте "
+},
+"solar-savings-calculator": {
+"'Est. annual savings ₹": "Примерная экономия в год: ₹"
+},
+"south-africa-paye-calculator": {
+"'Enter taxable income.": "Введите налогооблагаемый доход.",
+"'Does not model UIF (1%), medical scheme credits, or retirement fund deductions. Confirm on SARS eFiling.": "Не учитывает UIF (1%), медицинские налоговые кредиты и вычеты по пенсионным взносам. Проверьте в SARS eFiling."
+},
+"south-africa-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму от 0.",
+"'Zero-rated and exempt supplies are not modelled. Confirm with your tax authority.": "Поставки с нулевой ставкой и освобожденные от налога не учтены. Уточните в вашей налоговой службе."
+},
+"spain-income-tax-calculator": {
+"'IRPF about €": "IRPF около €",
+"' · net ≈ €": " · на руки ≈ €"
+},
+"speaker-test": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"speaking-time-calculator": {
+"'Enter a speaking speed above 0.": "Введите скорость речи больше 0.",
+"'About ": "Около ",
+"' min ": " мин ",
+"' sec at ": " сек при скорости ",
+"' WPM.": " слов/мин."
+},
+"speech-to-text": {
+"'Speech recognition isn’t supported in this browser. Use Google Chrome or Microsoft Edge (desktop or Android), or Safari on iPhone.": "Этот браузер не поддерживает распознавание речи. Используйте Google Chrome или Microsoft Edge (на компьютере или Android) либо Safari на iPhone.",
+"'Microphone access was blocked. Allow it from the address bar and try again.": "Доступ к микрофону заблокирован. Разрешите его в адресной строке и попробуйте снова.",
+"'The speech service is unavailable — check your internet connection.": "Служба распознавания речи недоступна — проверьте подключение к интернету.",
+"'No microphone found.": "Микрофон не найден.",
+"'Listening… no speech detected yet.": "Слушаем… речи пока не слышно.",
+"'Listening… speak now.": "Слушаем… говорите.",
+"'Could not start listening: ": "Не удалось начать запись речи: ",
+"'Stopped. Edit the text, then copy or download it.": "Остановлено. Исправьте текст, затем скопируйте или скачайте его.",
+"'Nothing to copy yet.": "Пока нечего копировать.",
+"'Nothing to download yet.": "Пока нечего скачивать."
+},
+"speed-distance-time-calculator": {
+"'Leave exactly one field empty to solve.": "Оставьте пустым ровно одно поле, которое нужно найти.",
+"'Distance = ": "Расстояние = ",
+"' miles": " миль",
+"'Speed = ": "Скорость = ",
+"' mph": " миль/ч",
+"'Time = ": "Время = ",
+"' hours (": " ч (",
+"' min)": " мин)"
+},
+"spin-the-wheel": {
+"' entries": " зап.",
+"'Add at least two entries (one per line).": "Добавьте минимум две записи (по одной в строке).",
+"'Add at least two entries to spin.": "Чтобы крутить колесо, добавьте минимум две записи.",
+"'Spinning…": "Крутится…",
+"'Winner: ": "Победитель: "
+},
+"split-bill": {
+"'Each pays ₹": "С каждого ₹",
+"' (total with tip ₹": " (всего с чаевыми ₹"
+},
+"split-pdf": {
+"'Saved pages ": "Сохранены страницы ",
+"' of ": " из ",
+"'This PDF is password-protected. Remove the password first.": "Этот PDF защищен паролем. Сначала снимите пароль.",
+"'Could not split this PDF.": "Не удалось разделить этот PDF."
+},
+"square-footage-calculator": {
+"'</strong>Square feet</div>": "</strong>Квадратные футы</div>",
+"'</strong>Square meters</div>": "</strong>Квадратные метры</div>"
+},
+"square-root-calculator": {
+"'Enter a non-negative number for real square root.": "Введите число от 0, чтобы получить действительный квадратный корень."
+},
+"sss-contribution-calculator": {
+"'Enter salary.": "Введите зарплату.",
+"'The employer amount includes ₱10 or ₱30 for Employees\\' Compensation. Self-employed and voluntary members pay both shares.": "В сумму работодателя входят ₱10 или ₱30 на Employees\\' Compensation. Самозанятые и добровольные участники платят обе доли."
+},
+"stair-calculator": {
+"'Enter a total rise and riser height.": "Введите общий подъем и высоту подступенка.",
+"' risers · actual riser height ": " подступ. · фактическая высота подступенка ",
+"' in · ": " дюйм. · ",
+"' treads (typical).": " прост. (обычно)."
+},
+"stamp-duty-calculator": {
+"'Est. stamp duty ₹": "Примерный гербовый сбор: ₹"
+},
+"standard-deviation": {
+"'Need 2+ numbers": "Нужно не меньше 2 чисел",
+"'Mean ": "Среднее ",
+"' · SD ": " · Станд. откл. ",
+"' · Variance ": " · Дисперсия "
+},
+"standard-deviation-calculator": {
+"'Enter at least 2 numbers.": "Введите не меньше 2 чисел.",
+"'Sample SD ": "Выборочное стандартное отклонение ",
+"' · variance ": " · дисперсия ",
+"' · mean ": " · среднее "
+},
+"stcg-tax-calculator": {
+"'Gain ₹": "Прибыль ₹",
+"' · Est. tax ₹": " · Примерный налог ₹",
+"' (20% illustration)": " (пример по ставке 20%)"
+},
+"step-up-sip-calculator": {
+"'Invested ": "Вложено ",
+"' · Est. maturity ": " · Итоговая сумма (оценка) ",
+"' (illustration only)": " (только пример)"
+},
+"steps-to-calories-calculator": {
+"' kcal (rough estimate for flat walking)": " ккал (грубая оценка для ходьбы по ровной местности)"
+},
+"stock-average-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Buy ": "Покупка ",
+"' — quantity": " — количество",
+"' — price per share": " — цена за акцию",
+"'Shares to buy": "Сколько докупить",
+"'Money needed": "Нужная сумма",
+"'New total shares": "Всего акций после покупки",
+"'New average price": "Новая средняя цена",
+"'Total shares": "Всего акций",
+"'Total invested": "Всего вложено",
+"'Average price": "Средняя цена",
+"'Profit / loss": "Прибыль / убыток",
+"'Enter shares held, current average, buy price and target average (all above zero).": "Введите количество акций, текущую среднюю, цену покупки и целевую среднюю (все больше нуля).",
+"'Buying at your current average does not change it — pick a lower or higher buy price.": "Покупка по вашей текущей средней цене ее не изменит — укажите цену ниже или выше.",
+"'The target average must lie strictly between the new buy price (": "Целевая средняя должна быть строго между новой ценой покупки (",
+"') and your current average (": ") и вашей текущей средней (",
+"'). Any other target cannot be reached by buying at ": "). Другой цели нельзя достичь, покупая по ",
+"'Exact quantity = ": "Точное количество = ",
+"', rounded up to ": ", с округлением вверх до целых акций: ",
+"' whole shares. Brokerage, STT and other charges are not included.": ". Брокерская комиссия, STT и другие сборы не учтены.",
+"'Each purchase needs a quantity above zero and a price (or leave both blank).": "Для каждой покупки укажите количество больше нуля и цену (или оставьте оба поля пустыми).",
+"'Enter at least one purchase.": "Введите хотя бы одну покупку.",
+"'Average = total invested ÷ total shares = ": "Средняя = всего вложено ÷ всего акций = ",
+"'. At ": ". При цене ",
+"' your holding is worth ": " ваши акции стоят ",
+"'. Break-even price is your average, ": ". Цена безубыточности равна вашей средней: ",
+"', before brokerage and taxes.": " без учета брокерской комиссии и налогов.",
+"'Add market price": "Укажите цену",
+"'. Enter the current market price to see unrealised profit or loss.": ". Введите текущую рыночную цену, чтобы увидеть нереализованную прибыль или убыток."
+},
+"stopwatch": {
+"'Pause": "Пауза",
+"'Start": "Старт"
+},
+"student-loan-calculator": {
+"'Enter balance and years.": "Введите остаток и срок в годах.",
+"'Payment $": "Платеж $",
+"'/mo · total paid $": "/мес. · всего выплачено $",
+"' · interest $": " · проценты $"
+},
+"student-loan-refinance-calculator": {
+"'Old $": "Старый платеж $",
+"'/mo · new $": "/мес. · новый $",
+"'/mo · save $": "/мес. · экономия $",
+"' over ": " · осталось лет: ",
+"' years": ""
+},
+"subnet-calculator": {
+"'Enter a valid IPv4 address and prefix (0–32).": "Введите правильный адрес IPv4 и префикс (0–32).",
+"'Network ": "Сеть ",
+"' · broadcast ": " · широковещательный адрес ",
+"' · usable hosts ~": " · доступных хостов ~",
+"' · range ": " · диапазон "
+},
+"sukanya-samriddhi-calculator": {
+"'Yearly deposit must be between ₹250 and ₹1,50,000.": "Годовой взнос должен быть от ₹250 до ₹1,50,000.",
+"'Enter an interest rate between 0 and 15%.": "Введите процентную ставку от 0 до 15%.",
+"'The account can be opened for a girl aged 0 to 10 years.": "Счет можно открыть для девочки в возрасте от 0 до 10 лет.",
+"'Deposit ": "Вносите ",
+"' a year for 15 years. The account matures after 21 years, when your daughter is about ": " в год в течение 15 лет. Срок счета заканчивается через 21 год. Возраст дочери к этому времени: около ",
+"'<table><thead><tr><th>Year</th><th>Calendar year</th><th>Girl’s age</th><th>Deposit</th><th>Interest</th><th>Balance</th></tr></thead><tbody>": "<table><thead><tr><th>Год</th><th>Календарный год</th><th>Возраст девочки</th><th>Взнос</th><th>Проценты</th><th>Баланс</th></tr></thead><tbody>"
+},
+"summariser": {
+"' words · ": " сл. · ",
+"' characters": " симв.",
+"'Paste some text first.": "Сначала вставьте текст.",
+"'Summarizer API not found. Use desktop Chrome 138+ and enable chrome://flags/#summarizer-api-for-gemini-nano if needed.": "Summarizer API не найден. Используйте Chrome 138+ на компьютере и при необходимости включите chrome://flags/#summarizer-api-for-gemini-nano.",
+"'Summarising…": "Составляем краткое изложение…",
+"'Preparing on-device model…": "Готовим модель на устройстве…",
+"'Done. Review the summary—AI can miss nuance.": "Готово. Проверьте изложение: ИИ может упустить детали.",
+"'Summary copied to clipboard.": "Краткое изложение скопировано в буфер обмена."
+},
+"svg-to-png-converter": {
+"'The PNG is too large for this browser. Lower the scale.": "PNG слишком большой для этого браузера. Уменьшите масштаб.",
+"'Saved PNG at ": "PNG сохранен, размер ",
+"'Could not render SVG (external refs may fail).": "Не удалось отобразить SVG (внешние ссылки могут не работать)."
+},
+"swp-calculator": {
+"'Withdrawal may exceed growth indefinitely (check inputs).": "Рост может покрывать выплаты неограниченно долго (проверьте введенные данные).",
+"'Corpus may last ~": "Капитала может хватить на ~",
+"' months (": " мес. (",
+"' years). Not investment advice.": " г.). Не является инвестиционной рекомендацией."
+},
+"syllable-counter": {
+"' syllables in ": " — всего слогов, слов: ",
+"' words (English estimate).": " (оценка для английского текста)."
+},
+"tdee-calculator": {
+"'Enter age, weight and height above 0.": "Введите возраст, вес и рост больше 0.",
+"'</strong>BMR kcal/day</div>": "</strong>BMR, ккал/день</div>",
+"'</strong>TDEE kcal/day</div>": "</strong>TDEE, ккал/день</div>"
+},
+"tds-calculator": {
+"'Enter non-negative payment and rate.": "Введите сумму платежа и ставку: ноль или больше.",
+"'Does not check annual thresholds or Form 15G/15H. Deposit TDS per portal timelines.": "Годовые пороги и формы 15G/15H не учитываются. Перечисляйте TDS в сроки, указанные на портале."
+},
+"team-generator": {
+"'Need at least two names, and fewer teams than names.": "Нужно не меньше двух имен, а команд должно быть не больше, чем имен.",
+"'Team ": "Команда "
+},
+"telegram-link": {
+"'Enter a username first": "Сначала введите имя пользователя"
+},
+"term-insurance-calculator": {
+"' crore": " крор",
+"' lakh": " лакх",
+"'Enter an age between 18 and 65.": "Введите возраст от 18 до 65 лет.",
+"'Retirement age must be above your current age (and at most 75).": "Возраст выхода на пенсию должен быть больше текущего (и не больше 75).",
+"'Enter your annual income.": "Введите ваш годовой доход.",
+"'Enter a percentage between 0 and 100.": "Введите процент от 0 до 100.",
+"'Enter the family’s annual expenses.": "Введите годовые расходы семьи.",
+"'Growth and discount rates must be between 0% and 20%.": "Ставки роста и дисконтирования должны быть от 0% до 20%.",
+"'Loans, goals, cover and savings cannot be negative.": "Кредиты, цели, страховка и сбережения не могут быть отрицательными.",
+"'No gap": "Нехватки нет",
+"'None needed": "Не требуется",
+"'Your family relies on about ": "Ваша семья рассчитывает примерно на ",
+"' a year from you for ": " в год от вас. Лет до выхода на пенсию: ",
+"' more working years. Recommended cover is rounded up to the next ₹25 lakh": ". Рекомендуемая страховая сумма округлена вверх до следующих ₹25 лакхов",
+"' — choose a policy term that runs at least to age ": " — выберите срок полиса как минимум до возраста ",
+"'; your current cover and savings already meet the estimated need. Review it after a new loan, marriage or child.": "; ваша страховка и сбережения уже покрывают расчетную потребность. Пересчитайте после нового кредита, свадьбы или рождения ребенка."
+},
+"test-grade-calculator": {
+"'Final weight should be between 1 and 100.": "Вес итогового экзамена должен быть от 1 до 100.",
+"'You need ": "Вам нужно набрать ",
+"'% on the final for a ": "% на итоговом экзамене, чтобы получить ",
+"'% course grade.": "% за курс.",
+"'You would need ": "Вам понадобилось бы ",
+"'% on the final, which is above 100% — the target may not be reachable.": "% на итоговом экзамене, а это больше 100% — цель может быть недостижима.",
+"'You already reach ": "Вы уже набираете ",
+"'% without improving the final (need ": "% при любом результате итогового экзамена (нужно "
+},
+"text-diff": {
+"'(identical)": "(тексты совпадают)"
+},
+"text-repeater": {
+"'Type some text to repeat.": "Введите текст, который нужно повторить.",
+"'Enter how many times (1 or more).": "Введите число повторов (1 или больше).",
+"' repetitions · ": " повт. · ",
+"' characters": " симв.",
+"' (limited to keep your browser fast)": " (ограничено, чтобы браузер не тормозил)"
+},
+"text-rewriter": {
+"'Rewriter API not found. Enable chrome://flags/#rewriter-api in Chrome.": "Rewriter API не найден. Включите chrome://flags/#rewriter-api в Chrome.",
+"'Rewriting…": "Переписываем…",
+"'Done.": "Готово."
+},
+"text-summarizer": {
+"'Summarizer API not found. Use Chrome 138+ desktop.": "Summarizer API не найден. Нужен Chrome 138+ на компьютере.",
+"'Summarizing…": "Составляем краткое содержание…",
+"'Done.": "Готово."
+},
+"text-to-binary": {
+"'Invalid binary": "Неверный двоичный код"
+},
+"text-to-speech": {
+"'Your browser does not support text to speech. Try Chrome, Edge or Safari.": "Ваш браузер не поддерживает преобразование текста в речь. Попробуйте Chrome, Edge или Safari.",
+"'<option value=\"\">Default voice</option>": "<option value=\"\">Голос по умолчанию</option>",
+"'Type or paste some text first.": "Сначала введите или вставьте текст.",
+"'Speaking…": "Идет чтение…",
+"'Pause": "Пауза",
+"'Finished.": "Готово.",
+"'Speech error: ": "Ошибка речи: ",
+"'. Try another voice.": ". Попробуйте другой голос.",
+"'Resume": "Продолжить",
+"'Paused.": "Пауза.",
+"'Stopped.": "Остановлено."
+},
+"tiktok-caption-counter": {
+"'</strong>Characters</div><div class=\"stat\"><strong>": "</strong>Символов</div><div class=\"stat\"><strong>",
+"'</strong>Left (2,200 guide)</div>": "</strong>Осталось (ориентир 2,200)</div>"
+},
+"tile-calculator": {
+"'Enter room and tile sizes above 0.": "Введите размеры комнаты и плитки больше 0.",
+"'Order about ": "Закажите примерно ",
+"' tiles (includes waste).": " шт. плитки (с запасом на отходы)."
+},
+"time-card-calculator": {
+"'Check the times and break length.": "Проверьте время и длительность перерыва.",
+"' min (": " мин (",
+"' hours)": " ч)",
+"' h ": " ч "
+},
+"time-difference": {
+"'Enter a start and end time.": "Введите время начала и конца.",
+"' min": " мин",
+"' h ": " ч "
+},
+"time-duration-calculator": {
+"'Enter both dates and times.": "Введите обе даты и время.",
+"' days, ": " дн., ",
+"' hours, ": " ч, ",
+"' minutes": " мин"
+},
+"time-zone-converter": {
+"'Popular": "Популярные",
+"'All time zones": "Все часовые пояса",
+"'Pick a date and time.": "Выберите дату и время.",
+"'<li class=\"tz-empty\">Add a time zone above to compare.</li>": "<li class=\"tz-empty\">Добавьте часовой пояс выше, чтобы сравнить.</li>",
+"'same time": "то же время",
+"' h": " ч"
+},
+"tip-calculator": {
+"'Total ₹": "Итого ₹",
+"' per person": " с человека"
+},
+"tone-generator": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"touch-screen-test": {
+"' MB": " МБ",
+"' KB": " КБ"
+},
+"twitter-character-counter": {
+"'</strong>Left of 280</div>": "</strong>Осталось из 280</div>",
+"'Fits": "Помещается",
+"'Too long": "Слишком длинно"
+},
+"uae-corporate-tax-calculator": {
+"'Enter taxable income and threshold.": "Введите налогооблагаемый доход и порог.",
+"'Does not model qualifying free-zone income, participation exemption, or transfer pricing. Not Ministry of Finance advice.": "Не учитывает льготный доход свободных зон, освобождение доходов от участия и трансфертное ценообразование. Это не консультация Министерства финансов."
+},
+"uae-gratuity-calculator": {
+"'Enter positive basic wage and service years.": "Введите положительный базовый оклад и число лет службы.",
+"'Gratuity typically accrues after one year of continuous service.": "Право на пособие обычно появляется после одного года непрерывной службы.",
+"' days": " дн.",
+"'Result capped at two years’ basic wage. Unpaid absences and free-zone rules may differ—confirm your settlement.": "Сумма ограничена базовым окладом за два года. Неоплачиваемые отпуска и правила свободных зон могут изменить расчет — уточните свою сумму.",
+"'Unlimited-contract resignation under the 2021 law generally does not reduce this award; confirm your case with MOHRE.": "При увольнении по собственному желанию с бессрочного контракта закон 2021 года обычно не уменьшает это пособие; уточните свой случай в MOHRE."
+},
+"uae-salary-calculator": {
+"'Gratuity usually uses basic only. Free-zone benefits, school fees, and end-of-service are separate.": "Выходное пособие (gratuity) обычно считают только от базового оклада. Льготы свободных зон, оплата школы и выплаты при увольнении считаются отдельно."
+},
+"uae-vat-calculator": {
+"'Enter a non-negative amount.": "Введите сумму не меньше нуля.",
+"'Mandatory registration threshold is commonly AED 375,000 taxable supplies in 12 months (confirm FTA). Tax invoices must show TRN and VAT.": "Обязательная регистрация обычно требуется при облагаемом обороте от AED 375,000 за 12 месяцев (уточните в FTA). В налоговых счетах должны быть указаны TRN и НДС."
+},
+"uif-calculator": {
+"'Enter pay and a positive ceiling.": "Введите зарплату и положительный предел.",
+"'Ceiling updates periodically—edit the field when SARS publishes a new amount. Some earners are excluded from UIF.": "Предел время от времени меняется — исправьте поле, когда SARS опубликует новую сумму. Некоторые работники не участвуют в UIF."
+},
+"uk-income-tax-calculator": {
+"'Income tax £": "Подоходный налог £",
+"' · allowance £": " · необлагаемая сумма £",
+"' · after tax £": " · после налога £",
+"' (excl. NI)": " (без учета NI)"
+},
+"uk-mortgage-calculator": {
+"'Enter a term in years.": "Введите срок в годах.",
+"'About £": "Примерно £",
+"'/month · total interest £": "/мес. · всего процентов £",
+"' · payments ": " · платежей: "
+},
+"uk-national-insurance-calculator": {
+"'Employee NI about £": "Взносы работника NI: около £",
+"'/year · £": " в год · £",
+"'/month on £": " в месяц при доходе £",
+"'. Your employer pays about £": ". Работодатель платит сверху около £",
+"'/year on top (15% above £5,000).": " в год (15% с суммы выше £5,000)."
+},
+"uk-stamp-duty-calculator": {
+"' First-time buyer relief does not apply to an additional property.": " Льгота для покупателя первого жилья не действует на дополнительную недвижимость.",
+"' First-time buyer relief does not apply above £500,000, so standard rates are used.": " Льгота для покупателя первого жилья не действует при цене выше £500,000, поэтому применены обычные ставки.",
+"'Stamp duty: ": "Гербовый сбор: ",
+"'% of the price) on ": "% от цены) при цене ",
+"'above": "без предела"
+},
+"uk-take-home-pay-calculator": {
+"'Take home £": "На руки £",
+"'/year · £": " в год · £",
+"'/month · tax £": " в месяц · налог £"
+},
+"uk-to-us-shoe-size": {
+"'Enter a UK size between 2 and 15.": "Введите размер Великобритании от 2 до 15.",
+"'US men ~": "США, мужской ~",
+"' · US women ~": " · США, женский ~"
+},
+"unit-converter": {
+"'miles": "миль",
+"'km": "км",
+"'lb": "фунт.",
+"'kg": "кг"
+},
+"unit-price-calculator": {
+"'Enter quantities greater than zero.": "Введите количество больше нуля.",
+"'/unit · B $": "/ед. · B $",
+"'/unit · same price per unit": "/ед. · цена за единицу одинаковая",
+"'/unit · option ": "/ед. · вариант ",
+"' is cheaper by about ": " дешевле примерно на ",
+"'% per unit": "% за единицу"
+},
+"unix-timestamp-converter": {
+"'Enter a valid number (seconds or milliseconds).": "Введите правильное число (секунды или миллисекунды).",
+"'Local: ": "Местное время: ",
+"' · ms: ": " · мс: ",
+"'Pick a date and time.": "Выберите дату и время.",
+"'Seconds: ": "Секунды: ",
+"' · milliseconds: ": " · миллисекунды: "
+},
+"upi-id-format": {
+"'Format looks valid.": "Формат верный.",
+"'Invalid UPI format (expected user@psp).": "Неверный формат UPI (нужен user@psp)."
+},
+"upi-payment-link-generator": {
+"'Enter payee UPI ID (VPA).": "Введите UPI ID получателя (VPA).",
+"'QR library still loading — tap Generate again.": "Библиотека QR еще загружается. Нажмите «Создать QR и ссылку» еще раз."
+},
+"url-encoder": {
+"'Invalid encoding": "Неверная кодировка"
+},
+"url-parser": {
+"'(none)": "(нет)",
+"'Protocol: ": "Протокол: ",
+"'\\nHost: ": "\\nХост: ",
+"'\\nPath: ": "\\nПуть: ",
+"'\\nHash: ": "\\nХеш: ",
+"'\\nQuery params:\\n": "\\nПараметры запроса:\\n",
+"'Invalid URL: ": "Неверный URL: "
+},
+"user-agent": {
+"'Platform: ": "Платформа: ",
+"' · Language: ": " · Язык: "
+},
+"username-generator": {
+"'Type a name.": "Введите имя."
+},
+"utm-builder": {
+"'Invalid base URL": "Неверный URL страницы"
+},
+"va-loan-calculator": {
+"'About $": "Примерно $",
+"'/mo · loan with funding fee $": "/мес. · кредит со сбором за финансирование $"
+},
+"vat-calculator": {
+"'VAT ": "НДС ",
+"' € · gross ": " € · с НДС ",
+"' € (rate ": " € (ставка "
+},
+"video-to-mp3": {
+"'Encoding… ": "Кодирование… ",
+"'Loading encoder (first time may take a minute)…": "Загрузка кодировщика (в первый раз может занять минуту)…",
+"'Starting…": "Запуск…",
+"'Reading file…": "Чтение файла…",
+"'Extracting audio…": "Извлечение звука…",
+"'Downloaded ": "Скачан файл ",
+"'Conversion failed. Try a smaller clip or MP4 with AAC audio.": "Не удалось преобразовать. Попробуйте более короткий ролик или MP4 со звуком AAC."
+},
+"voice-recorder": {
+"'Audio recording isn’t supported in this browser. Try Chrome, Edge, Firefox or Safari.": "Этот браузер не поддерживает запись звука. Попробуйте Chrome, Edge, Firefox или Safari.",
+"' MB": " МБ",
+"' KB": " КБ",
+"'Resume": "Продолжить",
+"'Pause": "Пауза",
+"'<option value=\"\">Default microphone</option>": "<option value=\"\">Микрофон по умолчанию</option>",
+"'Microphone ": "Микрофон ",
+"'<div class=\"rec-head\"><strong></strong><span></span></div><audio controls preload=\"metadata\"></audio><div class=\"rec-actions\"><a class=\"btn-link\"></a><button type=\"button\" class=\"btn-small\">Download WAV</button><button type=\"button\" class=\"row-del\" aria-label=\"Delete recording\">×</button></div>": "<div class=\"rec-head\"><strong></strong><span></span></div><audio controls preload=\"metadata\"></audio><div class=\"rec-actions\"><a class=\"btn-link\"></a><button type=\"button\" class=\"btn-small\">Скачать WAV</button><button type=\"button\" class=\"row-del\" aria-label=\"Удалить запись\">×</button></div>",
+"'Recording ": "Запись ",
+"'Download .": "Скачать .",
+"'Converting…": "Преобразование…",
+"'Download WAV": "Скачать WAV",
+"'WAV not available": "WAV недоступен",
+"'Saved Recording ": "Сохранено: запись ",
+"' — play it below or download it.": " — прослушайте ее ниже или скачайте.",
+"'Microphone access was blocked. Allow it from the address bar and try again.": "Доступ к микрофону заблокирован. Разрешите его в адресной строке и попробуйте снова.",
+"'No microphone found, or it is being used by another app.": "Микрофон не найден или занят другим приложением.",
+"'Recording… press Stop when you’re done.": "Идет запись… Когда закончите, нажмите «Стоп».",
+"'Paused.": "Пауза.",
+"'Recording…": "Идет запись…"
+},
+"voltage-divider-calculator": {
+"'Enter resistor values above zero.": "Введите значения резисторов больше нуля."
+},
+"volume-calculator": {
+"'Volume ≈ ": "Объем ≈ ",
+"' cubic units": " куб. ед."
+},
+"waist-to-hip-ratio-calculator": {
+"'Enter a hip measurement above 0.": "Введите обхват бедер больше 0.",
+"'Moderate": "умеренный",
+"'Lower": "низкий",
+"'Higher": "высокий",
+"'WHR ": "Талия/бедра: ",
+"' risk band (general guidance)": " риск (общий ориентир)"
+},
+"wallpaper-calculator": {
+"'Enter a roll coverage above 0.": "Введите площадь одного рулона больше 0.",
+"'Order about ": "Нужно рулонов: примерно ",
+"' single rolls (check pattern repeat on label).": " (одинарных; проверьте шаг рисунка на этикетке)."
+},
+"water-intake-calculator": {
+"'About ": "Примерно ",
+"' ml/day (~": " мл в день (~",
+"' fl oz, ~": " жидк. унц., ~",
+"' cups).": " чашки)."
+},
+"webcam-test": {
+"'Camera ": "Камера ",
+"' fps": " кадр/с",
+"' MP": " Мп",
+"'Your webcam is working": "Ваша веб-камера работает",
+"'This browser cannot access cameras. Use a recent Chrome, Edge, Firefox or Safari over HTTPS.": "Этот браузер не может получить доступ к камере. Откройте страницу по HTTPS в свежей версии Chrome, Edge, Firefox или Safari.",
+"'Requesting camera permission…": "Запрашиваем доступ к камере…",
+"'Camera permission was blocked. Click the camera icon in the address bar, allow access, then try again.": "Доступ к камере заблокирован. Нажмите значок камеры в адресной строке, разрешите доступ и попробуйте еще раз.",
+"'No camera was found. Check that a webcam is connected and enabled.": "Камера не найдена. Проверьте, что веб-камера подключена и включена.",
+"'The camera is in use by another app (Zoom, Teams, etc.). Close it and try again.": "Камеру использует другое приложение (Zoom, Teams и т. п.). Закройте его и попробуйте еще раз.",
+"'Could not start the camera: ": "Не удалось включить камеру: ",
+"'Camera stopped.": "Камера остановлена.",
+"'Download snapshot": "Скачать снимок",
+"'Webcam snapshot": "Снимок с веб-камеры"
+},
+"webp-to-png-converter": {
+"'Converted ": "Преобразовано в PNG: ",
+"' to PNG.": ".",
+"'Could not read this image.": "Не удалось прочитать это изображение."
+},
+"week-number-calculator": {
+"'ISO week ": "Неделя ISO: ",
+"' of ": " · год: "
+},
+"weighted-average-calculator": {
+"'\" style=\"width:4.5rem\" placeholder=\"Score\" /> <input class=\"wt\" type=\"number\" min=\"0\" max=\"100\" value=\"": "\" style=\"width:4.5rem\" placeholder=\"Оценка\" /> <input class=\"wt\" type=\"number\" min=\"0\" max=\"100\" value=\"",
+"'\" style=\"width:4rem\" placeholder=\"Weight %\" />": "\" style=\"width:4rem\" placeholder=\"Вес %\" />",
+"'Add weights.": "Добавьте веса.",
+"'Weighted average ": "Средневзвешенное значение: ",
+"'% (weights sum ": "% (сумма весов: "
+},
+"what-is-my-ip": {
+"'Looking up…": "Определяем…",
+"'Unknown": "Неизвестно",
+"'IPv4 from ipify.org (your ISP address as seen on the internet).": "IPv4 по данным ipify.org (адрес от вашего провайдера, видимый в интернете).",
+"'Could not fetch IP. Check network or ad blockers.": "Не удалось получить IP. Проверьте сеть или блокировщики рекламы."
+},
+"wind-chill-calculator": {
+"'Wind chill applies only at or below 50 °F with wind above 3 mph. Use the air temperature: ": "Ветро-холодовой индекс считается только при температуре до 50 °F и ветре сильнее 3 миль/ч. Используйте температуру воздуха: ",
+"'Wind chill: ": "Ощущаемая температура на ветру: "
+},
+"word-frequency": {
+"'(no words)": "(нет слов)"
+},
+"word-to-pdf": {
+"'Could not load ": "Не удалось загрузить ",
+"'. Check your connection and try again.": ". Проверьте подключение и попробуйте снова.",
+"'Reading DOCX…": "Читаем DOCX…",
+"'<p>(Empty document)</p>": "<p>(Пустой документ)</p>",
+"'Rendering PDF…": "Создаем PDF…",
+"'Downloaded ": "Скачан файл "
+},
+"words-to-pages-calculator": {
+"' pages (≈ ": " страницы (≈ ",
+"' printed pages)": " печатн. стр.)"
+},
+"work-days": {
+"' work day(s)": " раб. дн."
+},
+"work-hours-calculator": {
+"'Enter both times, and a break shorter than the shift.": "Введите время начала и конца; перерыв должен быть короче смены.",
+"' decimal hours)": " ч в десятичном виде)",
+"' h ": " ч ",
+"' m (": " мин ("
+},
+"xirr-calculator": {
+"'Row ": "Строка ",
+"' needs both a date and an amount.": ": нужны и дата, и сумма.",
+"'Add at least two cash flows.": "Добавьте хотя бы два денежных потока.",
+"'You need at least one negative amount (investment) and one positive amount (value or withdrawal).": "Нужна хотя бы одна отрицательная сумма (инвестиция) и одна положительная (стоимость или вывод).",
+"'Cash flows must span more than one day.": "Между денежными потоками должно пройти больше одного дня.",
+"'XIRR could not be solved for these cash flows. Check the signs and dates.": "Не удалось рассчитать XIRR для этих денежных потоков. Проверьте знаки и даты.",
+"'Your money grew at an annualised ": "Ваши деньги росли на ",
+"'% (XIRR) across ": "% годовых (XIRR). Денежных потоков: ",
+"' cash flows.": "."
+},
+"xml-formatter": {
+"'Invalid XML": "Неверный XML"
+},
+"xml-to-json-converter": {
+"'Could not parse XML": "Не удалось разобрать XML"
+},
+"yaml-to-json": {
+"'Error: ": "Ошибка: "
+},
+"yes-or-no": {
+"'Yes": "Да",
+"'No": "Нет"
+},
+"youtube-description-counter": {
+"'</strong>Used</div><div class=\"stat\"><strong>": "</strong>Использовано</div><div class=\"stat\"><strong>",
+"'</strong>Left of 5,000</div>": "</strong>Осталось из 5,000</div>"
+},
+"youtube-title-character-counter": {
+"'Good": "Хорошо",
+"'Long": "Длинно",
+"'</strong>~70 char guide</div>": "</strong>Ориентир: ~70 символов</div>"
+},
+"z-score-calculator": {
+"'σ must be > 0": "σ должно быть > 0",
+"' (x is ": " (x ",
+"'above": "больше, чем",
+"'below": "меньше, чем",
+"'equal to": "такой же, как",
+"' the mean).": " среднее)."
+},
+"zakat-calculator": {
+"'Yes": "Да",
+"'No": "Нет",
+"'Zakat ≈ 2.5% of net zakatable wealth. Business inventory and agricultural zakat use different rules.": "Закят ≈ 2.5% чистого имущества, облагаемого закятом. Для товарных запасов и урожая действуют другие правила.",
+"'Wealth is below the nisab you entered—zakat is typically not due.": "Имущество меньше указанного вами нисаба — закят обычно не нужно платить."
+}
+}
+}
