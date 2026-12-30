@@ -1,5 +1,15 @@
 {
  "ar": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "أسفل اليمين",
+   "Document": "المستند",
+   "Good to know": "معلومات مفيدة",
+   "Style": "النمط"
+  },
+  "add-watermark": {
+   "Strength": "الشدة",
+   "Where": "المكان"
+  },
   "ai-cover-letter-writer": {
    "Scale": "حجم العمل"
   },
@@ -29,6 +39,15 @@
   "car-loan-calculator": {
    "Time": "المدة"
   },
+  "citation-generator": {
+   "Book": "كتاب",
+   "Website": "موقع ويب",
+   "Source": "المصدر",
+   "Volume": "المجلد",
+   "Pages": "الصفحات",
+   "In the text": "في النص",
+   "Style": "النمط"
+  },
   "compress-pdf": {
    "Original": "الأصلي"
   },
@@ -51,8 +70,18 @@
   "english-number-to-words": {
    "Number": "الرقم"
   },
+  "exam-photo-resizer": {
+   "File": "الملف",
+   "Zoom": "تكبير"
+  },
   "feet-inches-to-cm-converter": {
    "Height": "الطول"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
   },
   "gpa-calculator": {
    "Letter": "الدرجة بالحرف"
@@ -62,6 +91,13 @@
   },
   "hash-generator": {
    "Text": "النص"
+  },
+  "heic-to-jpg": {
+   "Larger": "أكبر",
+   "Format": "الصيغة",
+   "Convert": "تحويل",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "ideal-weight-calculator": {
    "Height": "الطول"
@@ -91,6 +127,11 @@
    "is what % of": "تمثل كم % من",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "المعلومة",
+   "Location": "الموقع",
+   "Where it comes from": "من أين يأتي"
+  },
   "prime-checker": {
    "Number": "العدد"
   },
@@ -107,6 +148,9 @@
   "refinance-calculator": {
    "Rate": "السعر"
   },
+  "reorder-pdf-pages": {
+   "What each button does": "وظيفة كل زر"
+  },
   "resume-builder": {
    "Headline": "المسمى المهني"
   },
@@ -115,6 +159,10 @@
   },
   "senior-deduction-calculator": {
    "Tax saved": "الضريبة الموفّرة"
+  },
+  "sign-pdf": {
+   "Tip": "نصيحة",
+   "Option": "الطريقة"
   },
   "tdee-calculator": {
    "Height": "الطول"
@@ -245,6 +293,18 @@
   }
  },
  "de": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Unten rechts",
+   "Document": "Dokument",
+   "Good to know": "Gut zu wissen",
+   "Style": "Stil",
+   "Page 1": "Page 1",
+   "Page 1 of 10": "Page 1 of 10"
+  },
+  "add-watermark": {
+   "Strength": "Deckkraft",
+   "Where": "Position"
+  },
   "ai-simplify-text": {
    "if": "falls",
    "to": "zum"
@@ -273,6 +333,15 @@
   "calorie-calculator": {
    "Height": "Größe"
   },
+  "citation-generator": {
+   "Book": "Buch",
+   "Website": "Website",
+   "Source": "Quelle",
+   "Volume": "Band",
+   "Pages": "Seiten",
+   "In the text": "Im Text",
+   "Style": "Stil"
+  },
   "crypto-tax-calculator": {
    "A": "Zudem werden"
   },
@@ -282,6 +351,16 @@
   "english-number-to-words": {
    "Convert": "Umwandeln"
   },
+  "exam-photo-resizer": {
+   "File": "Datei",
+   "Zoom": "Zoom"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
+  },
   "final-grade-calculator": {
    "Weight": "Gewichtung"
   },
@@ -289,7 +368,11 @@
    "Enter": "Geben Sie den"
   },
   "heic-to-jpg": {
-   "Convert": "Umwandeln"
+   "Convert": "Umwandeln",
+   "Larger": "Größer",
+   "Format": "Format",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "high-school-gpa-calculator": {
    "Class": "Kurs"
@@ -399,13 +482,25 @@
   "philippines-income-tax-calculator": {
    "Effective rate": "Effektiver Steuersatz"
   },
+  "photo-metadata-viewer": {
+   "Detail": "Angabe",
+   "Location": "Standort",
+   "Where it comes from": "Woher es kommt"
+  },
   "png-to-pdf": {
    "Convert": "Umwandeln",
    "Get the result. Press Convert . Results update on the page and recalculate as you edit values.": "Ergebnis abrufen. Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet.",
    "Press Convert . Results update on the page and recalculate as you edit values.": "Klicken Sie auf „Umwandeln“. Die Ergebnisse erscheinen auf der Seite und werden bei jeder Änderung neu berechnet."
   },
+  "reorder-pdf-pages": {
+   "What each button does": "Was jeder Button macht"
+  },
   "security": {
    "Use": "Verwenden"
+  },
+  "sign-pdf": {
+   "Tip": "Tipp",
+   "Option": "Option"
   },
   "simple-interest": {
    "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Geben Sie Ihre Daten ein. Füllen Sie die Felder „Kapital“, „Zinssatz (% pro Jahr)“ und „Zeit (Jahre)“ aus.",
@@ -435,6 +530,16 @@
   }
  },
  "es": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Abajo a la derecha",
+   "Document": "Documento",
+   "Good to know": "Conviene saberlo",
+   "Style": "Estilo"
+  },
+  "add-watermark": {
+   "Strength": "Intensidad",
+   "Where": "Posición"
+  },
   "ai-cover-letter-writer": {
    "Scale": "Magnitud"
   },
@@ -465,6 +570,15 @@
   },
   "car-loan-calculator": {
    "Time": "Plazo"
+  },
+  "citation-generator": {
+   "Book": "Libro",
+   "Website": "Sitio web",
+   "Source": "Fuente",
+   "Volume": "Volumen",
+   "Pages": "Páginas",
+   "In the text": "En el texto",
+   "Style": "Estilo"
   },
   "coin-flip": {
    "Heads": "Cara",
@@ -499,11 +613,28 @@
   "emi-calculator": {
    "tool.": "."
   },
+  "exam-photo-resizer": {
+   "File": "Archivo",
+   "Zoom": "Zoom"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
+  },
   "gpa-calculator": {
    "Letter": "Letra"
   },
   "headline-analyzer": {
    "Weak": "Flojo"
+  },
+  "heic-to-jpg": {
+   "Larger": "Más grande",
+   "Format": "Formato",
+   "Convert": "Convertir",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "ideal-weight-calculator": {
    "Height": "Estatura"
@@ -538,6 +669,11 @@
    "Whole": "Total",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "Dato",
+   "Location": "Ubicación",
+   "Where it comes from": "De dónde viene"
+  },
   "pomodoro-timer": {
    "Break": "Descanso",
    "Focus": "Concentración",
@@ -546,6 +682,13 @@
   },
   "reduce-image-size-in-kb": {
    "Original": "Original"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "Qué hace cada botón"
+  },
+  "sign-pdf": {
+   "Tip": "Consejo",
+   "Option": "Opción"
   },
   "simon-game": {
    "Press Start . Results update on the page.": "Pulse «Iniciar». Los resultados se actualizan en la página.",
@@ -572,6 +715,16 @@
   }
  },
  "fr": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "En bas à droite",
+   "Document": "Document",
+   "Good to know": "Bon à savoir",
+   "Style": "Style"
+  },
+  "add-watermark": {
+   "Strength": "Intensité",
+   "Where": "Emplacement"
+  },
   "ai-simplify-text": {
    "to": "pour"
   },
@@ -591,6 +744,15 @@
   "canada-income-tax-calculator": {
    ", plus": ", plus les cotisations salariales"
   },
+  "citation-generator": {
+   "Book": "Livre",
+   "Website": "Site web",
+   "Source": "Source",
+   "Volume": "Volume",
+   "Pages": "Pages",
+   "In the text": "Dans le texte",
+   "Style": "Style"
+  },
   "color-picker": {
    "Fail": "Non conforme",
    "Pass": "Conforme"
@@ -607,11 +769,28 @@
   "ebay-title-character-counter": {
    "Left of 80": "Restants sur 80"
   },
+  "exam-photo-resizer": {
+   "File": "Fichier",
+   "Zoom": "Zoom"
+  },
   "fd-calculator": {
    "Tax:": "Impôt :"
   },
   "fd-vs-liquid-fund-calculator": {
    "Tax": "Impôt"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
+  },
+  "heic-to-jpg": {
+   "Larger": "Plus gros",
+   "Format": "Format",
+   "Convert": "Convertir",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "high-school-gpa-calculator": {
    "Class": "Cours"
@@ -655,8 +834,20 @@
    "is what % of": "représente quel % de",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "Information",
+   "Location": "Lieu",
+   "Where it comes from": "D'où cela vient"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "Ce que fait chaque bouton"
+  },
   "sales-tax-calculator": {
    "Tax rate (%)": "Taux de taxe (%)"
+  },
+  "sign-pdf": {
+   "Tip": "Conseil",
+   "Option": "Option"
   },
   "tdee-calculator": {
    "Height": "Taille"
@@ -940,6 +1131,16 @@
   }
  },
  "ja": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "右下",
+   "Document": "書類",
+   "Good to know": "知っておきたいこと",
+   "Style": "スタイル"
+  },
+  "add-watermark": {
+   "Strength": "濃さ",
+   "Where": "位置"
+  },
   "advance-tax-calculator": {
    "Split": "分割する"
   },
@@ -1022,6 +1223,15 @@
   "car-payment-calculator": {
    "Term": "返済期間"
   },
+  "citation-generator": {
+   "Book": "書籍",
+   "Website": "Webサイト",
+   "Source": "出典",
+   "Volume": "巻",
+   "Pages": "ページ",
+   "In the text": "本文中の表記",
+   "Style": "スタイル"
+  },
   "coin-flip": {
    "Heads": "表",
    "Tails": "裏"
@@ -1091,8 +1301,18 @@
   "emi-calculator": {
    "Years": "年"
   },
+  "exam-photo-resizer": {
+   "File": "ファイル",
+   "Zoom": "ズーム"
+  },
   "feet-inches-to-cm-converter": {
    "Height": "身長"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
   },
   "gold-jewellery-price-calculator": {
    "Enter": "入力するのは、"
@@ -1104,6 +1324,13 @@
   },
   "grade-calculator": {
    "score weight": "点数 比重"
+  },
+  "heic-to-jpg": {
+   "Larger": "大きめ",
+   "Format": "形式",
+   "Convert": "変換する",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "hindi-chat": {
    "Use": "チャットには"
@@ -1223,11 +1450,23 @@
    "From": "元の値:",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "項目",
+   "Location": "位置情報",
+   "Where it comes from": "情報の出どころ"
+  },
   "protein-intake-calculator": {
    "Activity": "活動レベル"
   },
   "reduce-image-size-in-kb": {
    "Original": "元のサイズ"
+  },
+  "reorder-pdf-pages": {
+   "What each button does": "各ボタンの機能"
+  },
+  "sign-pdf": {
+   "Tip": "ヒント",
+   "Option": "方法"
   },
   "sukanya-samriddhi-calculator": {
    "21 years": "21年"
@@ -1465,6 +1704,18 @@
   }
  },
  "pt": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Embaixo à direita",
+   "Document": "Documento",
+   "Good to know": "Bom saber",
+   "Style": "Estilo",
+   "Page 1": "Page 1",
+   "Page 1 of 10": "Page 1 of 10"
+  },
+  "add-watermark": {
+   "Strength": "Intensidade",
+   "Where": "Posição"
+  },
   "ai-simplify-text": {
    "if": "se"
   },
@@ -1491,6 +1742,15 @@
   "chess-game": {
    "Mode": "Modo"
   },
+  "citation-generator": {
+   "Book": "Livro",
+   "Website": "Site",
+   "Source": "Fonte",
+   "Volume": "Volume",
+   "Pages": "Páginas",
+   "In the text": "No texto",
+   "Style": "Estilo"
+  },
   "compress-pdf": {
    "Original": "Original"
   },
@@ -1503,9 +1763,26 @@
   "etsy-title-character-counter": {
    "Left of 140": "Restantes de 140"
   },
+  "exam-photo-resizer": {
+   "File": "Arquivo",
+   "Zoom": "Zoom"
+  },
   "facebook-character-counter": {
    "Long": "Longa",
    "Short": "Curta"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
+  },
+  "heic-to-jpg": {
+   "Larger": "Maior",
+   "Format": "Formato",
+   "Convert": "Converter",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "ideal-weight-calculator": {
    "Height": "Altura"
@@ -1559,6 +1836,11 @@
    "is what % of": "é quantos % de",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "Dado",
+   "Location": "Localização",
+   "Where it comes from": "De onde vem"
+  },
   "random-number": {
    "Get the result. Press Roll . Results update on the page.": "Veja o resultado. Pressione “Sortear”. Os resultados são atualizados na página.",
    "Press Roll . Results update on the page.": "Pressione “Sortear”. Os resultados são atualizados na página.",
@@ -1567,8 +1849,15 @@
   "reduce-image-size-in-kb": {
    "Original": "Original"
   },
+  "reorder-pdf-pages": {
+   "What each button does": "O que cada botão faz"
+  },
   "sha1-hash": {
    "hello": "hello"
+  },
+  "sign-pdf": {
+   "Tip": "Dica",
+   "Option": "Opção"
   },
   "simple-interest": {
    "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Insira seus dados. Preencha estes campos: Valor principal, Taxa (% ao ano) e Tempo (anos).",
@@ -1592,6 +1881,16 @@
   }
  },
  "ru": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "Внизу справа",
+   "Document": "Документ",
+   "Good to know": "Полезно знать",
+   "Style": "Стиль"
+  },
+  "add-watermark": {
+   "Strength": "Насыщенность",
+   "Where": "Расположение"
+  },
   "ai-blog-intro-writer": {
    "Post title": "Заголовок статьи"
   },
@@ -1613,6 +1912,15 @@
    "Activity": "Активность",
    "Height": "Рост",
    "Moderate": "Умеренная активность"
+  },
+  "citation-generator": {
+   "Book": "Книга",
+   "Website": "Сайт",
+   "Source": "Источник",
+   "Volume": "Том",
+   "Pages": "Страницы",
+   "In the text": "В тексте",
+   "Style": "Стиль"
   },
   "compress-pdf": {
    "Strong": "Сильное"
@@ -1645,10 +1953,20 @@
    "≈ ₹8,430": "≈ ₹8430",
    "≈ ₹85,000": "≈ ₹85 000"
   },
+  "exam-photo-resizer": {
+   "File": "Файл",
+   "Zoom": "Масштаб"
+  },
   "fence-calculator": {
    "Estimate": "Рассчитать",
    "Get the result. Press Estimate . Results update on the page and recalculate as you edit values.": "Получите результат. Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений.",
    "Press Estimate . Results update on the page and recalculate as you edit values.": "Нажмите «Рассчитать». Результаты обновляются на странице и пересчитываются при изменении значений."
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
   },
   "gold-jewellery-price-calculator": {
    "24 months": "24 месяцев"
@@ -1660,6 +1978,13 @@
    "Distance": "Рассчитать расстояние",
    "Get the result. Press Distance . Results update on the page.": "Получите результат. Нажмите «Рассчитать расстояние». Результаты обновляются на странице.",
    "Press Distance . Results update on the page.": "Нажмите «Рассчитать расстояние». Результаты обновляются на странице."
+  },
+  "heic-to-jpg": {
+   "Larger": "Больше",
+   "Format": "Формат",
+   "Convert": "Конвертировать",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "ideal-weight-calculator": {
    "Height": "Рост"
@@ -1732,6 +2057,11 @@
   "percentage-calculator": {
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "Данные",
+   "Location": "Местоположение",
+   "Where it comes from": "Откуда это берется"
+  },
   "pomodoro-timer": {
    "Break": "Перерыв",
    "Focus": "Концентрация"
@@ -1754,6 +2084,9 @@
    "Fill in Monthly deposit (₹) , Rate (% p.a.) and Months .": "Заполните поля «Ежемесячный взнос (₹)», «Ставка (% годовых)» и «Срок (месяцев)».",
    "Months": "Срок (месяцев)"
   },
+  "reorder-pdf-pages": {
+   "What each button does": "Что делает каждая кнопка"
+  },
   "resume-builder": {
    "Summary": "О себе"
   },
@@ -1775,6 +2108,10 @@
    "Get the result. Press Hash . Results update on the page.": "Получите результат. Нажмите «Хешировать». Результаты обновляются на странице.",
    "Hash": "Хешировать",
    "Press Hash . Results update on the page.": "Нажмите «Хешировать». Результаты обновляются на странице."
+  },
+  "sign-pdf": {
+   "Tip": "Совет",
+   "Option": "Способ"
   },
   "simple-interest": {
    "Enter your details. Fill in Principal , Rate (% per year) and Time (years) .": "Введите свои данные. Заполните поля «Основная сумма», «Ставка (% в год)» и «Срок (лет)».",
@@ -2114,6 +2451,16 @@
   }
  },
  "zh": {
+  "add-page-numbers-to-pdf": {
+   "Bottom right": "右下角",
+   "Document": "文档",
+   "Good to know": "实用提示",
+   "Style": "样式"
+  },
+  "add-watermark": {
+   "Strength": "浓度",
+   "Where": "位置"
+  },
   "ai-simplify-text": {
    "Enter your details. Simplify complex text for easier reading with Chrome Rewriter (shorter, clearer).": "输入您的信息。使用 Chrome Rewriter 简化复杂的文本，以便于阅读（更短、更清晰）。",
    "Get the result. Press Simplify . Results update on the page.": "查看结果。点击“简化”。结果会在页面上更新。",
@@ -2182,6 +2529,15 @@
    "Black": "黑方",
    "White": "白方"
   },
+  "citation-generator": {
+   "Book": "图书",
+   "Website": "网站",
+   "Source": "来源",
+   "Volume": "卷",
+   "Pages": "页码",
+   "In the text": "正文引用",
+   "Style": "格式"
+  },
   "coin-flip": {
    "Heads": "正面",
    "Tails": "反面"
@@ -2240,10 +2596,20 @@
    "three": "three",
    "two": "two"
   },
+  "exam-photo-resizer": {
+   "File": "文件",
+   "Zoom": "缩放"
+  },
   "feet-inches-to-cm-converter": {
    "Height": "身高",
    "hi": "hi",
    "ja": "ja"
+  },
+  "file-checksum-checker": {
+   "MD5": "MD5",
+   "SHA-1": "SHA-1",
+   "SHA-256": "SHA-256",
+   "SHA-512": "SHA-512"
   },
   "gold-jewellery-price-calculator": {
    "Fill in 24K (999) gold rate per 10 g (₹) , Jewellery purity , Weight , Weight unit and Making charges as .": "填写“每 10 克 24K (999) 金价（₹）”、“首饰纯度”、“重量”、“重量单位”和“加工费计算方式”。",
@@ -2251,6 +2617,13 @@
   },
   "heart-rate-zone-calculator": {
    "Max": "最大心率"
+  },
+  "heic-to-jpg": {
+   "Larger": "更大",
+   "Format": "格式",
+   "Convert": "转换",
+   "JPG": "JPG",
+   "PNG": "PNG"
   },
   "hindi-chat": {
    "Use": "进入"
@@ -2326,6 +2699,11 @@
    "is what % of": "占多少 %，总数为",
    "to": "→"
   },
+  "photo-metadata-viewer": {
+   "Detail": "信息",
+   "Location": "位置",
+   "Where it comes from": "来自哪里"
+  },
   "profit-margin": {
    "Margin": "利润率"
   },
@@ -2344,6 +2722,9 @@
    "Saved": "已节省",
    "before": "压缩前"
   },
+  "reorder-pdf-pages": {
+   "What each button does": "各按钮的作用"
+  },
   "schema-markup-generator": {
    "Article": "Article"
   },
@@ -2352,6 +2733,10 @@
   },
   "seller-net-proceeds-calculator": {
    "Sale price": "售价"
+  },
+  "sign-pdf": {
+   "Tip": "提示",
+   "Option": "方式"
   },
   "south-africa-paye-calculator": {
    "Input": "输入方式"
