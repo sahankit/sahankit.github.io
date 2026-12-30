@@ -3612,6 +3612,10 @@ write("CNAME", "thetoolhq.com\n");
 const INDEXNOW_KEY = "7f3c1a9e4b28d650c1e8a4f27b9d03c6";
 write(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 write("google34da527c15058477.html", "google-site-verification: google34da527c15058477.html\n");
+write(
+  "yandex_26ef0f3a0c1be166.html",
+  '<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: 26ef0f3a0c1be166</body>\n</html>\n',
+);
 
 write(
   "manifest.webmanifest",
