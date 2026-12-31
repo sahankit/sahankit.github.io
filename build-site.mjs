@@ -1138,7 +1138,10 @@ ${ad}
     <div class="stat"><strong id="words">0</strong>Words</div>
     <div class="stat"><strong id="chars">0</strong>Characters</div>
     <div class="stat"><strong id="chars-nospace">0</strong>No spaces</div>
+    <div class="stat"><strong id="sents">0</strong>Sentences</div>
     <div class="stat"><strong id="paras">0</strong>Paragraphs</div>
+    <div class="stat"><strong id="read-time">0:00</strong>Reading time</div>
+    <div class="stat"><strong id="speak-time">0:00</strong>Speaking time</div>
   </div>
 </div>
 <details class="embed-cite prose"><summary>Embed this calculator</summary>
@@ -1148,12 +1151,34 @@ ${ad}
 </details>
 <script>
 const t=document.getElementById('text');
+const show=(id,v)=>{document.getElementById(id).textContent=v;};
+const parts=(s,g)=>typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter(document.documentElement.lang||'en',{granularity:g}).segment(s)]:null;
+/* Chinese, Japanese and Thai put no spaces between words, so the browser splits those texts. */
+function countWords(s){
+  const seg=/[\\u0e00-\\u0e7f\\u3040-\\u30ff\\u3400-\\u9fff]/.test(s)&&parts(s,'word');
+  return seg?seg.filter(x=>x.isWordLike).length:(s.match(/\\S+/g)||[]).length;
+}
+function countSentences(s){
+  const list=s.split(/\\n+/).flatMap(line=>{
+    const seg=parts(line,'sentence');
+    return seg?seg.map(x=>x.segment):line.split(/(?<=[.!?…。！？।؟])\\s*/);
+  });
+  return list.filter(x=>/[\\p{L}\\p{N}]/u.test(x)).length;
+}
+function countParagraphs(s){
+  const blocks=s.split(/\\n\\s*\\n/).filter(x=>x.trim());
+  return blocks.length>1?blocks.length:s.split(/\\n/).filter(x=>x.trim()).length;
+}
+const clock=(words,perMinute)=>{const sec=Math.round(words/perMinute*60);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');};
 function upd(){
-  const s=t.value;
-  document.getElementById('words').textContent=(s.trim().match(/\\S+/g)||[]).length;
-  document.getElementById('chars').textContent=s.length;
-  document.getElementById('chars-nospace').textContent=s.replace(/\\s/g,'').length;
-  document.getElementById('paras').textContent=s.trim()?s.trim().split(/\\n+/).filter(Boolean).length:0;
+  const s=t.value, words=countWords(s);
+  show('words',words);
+  show('chars',s.length);
+  show('chars-nospace',s.replace(/\\s/g,'').length);
+  show('sents',countSentences(s));
+  show('paras',countParagraphs(s));
+  show('read-time',clock(words,230));
+  show('speak-time',clock(words,130));
 }
 t.addEventListener('input',upd); upd();
 </script>`,
