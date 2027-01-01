@@ -25,6 +25,9 @@
     if (!/^G-[A-Z0-9]+$/i.test(id)) return;
     const host = location.hostname;
     if (host === "localhost" || host === "127.0.0.1") return;
+    /* A crawler with rotating addresses always reports a 1280x1200 screen (98% of "users" on 31 Dec 2026).
+       It is not a normal monitor size, so visits from it are not counted. */
+    if (screen.width === 1280 && screen.height === 1200) return;
 
     window.dataLayer = window.dataLayer || [];
     function gtag() {
