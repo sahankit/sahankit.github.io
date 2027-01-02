@@ -19,6 +19,14 @@
   "fp": "bd99c37f97d9a8a3",
   "date": "2026-12-24"
  },
+ "add-page-numbers-to-pdf.html": {
+  "fp": "6d6e7f575871bb73",
+  "date": "2026-12-30"
+ },
+ "add-watermark.html": {
+  "fp": "3d063f1620c25d5f",
+  "date": "2026-12-30"
+ },
  "advance-tax-calculator.html": {
   "fp": "3ef0fe8fe3477044",
   "date": "2026-12-25"
@@ -28,8 +36,8 @@
   "date": "2026-12-28"
  },
  "age-calculator.html": {
-  "fp": "e1a1f72c6f55735b",
-  "date": "2026-12-25"
+  "fp": "46bbd53af2c9067a",
+  "date": "2026-12-30"
  },
  "age-difference-calculator.html": {
   "fp": "79d938f473531690",
@@ -92,8 +100,8 @@
   "date": "2026-12-24"
  },
  "amazon-title-character-counter.html": {
-  "fp": "27690749b1a255cb",
-  "date": "2026-12-28"
+  "fp": "bcb55731e8ae6740",
+  "date": "2026-12-30"
  },
  "amortization-calculator.html": {
   "fp": "53e932890e184140",
@@ -104,8 +112,8 @@
   "date": "2026-12-24"
  },
  "anagram-checker.html": {
-  "fp": "fced8f377b830990",
-  "date": "2026-12-24"
+  "fp": "03b26f8c3eb23159",
+  "date": "2026-12-30"
  },
  "api-key-generator.html": {
   "fp": "9922de1f6d618ca4",
@@ -122,6 +130,10 @@
  "attendance-calculator.html": {
   "fp": "850f4f1d757e5117",
   "date": "2026-12-25"
+ },
+ "audio-cutter.html": {
+  "fp": "992bca79f2b462ee",
+  "date": "2026-12-30"
  },
  "australia-income-tax-calculator.html": {
   "fp": "70a945d163c47308",
@@ -140,16 +152,16 @@
   "date": "2026-12-28"
  },
  "bar-to-psi-converter.html": {
-  "fp": "f2a9cda329350be0",
-  "date": "2026-12-24"
+  "fp": "31ecf69f8bb188ec",
+  "date": "2026-12-30"
  },
  "barcode-generator.html": {
   "fp": "1773a359cc8cd2f5",
   "date": "2026-12-24"
  },
  "base32-encoder.html": {
-  "fp": "4ce3ccaa722c53f9",
-  "date": "2026-12-24"
+  "fp": "ae4a3ce27715ae31",
+  "date": "2026-12-30"
  },
  "base64-encoder.html": {
   "fp": "cc3d31258a44cc37",
@@ -160,8 +172,8 @@
   "date": "2026-12-24"
  },
  "bill-split-calculator.html": {
-  "fp": "12e535200eaef422",
-  "date": "2026-12-28"
+  "fp": "cde39cf73904e2b1",
+  "date": "2026-12-30"
  },
  "bir-withholding-tax-calculator.html": {
   "fp": "18c21bc9aa162c44",
@@ -174,6 +186,10 @@
  "blood-pressure-category.html": {
   "fp": "a43687620470e1fb",
   "date": "2026-12-24"
+ },
+ "blur-image.html": {
+  "fp": "b682349e8d82cb1a",
+  "date": "2026-12-30"
  },
  "bmi-calculator.html": {
   "fp": "7bc662c8681ec5e1",
@@ -236,12 +252,12 @@
   "date": "2026-12-24"
  },
  "bytes-converter.html": {
-  "fp": "9ae00905c47752f4",
-  "date": "2026-12-24"
+  "fp": "6c53e9316b22715d",
+  "date": "2026-12-30"
  },
  "cagr-calculator.html": {
-  "fp": "20ee20b93d026bc5",
-  "date": "2026-12-24"
+  "fp": "9bac83f98389e09f",
+  "date": "2026-12-30"
  },
  "calorie-calculator.html": {
   "fp": "a19cc1842c2f4b19",
@@ -336,20 +352,24 @@
   "date": "2026-12-24"
  },
  "churn-rate-calculator.html": {
-  "fp": "d1c75ec769c54ec4",
-  "date": "2026-12-24"
+  "fp": "ac620f7fa2687abe",
+  "date": "2026-12-30"
  },
  "cidr-calculator.html": {
-  "fp": "b17d473ea531e2b5",
-  "date": "2026-12-24"
+  "fp": "2ff0a64a933477fd",
+  "date": "2026-12-30"
+ },
+ "citation-generator.html": {
+  "fp": "c5b98608e3e40a30",
+  "date": "2026-12-30"
  },
  "class-rank-calculator.html": {
-  "fp": "9c51d5c44ee64ba6",
-  "date": "2026-12-24"
+  "fp": "728cb24fbb26bc41",
+  "date": "2026-12-30"
  },
  "click-speed-test.html": {
-  "fp": "c3ca17e050f54eda",
-  "date": "2026-12-24"
+  "fp": "0519b0eb02de5864",
+  "date": "2026-12-30"
  },
  "closing-cost-calculator.html": {
   "fp": "dccc412f11e89174",
@@ -376,16 +396,16 @@
   "date": "2026-12-24"
  },
  "commission-calculator.html": {
-  "fp": "d7097fde137245e5",
-  "date": "2026-12-24"
+  "fp": "ced024a8696c1242",
+  "date": "2026-12-30"
  },
  "compound-interest.html": {
   "fp": "8ea23327f2847670",
   "date": "2026-12-24"
  },
  "compress-pdf.html": {
-  "fp": "aa32e1e48ae4cd12",
-  "date": "2026-12-24"
+  "fp": "31eb22c0bf1c41ed",
+  "date": "2026-12-30"
  },
  "concrete-calculator.html": {
   "fp": "4976a3ae2cf85856",
@@ -396,8 +416,8 @@
   "date": "2026-12-24"
  },
  "cooking-converter.html": {
-  "fp": "498d9f4f3ecbae9a",
-  "date": "2026-12-24"
+  "fp": "da01166d466e6fcd",
+  "date": "2026-12-30"
  },
  "cost-of-living-calculator.html": {
   "fp": "8cfa26f3f572cd51",
@@ -408,8 +428,8 @@
   "date": "2026-12-24"
  },
  "cpm-calculator.html": {
-  "fp": "fac4518250966673",
-  "date": "2026-12-24"
+  "fp": "2d3f71cdca24dd89",
+  "date": "2026-12-30"
  },
  "credit-card-emi-calculator.html": {
   "fp": "71e188e9f3b90caa",
@@ -440,16 +460,16 @@
   "date": "2026-12-24"
  },
  "ctr-calculator.html": {
-  "fp": "ec0204660488f1bb",
-  "date": "2026-12-24"
+  "fp": "3e39018440675fcf",
+  "date": "2026-12-30"
  },
  "currency-converter.html": {
   "fp": "03dff4d2be1c368a",
   "date": "2026-12-28"
  },
  "daily-compound-interest-calculator.html": {
-  "fp": "62c7d31360086592",
-  "date": "2026-12-24"
+  "fp": "e9b136a4a61393b8",
+  "date": "2026-12-30"
  },
  "data-usage-calculator.html": {
   "fp": "c1589267c65ce07f",
@@ -460,8 +480,8 @@
   "date": "2026-12-24"
  },
  "days-between-dates-calculator.html": {
-  "fp": "cbb1a5a6ec26ed34",
-  "date": "2026-12-24"
+  "fp": "1c89788f26839bb3",
+  "date": "2026-12-30"
  },
  "days-between-dates.html": {
   "fp": "014f97689cb7b73d",
@@ -472,8 +492,8 @@
   "date": "2026-12-24"
  },
  "dead-pixel-test.html": {
-  "fp": "f27913e1d5cf3924",
-  "date": "2026-12-24"
+  "fp": "f378a3da417b1147",
+  "date": "2026-12-30"
  },
  "debt-avalanche-calculator.html": {
   "fp": "3a102410b0d0ae49",
@@ -488,8 +508,8 @@
   "date": "2026-12-24"
  },
  "decimal-to-percent-converter.html": {
-  "fp": "ec61f8bc5ad9264b",
-  "date": "2026-12-24"
+  "fp": "34acce2ab0d4b17b",
+  "date": "2026-12-30"
  },
  "deck-calculator.html": {
   "fp": "4b45788a052e0e0d",
@@ -500,8 +520,8 @@
   "date": "2026-12-24"
  },
  "dice-roller.html": {
-  "fp": "0f4ec8d33ab0e486",
-  "date": "2026-12-24"
+  "fp": "2fa76f40fc1daa85",
+  "date": "2026-12-30"
  },
  "discord-character-counter.html": {
   "fp": "d68504adf0932b7a",
@@ -532,8 +552,8 @@
   "date": "2026-12-25"
  },
  "down-payment-calculator.html": {
-  "fp": "8ce7feb9b4580775",
-  "date": "2026-12-24"
+  "fp": "ab0f99fe93d431fc",
+  "date": "2026-12-30"
  },
  "download-time-calculator.html": {
   "fp": "eb0b5ddb3c49b16a",
@@ -560,8 +580,8 @@
   "date": "2026-12-24"
  },
  "ebay-title-character-counter.html": {
-  "fp": "ce8ba92779fb08da",
-  "date": "2026-12-24"
+  "fp": "a3b5aa3ae9cf1e8a",
+  "date": "2026-12-30"
  },
  "education-loan-calculator.html": {
   "fp": "df70c8b8b2cd985c",
@@ -608,8 +628,8 @@
   "date": "2026-12-10"
  },
  "english-number-to-words.html": {
-  "fp": "aa254d8bdf7b35d5",
-  "date": "2026-12-24"
+  "fp": "f58e3c9faf140870",
+  "date": "2026-12-30"
  },
  "epf-calculator.html": {
   "fp": "71f3029b80af66aa",
@@ -644,16 +664,20 @@
   "date": "2026-12-24"
  },
  "euro-to-usd-calculator.html": {
-  "fp": "1e55b72cf722b369",
-  "date": "2026-12-24"
+  "fp": "3300eba15a49fa43",
+  "date": "2026-12-30"
+ },
+ "exam-photo-resizer.html": {
+  "fp": "b94d4bc1c6a39d09",
+  "date": "2026-12-30"
  },
  "exchange-rate.html": {
   "fp": "14c957b52af251b3",
   "date": "2026-12-24"
  },
  "extract-emails.html": {
-  "fp": "796414ff348c31a1",
-  "date": "2026-12-24"
+  "fp": "50b4ebec9bff56aa",
+  "date": "2026-12-30"
  },
  "extract-phone-numbers.html": {
   "fp": "eb6671ef8a2e29c3",
@@ -668,16 +692,16 @@
   "date": "2026-12-28"
  },
  "factorial-calculator.html": {
-  "fp": "b3114403f4ae080a",
-  "date": "2026-12-24"
+  "fp": "a7883c341daeea5d",
+  "date": "2026-12-30"
  },
  "fancy-text-generator.html": {
   "fp": "9fe200e4131f9b04",
   "date": "2026-12-25"
  },
  "favicon-generator.html": {
-  "fp": "dfa9c44b3db0e3c3",
-  "date": "2026-12-24"
+  "fp": "c3feeef21c842c23",
+  "date": "2026-12-30"
  },
  "fd-calculator.html": {
   "fp": "0c111fdb54fad437",
@@ -707,9 +731,13 @@
   "fp": "9ca646a69bccce3b",
   "date": "2026-12-25"
  },
+ "file-checksum-checker.html": {
+  "fp": "6c3440503d99c813",
+  "date": "2026-12-30"
+ },
  "final-grade-calculator.html": {
-  "fp": "776add805b4549f2",
-  "date": "2026-12-24"
+  "fp": "97ae3e9066044842",
+  "date": "2026-12-30"
  },
  "flappy-bird-game.html": {
   "fp": "426d1b0a7d4183ce",
@@ -732,8 +760,8 @@
   "date": "2026-12-24"
  },
  "fraction-to-percent-converter.html": {
-  "fp": "6cbc7ddd6f0914e4",
-  "date": "2026-12-24"
+  "fp": "5b3dccee73196cd8",
+  "date": "2026-12-30"
  },
  "france-income-tax-calculator.html": {
   "fp": "0cf7c1ddcca636be",
@@ -750,6 +778,10 @@
  "fuel-efficiency.html": {
   "fp": "1a88b7011fc0ed4b",
   "date": "2026-12-24"
+ },
+ "gamepad-tester.html": {
+  "fp": "e9ba9f86595aff2b",
+  "date": "2026-12-30"
  },
  "gas-mileage-calculator.html": {
   "fp": "1ecd6e5c9f92b3c0",
@@ -771,13 +803,21 @@
   "fp": "df392b13a40a52f3",
   "date": "2026-12-28"
  },
+ "gif-maker.html": {
+  "fp": "2f646f526ef0cdd9",
+  "date": "2026-12-30"
+ },
  "gold-jewellery-price-calculator.html": {
-  "fp": "e3e642d195d97c0e",
-  "date": "2026-12-24"
+  "fp": "39d8fce0a274f90e",
+  "date": "2026-12-30"
  },
  "gold-loan-calculator.html": {
-  "fp": "3c60f04223c1debf",
-  "date": "2026-12-24"
+  "fp": "fad9407f6c040ee9",
+  "date": "2026-12-30"
+ },
+ "gold-silver-price-today.html": {
+  "fp": "4f8fb944de207488",
+  "date": "2026-12-30"
  },
  "golden-ratio-calculator.html": {
   "fp": "8569e782abf0074c",
@@ -832,16 +872,16 @@
   "date": "2026-12-28"
  },
  "guitar-tuner.html": {
-  "fp": "3dedfe5df4986e3a",
-  "date": "2026-12-24"
+  "fp": "47990cef0cdff00b",
+  "date": "2026-12-30"
  },
  "hangman-game.html": {
   "fp": "342eaac4c90fc87b",
   "date": "2026-12-24"
  },
  "hash-generator.html": {
-  "fp": "719d6f37270c392f",
-  "date": "2026-12-22"
+  "fp": "4f6e3bd86c9e7399",
+  "date": "2026-12-30"
  },
  "hashtag-generator.html": {
   "fp": "fb487b7d494d0f42",
@@ -856,8 +896,8 @@
   "date": "2026-12-24"
  },
  "haversine-distance.html": {
-  "fp": "f54acbaf14ab6604",
-  "date": "2026-12-24"
+  "fp": "64027d7586b42eb1",
+  "date": "2026-12-30"
  },
  "headline-analyzer.html": {
   "fp": "530955f8709e3def",
@@ -868,16 +908,20 @@
   "date": "2026-12-24"
  },
  "heat-index-calculator.html": {
-  "fp": "ce47d201cbdac76a",
-  "date": "2026-12-24"
+  "fp": "1aa1de322c72792e",
+  "date": "2026-12-30"
+ },
+ "heic-to-jpg.html": {
+  "fp": "b9ce672b28f68572",
+  "date": "2026-12-30"
  },
  "heloc-calculator.html": {
   "fp": "116787af92361834",
   "date": "2026-12-24"
  },
  "hex-encoder.html": {
-  "fp": "8108483796b4bb3e",
-  "date": "2026-12-24"
+  "fp": "cdd9bba05731c3e4",
+  "date": "2026-12-30"
  },
  "high-school-gpa-calculator.html": {
   "fp": "a447b1f2b0cbe889",
@@ -912,8 +956,8 @@
   "date": "2026-12-24"
  },
  "horsepower-calculator.html": {
-  "fp": "73e53440c36e53b7",
-  "date": "2026-12-24"
+  "fp": "c3f86095d5533e5d",
+  "date": "2026-12-30"
  },
  "hourly-to-salary-calculator.html": {
   "fp": "8673e9aea3aa76ee",
@@ -940,16 +984,16 @@
   "date": "2026-12-28"
  },
  "hreflang-tag-generator.html": {
-  "fp": "a83081a8f91a7cf0",
-  "date": "2026-12-24"
+  "fp": "4bac6f41968afba7",
+  "date": "2026-12-30"
  },
  "hsn-code-validator.html": {
   "fp": "fd9ec73cd0187232",
   "date": "2026-12-24"
  },
  "hsn-gst-rate-finder.html": {
-  "fp": "ddf4d2f28b4327a0",
-  "date": "2026-12-24"
+  "fp": "19d0bb84bccc064e",
+  "date": "2026-12-30"
  },
  "htaccess-redirect-generator.html": {
   "fp": "0eeff31572751c76",
@@ -964,12 +1008,12 @@
   "date": "2026-12-25"
  },
  "html-to-markdown.html": {
-  "fp": "4bcce15096a56860",
-  "date": "2026-12-24"
+  "fp": "910b243e7363b4c8",
+  "date": "2026-12-30"
  },
  "iban-validator.html": {
-  "fp": "cbde17f674e7fbd6",
-  "date": "2026-12-24"
+  "fp": "dfd48420dbbbe05c",
+  "date": "2026-12-30"
  },
  "ideal-weight-calculator.html": {
   "fp": "19b482dd82aa0b5a",
@@ -980,36 +1024,36 @@
   "date": "2026-12-24"
  },
  "ifsc-validator.html": {
-  "fp": "53121e23d90197e0",
-  "date": "2026-12-24"
+  "fp": "95eea616d11e9977",
+  "date": "2026-12-30"
  },
  "image-color-picker.html": {
-  "fp": "5736a420b5a93206",
-  "date": "2026-12-24"
+  "fp": "5b223c116a29e5e4",
+  "date": "2026-12-30"
  },
  "image-compress.html": {
-  "fp": "bcd0f5e5b308f433",
-  "date": "2026-12-24"
+  "fp": "9c95b6ff978b86c3",
+  "date": "2026-12-30"
  },
  "image-converter.html": {
-  "fp": "594ad899780ea48e",
-  "date": "2026-12-24"
+  "fp": "d4e5f791b96fdbd4",
+  "date": "2026-12-30"
  },
  "image-cropper.html": {
-  "fp": "8e73eb09e3c6844c",
-  "date": "2026-12-25"
+  "fp": "f9e935b9e0b9119f",
+  "date": "2026-12-30"
  },
  "image-dimensions-analyzer.html": {
-  "fp": "38b64180303cb598",
-  "date": "2026-12-24"
+  "fp": "fc23369dfa434d56",
+  "date": "2026-12-30"
  },
  "image-resizer.html": {
-  "fp": "3374d98b9ed59e69",
-  "date": "2026-12-24"
+  "fp": "66793562836bed48",
+  "date": "2026-12-30"
  },
  "image-to-text.html": {
-  "fp": "760334886009ab0d",
-  "date": "2026-12-24"
+  "fp": "0937ea76c48cf8c5",
+  "date": "2026-12-30"
  },
  "income-tax-calculator.html": {
   "fp": "c1b0a93f7eee30e8",
@@ -1028,12 +1072,12 @@
   "date": "2026-12-24"
  },
  "inr-words.html": {
-  "fp": "a6bb4e88c432c22d",
-  "date": "2026-12-24"
+  "fp": "c1e990b47a0911e6",
+  "date": "2026-12-30"
  },
  "instagram-caption-counter.html": {
-  "fp": "4fe09cc68459f3a0",
-  "date": "2026-12-28"
+  "fp": "e31d4c8cc1ff7076",
+  "date": "2026-12-30"
  },
  "internet-speed-test.html": {
   "fp": "1e44d0fa4d09e06a",
@@ -1044,12 +1088,12 @@
   "date": "2026-12-24"
  },
  "ipv4-to-decimal.html": {
-  "fp": "eb879a20faed45f5",
-  "date": "2026-12-24"
+  "fp": "21edb60b7707bb95",
+  "date": "2026-12-30"
  },
  "ireland-income-tax-calculator.html": {
-  "fp": "9e3f396d1706c247",
-  "date": "2026-12-28"
+  "fp": "9fd2bd775db237d4",
+  "date": "2026-12-30"
  },
  "irr-calculator.html": {
   "fp": "08309d0e1f0c69bd",
@@ -1060,28 +1104,28 @@
   "date": "2026-12-24"
  },
  "jpg-to-pdf.html": {
-  "fp": "c38c1c51c7523984",
-  "date": "2026-12-24"
+  "fp": "a10e26a639cc7155",
+  "date": "2026-12-30"
  },
  "json-formatter.html": {
   "fp": "d49906e8f7f3e251",
   "date": "2026-12-25"
  },
  "json-minifier.html": {
-  "fp": "ce23829041df85ae",
-  "date": "2026-12-24"
+  "fp": "7a072622ee1ec8d9",
+  "date": "2026-12-30"
  },
  "json-path-finder.html": {
-  "fp": "f0e85385d4c931f7",
-  "date": "2026-12-24"
+  "fp": "9873791b4a8ea31b",
+  "date": "2026-12-30"
  },
  "json-to-csv.html": {
   "fp": "5f80dfda6a6e046d",
   "date": "2026-12-24"
  },
  "json-to-xml-converter.html": {
-  "fp": "c57b2f4548953e76",
-  "date": "2026-12-24"
+  "fp": "2eca7a810b1c5e46",
+  "date": "2026-12-30"
  },
  "json-to-yaml.html": {
   "fp": "b7a7883470a463bb",
@@ -1100,8 +1144,8 @@
   "date": "2026-12-24"
  },
  "kebab-case-converter.html": {
-  "fp": "f8183af7b80e6410",
-  "date": "2026-12-24"
+  "fp": "f666f14e27f62913",
+  "date": "2026-12-30"
  },
  "kenya-corporate-tax-calculator.html": {
   "fp": "2d8af0c1c9701bbc",
@@ -1116,8 +1160,8 @@
   "date": "2026-12-28"
  },
  "keyboard-tester.html": {
-  "fp": "f7178dfd862c79a2",
-  "date": "2026-12-24"
+  "fp": "8cd5917a1e147c9d",
+  "date": "2026-12-30"
  },
  "keyword-density-checker.html": {
   "fp": "82a8bbf77edface0",
@@ -1168,36 +1212,40 @@
   "date": "2026-12-24"
  },
  "leetspeak-converter.html": {
-  "fp": "2c51c57d3f253c2d",
-  "date": "2026-12-24"
+  "fp": "1e5d66167b8e8aad",
+  "date": "2026-12-30"
  },
  "letter-grade-calculator.html": {
   "fp": "0669a8c57ac7ec9f",
   "date": "2026-12-24"
  },
  "levenshtein-distance.html": {
-  "fp": "ba0ff215ca0efd4f",
-  "date": "2026-12-28"
+  "fp": "80e2c6a9eaa781bb",
+  "date": "2026-12-30"
  },
  "life-insurance-calculator.html": {
   "fp": "8bf4fce1f30f0b85",
   "date": "2026-12-24"
  },
  "line-numbers.html": {
-  "fp": "152793ad42d2bfac",
-  "date": "2026-12-24"
+  "fp": "7711d372d7688f56",
+  "date": "2026-12-30"
  },
  "linkedin-character-counter.html": {
   "fp": "6d5099b82e7a71d4",
   "date": "2026-12-28"
  },
  "list-shuffler.html": {
-  "fp": "cc906b5e9ba324bf",
-  "date": "2026-12-24"
+  "fp": "75b45620fcba8898",
+  "date": "2026-12-30"
  },
  "liter-to-gallon-converter.html": {
   "fp": "4606f6b2bcfe67bb",
   "date": "2026-12-28"
+ },
+ "live-currency-converter.html": {
+  "fp": "ce0344705325c865",
+  "date": "2026-12-30"
  },
  "llms-txt-generator.html": {
   "fp": "05fc9549ff951abd",
@@ -1216,8 +1264,8 @@
   "date": "2026-12-24"
  },
  "lorem-ipsum.html": {
-  "fp": "fc23749385a0e372",
-  "date": "2026-12-24"
+  "fp": "dc23bdb5703944c4",
+  "date": "2026-12-30"
  },
  "lottery-numbers.html": {
   "fp": "c5106b4dc8418f65",
@@ -1252,8 +1300,8 @@
   "date": "2026-12-24"
  },
  "marathon-pace-calculator.html": {
-  "fp": "a6cdf56364c47169",
-  "date": "2026-12-24"
+  "fp": "9bd991cd50cbf6c5",
+  "date": "2026-12-30"
  },
  "margin-calculator.html": {
   "fp": "de65d31e8cdae7df",
@@ -1264,8 +1312,8 @@
   "date": "2026-12-24"
  },
  "markdown-to-text.html": {
-  "fp": "303d5b1ffc8a07db",
-  "date": "2026-12-24"
+  "fp": "5257d7075813cea4",
+  "date": "2026-12-30"
  },
  "markup-calculator.html": {
   "fp": "86994bb4f47b6399",
@@ -1284,8 +1332,8 @@
   "date": "2026-12-24"
  },
  "median-calculator.html": {
-  "fp": "9089672789dd1f29",
-  "date": "2026-12-24"
+  "fp": "8c6679c373cfbdb0",
+  "date": "2026-12-30"
  },
  "meeting-planner.html": {
   "fp": "d1000d46f1465077",
@@ -1316,12 +1364,12 @@
   "date": "2026-12-24"
  },
  "metronome.html": {
-  "fp": "3fdd4e0c1a32445a",
-  "date": "2026-12-28"
+  "fp": "2fffa66073924e6b",
+  "date": "2026-12-30"
  },
  "mic-test.html": {
-  "fp": "ca3823c33b1472d4",
-  "date": "2026-12-24"
+  "fp": "695f55ab38e25ec6",
+  "date": "2026-12-30"
  },
  "miles-to-km-converter.html": {
   "fp": "42146cc8f6fd99a2",
@@ -1332,16 +1380,16 @@
   "date": "2026-12-24"
  },
  "mime-type-lookup.html": {
-  "fp": "061ad7c53f66867a",
-  "date": "2026-12-24"
+  "fp": "e4d94a455b4ee059",
+  "date": "2026-12-30"
  },
  "minesweeper-game.html": {
   "fp": "de02141ff8a9c97a",
   "date": "2026-12-28"
  },
  "minify-css.html": {
-  "fp": "0665084a66be48c3",
-  "date": "2026-12-24"
+  "fp": "1e9f629c451ec01f",
+  "date": "2026-12-30"
  },
  "mm-to-inches-converter.html": {
   "fp": "db5b33522687c56b",
@@ -1372,8 +1420,12 @@
   "date": "2026-12-24"
  },
  "mortgage-payment-calculator.html": {
-  "fp": "80800472e6642c08",
-  "date": "2026-12-24"
+  "fp": "76848985bcb2f78b",
+  "date": "2026-12-30"
+ },
+ "mouse-test.html": {
+  "fp": "5d94af7087e37a27",
+  "date": "2026-12-30"
  },
  "mpesa-fee-calculator.html": {
   "fp": "2272d1fe339b930c",
@@ -1400,8 +1452,8 @@
   "date": "2026-12-24"
  },
  "nautical-mile-converter.html": {
-  "fp": "1b96a3439aabfa2e",
-  "date": "2026-12-24"
+  "fp": "8b38057f13c23f72",
+  "date": "2026-12-30"
  },
  "net-pay-calculator.html": {
   "fp": "afed908138aa2fc0",
@@ -1444,8 +1496,8 @@
   "date": "2026-12-18"
  },
  "normalize-spaces.html": {
-  "fp": "4ab3ab1e974012ff",
-  "date": "2026-12-24"
+  "fp": "389ecc452531bea7",
+  "date": "2026-12-30"
  },
  "notice-period-calculator.html": {
   "fp": "6dda248921714b7b",
@@ -1476,8 +1528,8 @@
   "date": "2026-12-24"
  },
  "number-to-words.html": {
-  "fp": "477d0eb5ac1967a7",
-  "date": "2026-12-24"
+  "fp": "8cbe5935a0baf84a",
+  "date": "2026-12-30"
  },
  "ohms-law-calculator.html": {
   "fp": "ef25200fea3b0381",
@@ -1496,12 +1548,12 @@
   "date": "2026-12-28"
  },
  "online-alarm-clock.html": {
-  "fp": "fd5a71bf8aa69120",
-  "date": "2026-12-24"
+  "fp": "99fecf198db248a4",
+  "date": "2026-12-30"
  },
  "online-notepad.html": {
-  "fp": "ad46ae07da627c91",
-  "date": "2026-12-24"
+  "fp": "34c0277b45fb07f8",
+  "date": "2026-12-30"
  },
  "open-graph-tag-generator.html": {
   "fp": "2ac6cb4296e2f278",
@@ -1532,8 +1584,8 @@
   "date": "2026-12-24"
  },
  "palindrome-checker.html": {
-  "fp": "2494a28e8d5b2d33",
-  "date": "2026-12-24"
+  "fp": "8be6b374b7e1bb93",
+  "date": "2026-12-30"
  },
  "pan-card-validator.html": {
   "fp": "810b82401c38a547",
@@ -1544,8 +1596,8 @@
   "date": "2026-12-24"
  },
  "paragraph-counter.html": {
-  "fp": "bf70e70c19769ec0",
-  "date": "2026-12-24"
+  "fp": "1a4d51901c3de2f1",
+  "date": "2026-12-30"
  },
  "paragraph-splitter.html": {
   "fp": "9a8bbdcf2248c3db",
@@ -1556,8 +1608,8 @@
   "date": "2026-12-24"
  },
  "passport-size-photo.html": {
-  "fp": "cbda8afab360cc12",
-  "date": "2026-12-24"
+  "fp": "bb95b43f8448203a",
+  "date": "2026-12-30"
  },
  "password-entropy-calculator.html": {
   "fp": "8cfa802f8e4d6d20",
@@ -1568,8 +1620,8 @@
   "date": "2026-12-28"
  },
  "password-strength.html": {
-  "fp": "e16a489269d078c4",
-  "date": "2026-12-24"
+  "fp": "3d67645c21ce4cf4",
+  "date": "2026-12-30"
  },
  "pay-raise-calculator.html": {
   "fp": "7df73a8586463d33",
@@ -1584,20 +1636,20 @@
   "date": "2026-12-25"
  },
  "pdf-info-viewer.html": {
-  "fp": "996b11a3df252c92",
-  "date": "2026-12-24"
+  "fp": "d35be53eb02a0b25",
+  "date": "2026-12-30"
  },
  "pdf-merge.html": {
-  "fp": "a3049235235a3742",
-  "date": "2026-12-25"
+  "fp": "02e944e35704c091",
+  "date": "2026-12-30"
  },
  "pdf-page-counter.html": {
-  "fp": "2165a3d6a395bb15",
-  "date": "2026-12-24"
+  "fp": "496ede1aa283a0b6",
+  "date": "2026-12-30"
  },
  "pdf-rotate.html": {
-  "fp": "455a2ed0defa4a43",
-  "date": "2026-12-24"
+  "fp": "fca50f73bf3c7964",
+  "date": "2026-12-30"
  },
  "pdf-to-jpg.html": {
   "fp": "265bb25061c5cc4a",
@@ -1608,16 +1660,16 @@
   "date": "2026-12-25"
  },
  "pem-certificate-viewer.html": {
-  "fp": "b55da48f8e561f91",
-  "date": "2026-12-24"
+  "fp": "8b8b5951fd896ea8",
+  "date": "2026-12-30"
  },
  "peptide-calculator.html": {
   "fp": "e0d51027747400b2",
   "date": "2026-12-10"
  },
  "percentage-calculator.html": {
-  "fp": "a2268efc2142be9b",
-  "date": "2026-12-28"
+  "fp": "fcf2fee3048c5d11",
+  "date": "2026-12-30"
  },
  "percentage-change-calculator.html": {
   "fp": "be05ffcbd351d43c",
@@ -1663,6 +1715,14 @@
   "fp": "29814f240195f70c",
   "date": "2026-12-28"
  },
+ "photo-collage-maker.html": {
+  "fp": "5d5fd546fa5a2070",
+  "date": "2026-12-30"
+ },
+ "photo-metadata-viewer.html": {
+  "fp": "072ec248ddbbaf7d",
+  "date": "2026-12-30"
+ },
  "pincode-format.html": {
   "fp": "fff90fbbcdc15771",
   "date": "2026-12-24"
@@ -1692,8 +1752,8 @@
   "date": "2026-12-24"
  },
  "post-office-mis-calculator.html": {
-  "fp": "7ecd8ade6b0c1c38",
-  "date": "2026-12-28"
+  "fp": "cdc753e4aa8eae72",
+  "date": "2026-12-30"
  },
  "pound-to-euro-calculator.html": {
   "fp": "e8a6fd14e5a4be4b",
@@ -1724,8 +1784,8 @@
   "date": "2026-12-24"
  },
  "prime-checker.html": {
-  "fp": "b127959d3e399bd7",
-  "date": "2026-12-24"
+  "fp": "59cc44868b19529b",
+  "date": "2026-12-30"
  },
  "prime-factorization.html": {
   "fp": "689dc2a94051e587",
@@ -1746,6 +1806,10 @@
  "property-tax-calculator.html": {
   "fp": "f278d6c89a773055",
   "date": "2026-12-24"
+ },
+ "protect-pdf.html": {
+  "fp": "7e6d396b4c02a8e2",
+  "date": "2026-12-30"
  },
  "protein-intake-calculator.html": {
   "fp": "f1d4d14bdd6342f0",
@@ -1772,8 +1836,8 @@
   "date": "2026-12-24"
  },
  "random-number.html": {
-  "fp": "e627dd081d2a8896",
-  "date": "2026-12-24"
+  "fp": "add336475ad61865",
+  "date": "2026-12-30"
  },
  "random-picker.html": {
   "fp": "6820b8de9300dcb6",
@@ -1796,36 +1860,36 @@
   "date": "2026-12-24"
  },
  "reaction-time-test.html": {
-  "fp": "4529cc833eb4f18f",
-  "date": "2026-12-24"
+  "fp": "c21cfde6ecc96509",
+  "date": "2026-12-30"
  },
  "reading-time.html": {
-  "fp": "fe9f039a3dc15460",
-  "date": "2026-12-24"
+  "fp": "600ff8163b2ea06d",
+  "date": "2026-12-30"
  },
  "reddit-title-character-counter.html": {
   "fp": "741f53f4b1de96b8",
   "date": "2026-12-28"
  },
  "reduce-image-size-in-kb.html": {
-  "fp": "df673c73297cba16",
-  "date": "2026-12-24"
+  "fp": "ddef8cd6fdb4cc55",
+  "date": "2026-12-30"
  },
  "refinance-calculator.html": {
   "fp": "46a7c7ad778ea7d9",
   "date": "2026-12-24"
  },
  "refresh-rate-test.html": {
-  "fp": "be0f6e5d3a783403",
-  "date": "2026-12-24"
+  "fp": "1ed53b105777339a",
+  "date": "2026-12-30"
  },
  "regex-builder.html": {
   "fp": "50f0a71580d6b78d",
   "date": "2026-12-24"
  },
  "regex-tester.html": {
-  "fp": "3a24cc674badf1df",
-  "date": "2026-12-24"
+  "fp": "ba612eb95e202e2a",
+  "date": "2026-12-30"
  },
  "remove-duplicate-lines.html": {
   "fp": "a25f65e9d832994a",
@@ -1847,9 +1911,13 @@
   "fp": "54a9930b4d535dba",
   "date": "2026-12-24"
  },
+ "reorder-pdf-pages.html": {
+  "fp": "ce9495ca25f5bb2c",
+  "date": "2026-12-30"
+ },
  "resume-builder.html": {
-  "fp": "1e1bad84ddaf9176",
-  "date": "2026-12-25"
+  "fp": "92d24f162f67000a",
+  "date": "2026-12-30"
  },
  "retirement-calculator.html": {
   "fp": "3ff8bc7f5f02dcd7",
@@ -1900,8 +1968,8 @@
   "date": "2026-12-24"
  },
  "roman-numerals.html": {
-  "fp": "2ae8d5b7d269cf5e",
-  "date": "2026-12-28"
+  "fp": "6451e47f19905a01",
+  "date": "2026-12-30"
  },
  "roof-pitch-calculator.html": {
   "fp": "3457f010fffd33a8",
@@ -1912,8 +1980,12 @@
   "date": "2026-12-24"
  },
  "rot13-encoder.html": {
-  "fp": "72f8dbee5d7a8909",
-  "date": "2026-12-24"
+  "fp": "fae5e411761367a5",
+  "date": "2026-12-30"
+ },
+ "rotate-image.html": {
+  "fp": "3cafb6513f2d1345",
+  "date": "2026-12-30"
  },
  "roth-ira-calculator.html": {
   "fp": "38607cefad530e9c",
@@ -1988,12 +2060,12 @@
   "date": "2026-12-24"
  },
  "screen-recorder.html": {
-  "fp": "fc3dce9240937105",
-  "date": "2026-12-24"
+  "fp": "9ac2ca2671b63bf2",
+  "date": "2026-12-30"
  },
  "screen-resolution.html": {
-  "fp": "05a8f149b82d33dd",
-  "date": "2026-12-24"
+  "fp": "32f2007295d9f53a",
+  "date": "2026-12-30"
  },
  "scss-calculator.html": {
   "fp": "5e49c4ede808dc83",
@@ -2012,12 +2084,12 @@
   "date": "2026-12-24"
  },
  "semester-gpa-calculator.html": {
-  "fp": "3a8d006c10c17752",
-  "date": "2026-12-24"
+  "fp": "28b31ec387394d09",
+  "date": "2026-12-30"
  },
  "semver-compare.html": {
-  "fp": "fa36e2521e6cc376",
-  "date": "2026-12-24"
+  "fp": "f564f7c43f5c2f0d",
+  "date": "2026-12-30"
  },
  "senior-deduction-calculator.html": {
   "fp": "04f453bda651e256",
@@ -2036,16 +2108,20 @@
   "date": "2026-12-24"
  },
  "sha1-hash.html": {
-  "fp": "e2c9dc1e9c171568",
-  "date": "2026-12-24"
+  "fp": "d109a719eaf77e92",
+  "date": "2026-12-30"
  },
  "shoe-size-converter.html": {
   "fp": "5acc9f86221f1ed8",
   "date": "2026-12-24"
  },
+ "sign-pdf.html": {
+  "fp": "95652936b6f580b0",
+  "date": "2026-12-30"
+ },
  "signature-maker.html": {
-  "fp": "dd35d9222112b89f",
-  "date": "2026-12-28"
+  "fp": "be8677ad3b5150fc",
+  "date": "2026-12-30"
  },
  "simon-game.html": {
   "fp": "7587ecc0192639fd",
@@ -2068,12 +2144,12 @@
   "date": "2026-12-24"
  },
  "slug-generator.html": {
-  "fp": "31c444d21cc479b3",
-  "date": "2026-12-24"
+  "fp": "b1091479a7591360",
+  "date": "2026-12-30"
  },
  "snake-case-converter.html": {
-  "fp": "0534f8a539dcb3b2",
-  "date": "2026-12-24"
+  "fp": "564205264f88f9a2",
+  "date": "2026-12-30"
  },
  "snake-game.html": {
   "fp": "99a5ea56fba8a8f5",
@@ -2088,8 +2164,8 @@
   "date": "2026-12-24"
  },
  "sort-lines.html": {
-  "fp": "1501fe697a1f96a5",
-  "date": "2026-12-24"
+  "fp": "c55831acb673c56a",
+  "date": "2026-12-30"
  },
  "south-africa-paye-calculator.html": {
   "fp": "0d3bef713ebe87f3",
@@ -2102,6 +2178,10 @@
  "spain-income-tax-calculator.html": {
   "fp": "51321bee5199cb48",
   "date": "2026-12-28"
+ },
+ "speaker-test.html": {
+  "fp": "90c87bc6068b16a5",
+  "date": "2026-12-30"
  },
  "speaking-time-calculator.html": {
   "fp": "04585190e77d1f27",
@@ -2120,16 +2200,16 @@
   "date": "2026-12-24"
  },
  "spin-the-wheel.html": {
-  "fp": "a063469414edd4c0",
-  "date": "2026-12-25"
+  "fp": "0417dab1cc3d6316",
+  "date": "2026-12-30"
  },
  "split-bill.html": {
   "fp": "07c47d8cb63248dd",
   "date": "2026-12-24"
  },
  "split-pdf.html": {
-  "fp": "07f5bf5620a98a07",
-  "date": "2026-12-24"
+  "fp": "9e3f575743bffd5d",
+  "date": "2026-12-30"
  },
  "sql-formatter.html": {
   "fp": "af36aa14141a1980",
@@ -2144,8 +2224,8 @@
   "date": "2026-12-28"
  },
  "square-root-calculator.html": {
-  "fp": "9a7d4ccf5c011605",
-  "date": "2026-12-24"
+  "fp": "0db9a81e6a34b6ce",
+  "date": "2026-12-30"
  },
  "sss-contribution-calculator.html": {
   "fp": "95777ac54b219eea",
@@ -2160,12 +2240,12 @@
   "date": "2026-12-28"
  },
  "standard-deviation-calculator.html": {
-  "fp": "2815a380c22a8b61",
-  "date": "2026-12-24"
+  "fp": "a61ff96b4d928493",
+  "date": "2026-12-30"
  },
  "standard-deviation.html": {
-  "fp": "a737d72ca7446fb2",
-  "date": "2026-12-24"
+  "fp": "50d469740de5ff94",
+  "date": "2026-12-30"
  },
  "stcg-tax-calculator.html": {
   "fp": "2464872d3bd9f956",
@@ -2192,8 +2272,8 @@
   "date": "2026-12-24"
  },
  "string-case-converter.html": {
-  "fp": "77c6dca8c999daee",
-  "date": "2026-12-24"
+  "fp": "83506efbbc2495af",
+  "date": "2026-12-30"
  },
  "strip-html.html": {
   "fp": "d73fd7e4ae31770d",
@@ -2232,8 +2312,8 @@
   "date": "2026-12-24"
  },
  "swp-calculator.html": {
-  "fp": "6f1c760ee8f28399",
-  "date": "2026-12-24"
+  "fp": "9bc457a934bbe7b1",
+  "date": "2026-12-30"
  },
  "syllable-counter.html": {
   "fp": "395ee77c4326e130",
@@ -2292,24 +2372,24 @@
   "date": "2026-12-24"
  },
  "text-to-speech.html": {
-  "fp": "2a3d188a03234085",
-  "date": "2026-12-24"
+  "fp": "5b78e8673f2a3264",
+  "date": "2026-12-30"
  },
  "tic-tac-toe.html": {
   "fp": "a4ed1c809a27b138",
   "date": "2026-12-24"
  },
  "tiktok-caption-counter.html": {
-  "fp": "4103ee329319f490",
-  "date": "2026-12-28"
+  "fp": "175c21a7a79d57f8",
+  "date": "2026-12-30"
  },
  "tile-calculator.html": {
   "fp": "a16497129d4a9348",
   "date": "2026-12-24"
  },
  "time-card-calculator.html": {
-  "fp": "47fc3cf7ad49313e",
-  "date": "2026-12-24"
+  "fp": "60329abc9d508b26",
+  "date": "2026-12-30"
  },
  "time-difference.html": {
   "fp": "31828f232ac0fa60",
@@ -2320,8 +2400,8 @@
   "date": "2026-12-24"
  },
  "time-zone-converter.html": {
-  "fp": "7d84c0eb0a7f17e0",
-  "date": "2026-12-24"
+  "fp": "f076d6fcc646eeeb",
+  "date": "2026-12-30"
  },
  "tip-calculator.html": {
   "fp": "390b7b4b8bdd783e",
@@ -2330,6 +2410,14 @@
  "title-case-converter.html": {
   "fp": "7a1d36fee5aa0a2c",
   "date": "2026-12-24"
+ },
+ "tone-generator.html": {
+  "fp": "4401ab7ba2604def",
+  "date": "2026-12-30"
+ },
+ "touch-screen-test.html": {
+  "fp": "120719c8332b6a05",
+  "date": "2026-12-30"
  },
  "twitter-character-counter.html": {
   "fp": "16ab48aa3c3b74f4",
@@ -2396,8 +2484,8 @@
   "date": "2026-12-24"
  },
  "unit-price-calculator.html": {
-  "fp": "cd1fc3280bc83f8c",
-  "date": "2026-12-28"
+  "fp": "c0ace87fcb8c9b77",
+  "date": "2026-12-30"
  },
  "unix-timestamp-converter.html": {
   "fp": "945407aa291f3e41",
@@ -2416,8 +2504,8 @@
   "date": "2026-12-24"
  },
  "url-parser.html": {
-  "fp": "a4cbb11f254f719b",
-  "date": "2026-12-24"
+  "fp": "adc53978fcfd2a53",
+  "date": "2026-12-30"
  },
  "user-agent.html": {
   "fp": "bf7ad21b3d02a185",
@@ -2448,16 +2536,16 @@
   "date": "2026-12-24"
  },
  "video-to-mp3.html": {
-  "fp": "9bb0fb2b041efcd6",
-  "date": "2026-12-25"
+  "fp": "8a98a9a3ce16c960",
+  "date": "2026-12-30"
  },
  "visa-requirements-india.html": {
   "fp": "e49f6ebe9838c26c",
   "date": "2026-12-24"
  },
  "voice-recorder.html": {
-  "fp": "b9b009752866a029",
-  "date": "2026-12-25"
+  "fp": "a94d53164c57507c",
+  "date": "2026-12-30"
  },
  "voltage-divider-calculator.html": {
   "fp": "3ca41af57d9f8544",
@@ -2480,20 +2568,20 @@
   "date": "2026-12-24"
  },
  "webcam-test.html": {
-  "fp": "3dc70fe205226207",
-  "date": "2026-12-24"
+  "fp": "b2c4f146fdc4a6ff",
+  "date": "2026-12-30"
  },
  "webp-to-png-converter.html": {
-  "fp": "c7f4c796f3c9abd4",
-  "date": "2026-12-28"
+  "fp": "91ee55e5349b221a",
+  "date": "2026-12-30"
  },
  "week-number-calculator.html": {
   "fp": "189de0b6a1f151d6",
   "date": "2026-12-24"
  },
  "weighted-average-calculator.html": {
-  "fp": "8b58f73c9efe437c",
-  "date": "2026-12-24"
+  "fp": "ef681df651149953",
+  "date": "2026-12-30"
  },
  "whack-a-mole.html": {
   "fp": "d2a25ed982b220eb",
@@ -2516,16 +2604,16 @@
   "date": "2026-12-24"
  },
  "word-counter.html": {
-  "fp": "d306c21cb2e9374b",
-  "date": "2026-12-25"
+  "fp": "389bcd8f3087925c",
+  "date": "2026-12-31"
  },
  "word-frequency.html": {
   "fp": "fd155f7de48cced6",
   "date": "2026-12-24"
  },
  "word-to-pdf.html": {
-  "fp": "fae117abb03ec1c2",
-  "date": "2026-12-24"
+  "fp": "495e13a99caacb5a",
+  "date": "2026-12-30"
  },
  "wordle-game.html": {
   "fp": "d0e695588d8e930f",
@@ -2536,8 +2624,8 @@
   "date": "2026-12-24"
  },
  "work-days.html": {
-  "fp": "81083fc8fb518351",
-  "date": "2026-12-24"
+  "fp": "df29c184364ec28d",
+  "date": "2026-12-30"
  },
  "work-hours-calculator.html": {
   "fp": "0aca26012868b546",
@@ -2552,28 +2640,28 @@
   "date": "2026-12-24"
  },
  "xml-formatter.html": {
-  "fp": "9ce5ef754e7bf48b",
-  "date": "2026-12-24"
+  "fp": "619b91ce94053246",
+  "date": "2026-12-30"
  },
  "xml-to-json-converter.html": {
-  "fp": "df79ceda82314ce1",
-  "date": "2026-12-24"
+  "fp": "ccf024330a25066e",
+  "date": "2026-12-30"
  },
  "yaml-to-json.html": {
   "fp": "1ebc9f32be1a2e96",
   "date": "2026-12-24"
  },
  "yes-or-no.html": {
-  "fp": "069b8fdab37f9aa6",
-  "date": "2026-12-25"
+  "fp": "e14543cfacb1a19a",
+  "date": "2026-12-30"
  },
  "youtube-description-counter.html": {
-  "fp": "7b62ad6e6f123150",
-  "date": "2026-12-28"
+  "fp": "2ed78aa2ab9e44e0",
+  "date": "2026-12-30"
  },
  "youtube-tags-generator.html": {
-  "fp": "4a3323991f026a6d",
-  "date": "2026-12-28"
+  "fp": "c5939f15b281e12a",
+  "date": "2026-12-30"
  },
  "youtube-title-character-counter.html": {
   "fp": "f2c1d1169fb77b27",

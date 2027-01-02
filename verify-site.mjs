@@ -78,6 +78,16 @@ execSync("node build-site.mjs", {
   env: { ...process.env, SKIP_TRANSLATE: process.env.SKIP_TRANSLATE || "1" },
 });
 
+// The build re-dates every changed tool until content-dates.json is committed, so an old file
+// shows unchanged pages as updated on each new day (and announces them to search engines).
+try {
+  const committed = execSync("git show HEAD:content-dates.json", { cwd: ROOT, encoding: "utf8", maxBuffer: 1e8, stdio: ["ignore", "pipe", "ignore"] });
+  if (committed !== fs.readFileSync(path.join(ROOT, "content-dates.json"), "utf8"))
+    console.log("⚠ content-dates.json changed: commit it with this work, or unchanged pages will show a new date every day.");
+} catch {
+  /* not a git checkout */
+}
+
 console.log("→ node ads-txt.test.mjs");
 execSync("node ads-txt.test.mjs", { cwd: ROOT, stdio: "inherit" });
 console.log("→ node publisher-attribution.test.mjs");
