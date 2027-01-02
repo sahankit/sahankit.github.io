@@ -80,7 +80,7 @@ export const demandPageDepth = {
         list: [
           "Mark a start line and walk 20 normal steps.",
           "Measure the distance in inches from the start line to where you stop.",
-          "Divide by 20 and enter the result in the stride box.",
+          "Divide by 20 and enter the result in the step length box.",
         ],
         paragraphs: ["Measure one step, from one heel to the other heel. Some guides call two steps a stride; entering that figure would double your distance. If you cannot measure, 0.41 × your height is a common estimate. For someone 5 ft 8 in (68 inches) tall, that is about 28 inches."],
       },

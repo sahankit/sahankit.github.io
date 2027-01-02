@@ -57,9 +57,9 @@ document.getElementById('reset').onclick=()=>{
 <div class="tool-panel">
   <label for="n">Value</label><input id="n" type="number" value="1048576" />
   <label for="from">From</label>
-  <select id="from"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576" selected>MB</option><option value="1073741824">GB</option></select>
+  <select id="from"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576" selected>MB</option><option value="1073741824">GB</option><option value="1099511627776">TB</option></select>
   <label for="to">To</label>
-  <select id="to"><option value="1024">KB</option><option value="1048576">MB</option><option value="1073741824" selected>GB</option><option value="1099511627776">TB</option></select>
+  <select id="to"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576">MB</option><option value="1073741824" selected>GB</option><option value="1099511627776">TB</option></select>
   <button type="button" class="primary" id="go">Convert</button>
   <p id="out" class="ok"></p>
 </div>

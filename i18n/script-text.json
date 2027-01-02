@@ -1854,7 +1854,7 @@
 "'Enter taxable profit.": "أدخل الربح الخاضع للضريبة.",
 "'Small (0% CIT)": "صغيرة (0% CIT)",
 "'Standard": "عادية",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "لا يشمل الحساب الحد الأدنى للضريبة الفعلية على المجموعات الكبيرة والمخصصات الرأسمالية. تأكد من FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "لا يشمل الحساب الحد الأدنى للضريبة الفعلية على المجموعات الكبيرة والمخصصات الرأسمالية. تأكد من NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "أدخل مبلغًا غير سالب.",
@@ -5184,7 +5184,7 @@
 "'Enter taxable profit.": "করযোগ্য মুনাফা লিখুন।",
 "'Small (0% CIT)": "ছোট (0% CIT)",
 "'Standard": "সাধারণ",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "বড় গোষ্ঠীর ন্যূনতম কার্যকর কর ও মূলধনী ভাতা ধরা হয়নি। FIRS-এর কাছে নিশ্চিত হয়ে নিন।"
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "বড় গোষ্ঠীর ন্যূনতম কার্যকর কর ও মূলধনী ভাতা ধরা হয়নি। NRS-এর কাছে নিশ্চিত হয়ে নিন।"
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "0 বা তার বেশি পরিমাণ লিখুন।",
@@ -8377,7 +8377,7 @@
 "'Enter taxable profit.": "Geben Sie den steuerpflichtigen Gewinn ein.",
 "'Small (0% CIT)": "Klein (0% CIT)",
 "'Standard": "Regulär",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Die effektive Mindeststeuer für große Konzerne und steuerliche Abschreibungen sind nicht berücksichtigt. Klären Sie das mit der FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "Die effektive Mindeststeuer für große Konzerne und steuerliche Abschreibungen sind nicht berücksichtigt. Klären Sie das mit der NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Geben Sie einen Betrag ab 0 ein.",
@@ -11548,7 +11548,7 @@
 "'Enter taxable profit.": "Introduzca el beneficio imponible.",
 "'Small (0% CIT)": "Pequeña (0% CIT)",
 "'Standard": "Estándar",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "No se incluyen el impuesto efectivo mínimo para grandes grupos ni las deducciones por inversión en activos. Confírmelo con el FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "No se incluyen el impuesto efectivo mínimo para grandes grupos ni las deducciones por inversión en activos. Confírmelo con el NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Introduzca un importe que no sea negativo.",
@@ -14740,7 +14740,7 @@
 "nigeria-corporate-tax-calculator": {
 "'Enter taxable profit.": "Saisissez le bénéfice imposable.",
 "'Small (0% CIT)": "Petite (CIT 0 %)",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "L’impôt effectif minimum des grands groupes et les déductions pour amortissement ne sont pas pris en compte. Vérifiez auprès du FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "L’impôt effectif minimum des grands groupes et les déductions pour amortissement ne sont pas pris en compte. Vérifiez auprès du NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Saisissez un montant positif ou nul.",
@@ -17994,7 +17994,7 @@
 "'Enter taxable profit.": "कर योग्य लाभ दर्ज करें।",
 "'Small (0% CIT)": "छोटी कंपनी (0% CIT)",
 "'Standard": "सामान्य",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "बड़े समूहों का न्यूनतम प्रभावी टैक्स और कैपिटल अलाउंस शामिल नहीं हैं। FIRS से पुष्टि करें।"
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "बड़े समूहों का न्यूनतम प्रभावी टैक्स और कैपिटल अलाउंस शामिल नहीं हैं। NRS से पुष्टि करें।"
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "शून्य या उससे ज़्यादा राशि दर्ज करें।",
@@ -21154,7 +21154,7 @@
 "'Enter taxable profit.": "Masukkan laba kena pajak.",
 "'Small (0% CIT)": "Kecil (0% CIT)",
 "'Standard": "Standar",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Pajak efektif minimum untuk grup besar dan tunjangan modal tidak dihitung. Pastikan ke FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "Pajak efektif minimum untuk grup besar dan tunjangan modal tidak dihitung. Pastikan ke NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Masukkan jumlah yang tidak negatif.",
@@ -24364,7 +24364,7 @@
 "'Enter taxable profit.": "課税対象の利益を入力してください。",
 "'Small (0% CIT)": "小規模 (CIT 0%)",
 "'Standard": "標準",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "大規模グループの最低実効税額と資本控除は計算に含まれません。FIRSに確認してください。"
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "大規模グループの最低実効税額と資本控除は計算に含まれません。NRSに確認してください。"
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "0以上の金額を入力してください。",
@@ -27591,7 +27591,7 @@
 "'Enter taxable profit.": "과세 대상 이익을 입력하세요.",
 "'Small (0% CIT)": "소기업(CIT 0%)",
 "'Standard": "표준",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "대기업 그룹의 최저 실효세와 자본 공제는 반영하지 않습니다. FIRS에 확인하세요."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "대기업 그룹의 최저 실효세와 자본 공제는 반영하지 않습니다. NRS에 확인하세요."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "0 이상의 금액을 입력하세요.",
@@ -30752,7 +30752,7 @@
 "'Enter taxable profit.": "Insira o lucro tributável.",
 "'Small (0% CIT)": "Pequena (CIT de 0%)",
 "'Standard": "Padrão",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "O imposto efetivo mínimo para grandes grupos e as deduções de capital não são considerados. Confirme com a FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "O imposto efetivo mínimo para grandes grupos e as deduções de capital não são considerados. Confirme com a NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Insira um valor zero ou positivo.",
@@ -34059,7 +34059,7 @@
 "'Enter taxable profit.": "Введите налогооблагаемую прибыль.",
 "'Small (0% CIT)": "Малая (0% CIT)",
 "'Standard": "Обычная",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Минимальный эффективный налог для крупных групп и налоговая амортизация не учтены. Уточните в FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "Минимальный эффективный налог для крупных групп и налоговая амортизация не учтены. Уточните в NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Введите сумму от 0.",
@@ -37330,7 +37330,7 @@
 "'Enter taxable profit.": "Vergiye tabi kârı girin.",
 "'Small (0% CIT)": "Küçük (%0 CIT)",
 "'Standard": "Standart",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Büyük gruplar için asgari efektif vergi ve sermaye indirimleri hesaba katılmaz. FIRS üzerinden teyit edin."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "Büyük gruplar için asgari efektif vergi ve sermaye indirimleri hesaba katılmaz. NRS üzerinden teyit edin."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "0 veya daha büyük bir tutar girin.",
@@ -40497,7 +40497,7 @@
 "'Enter taxable profit.": "Hãy nhập lợi nhuận chịu thuế.",
 "'Small (0% CIT)": "Nhỏ (0% CIT)",
 "'Standard": "Thông thường",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "Không tính mức thuế thực tối thiểu cho tập đoàn lớn và khấu hao vốn. Hãy xác nhận với FIRS."
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "Không tính mức thuế thực tối thiểu cho tập đoàn lớn và khấu hao vốn. Hãy xác nhận với NRS."
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "Hãy nhập số tiền không âm.",
@@ -43755,7 +43755,7 @@
 "'Enter taxable profit.": "请输入应税利润。",
 "'Small (0% CIT)": "小型企业 (0% CIT)",
 "'Standard": "标准",
-"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.": "未考虑大型集团的最低有效税率和资本减免。请向 FIRS 确认。"
+"'Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.": "未考虑大型集团的最低有效税率和资本减免。请向 NRS 确认。"
 },
 "nigeria-paye-calculator": {
 "'Enter a non-negative amount.": "请输入不小于 0 的金额。",

@@ -1,5 +1,5 @@
 const aiNote =
-  "Requires desktop Chrome with built-in AI (Gemini Nano) and enough free disk space. Processing happens on your device—not on Sahankit servers.";
+  "Requires desktop Chrome with built-in AI (Gemini Nano) and enough free disk space. Processing happens on your device—not on ToolHQ servers.";
 
 export const batch17PageSeo = {
   "summariser.html": {
@@ -21,7 +21,7 @@ export const batch17PageSeo = {
       {
         h2: "Chrome built-in AI summariser",
         paragraphs: [
-          "This tool calls the browser’s Summarizer API (Gemini Nano). Your text is not sent to Sahankit—we do not run a summarization server.",
+          "This tool calls the browser’s Summarizer API (Gemini Nano). Your text is not sent to ToolHQ—we do not run a summarization server.",
           aiNote,
         ],
       },

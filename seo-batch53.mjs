@@ -44,9 +44,9 @@ export const batch53PageSeo = {
     ],
   },
   "nigeria-vat-calculator.html": {
-    metaTitle: "Nigeria VAT Calculator 7.5% — FIRS VAT (₦)",
+    metaTitle: "Nigeria VAT Calculator 7.5% — NRS VAT (₦)",
     metaDescription:
-      "Free Nigeria VAT calculator: add or extract 7.5% VAT from a naira price. FIRS-style invoice VAT tool.",
+      "Free Nigeria VAT calculator: add or extract 7.5% VAT from a naira price. NRS-style invoice VAT tool.",
     keywords:
       "nigeria vat calculator, nigeria 7.5% vat, firs vat calculator, vat calculator nigeria, add vat naira",
     sitemapPriority: "0.92",

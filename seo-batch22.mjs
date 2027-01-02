@@ -1,7 +1,7 @@
 /** SEO for batch 22 — high-volume search intents. */
 
 const local =
-  "Runs in your browser on Sahankit—no signup. Illustration only where noted; not medical, tax, or investment advice.";
+  "Runs in your browser on ToolHQ—no signup. Illustration only where noted; not medical, tax, or investment advice.";
 
 export const batch22PageSeo = {
   "pregnancy-due-date-calculator.html": {
@@ -34,7 +34,7 @@ export const batch22PageSeo = {
     metaTitle: "What Is My IP Address? — Free Public IP Lookup",
     metaDescription: "See your public IPv4 address in one click. Browser lookup via ipify—useful for VPN checks and remote access setup.",
     keywords: "what is my ip, my ip address, public ip lookup, whats my ip",
-    sections: [{ h2: "Public IP lookup", paragraphs: [local, "We call ipify.org from your browser; Sahankit does not log your IP on a backend."] }],
+    sections: [{ h2: "Public IP lookup", paragraphs: [local, "We call ipify.org from your browser; ToolHQ does not log your IP on a backend."] }],
     related: [{ href: "/user-agent/", label: "User agent" }, { href: "/dev/", label: "Developer hub" }],
   },
   "keyword-density-checker.html": {

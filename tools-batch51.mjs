@@ -108,7 +108,7 @@ document.getElementById('go').click();
       card: "Nigeria PAYE",
       cardDesc: "2026 PAYE bands (₦).",
       body: `<h1>Nigeria PAYE calculator (2026)</h1>
-<p class="prose" style="font-size:0.9rem">Uses progressive annual bands under the Nigeria Tax Act 2025 (from 1 Jan 2026): 0% / 15% / 18% / 21% / 23% / 25%. Enter <strong>taxable</strong> income after allowed deductions. Not FIRS advice.</p>
+<p class="prose" style="font-size:0.9rem">Uses progressive annual bands under the Nigeria Tax Act 2025 (from 1 Jan 2026): 0% / 15% / 18% / 21% / 23% / 25%. Enter <strong>taxable</strong> income after allowed deductions. Not NRS advice.</p>
 ${ad}
 <div class="tool-panel" data-share-calc data-copy-summary>
 <label for="mode">Input</label>

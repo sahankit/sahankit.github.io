@@ -37,7 +37,7 @@ export const ENGLISH_DESCRIPTIONS = {
   "/break-even-calculator/": "Find how many units you must sell to break even: fixed costs ÷ (price − variable cost). With 50,000 fixed and 50 margin, that is 1,000 units.",
   "/brick-calculator/": "Estimate the bricks needed for a wall from its area, brick face size and mortar joint. 100 sq ft of standard brick takes 688, including 5% waste.",
   "/btu-calculator/": "Estimate the air conditioner size for a room at 20 BTU per sq ft, adjusted 10% for sun or shade. The rule runs low for small rooms.",
-  "/bytes-converter/": "Convert bytes, KB, MB or GB into larger or smaller units up to TB, using 1,024 per step. Learn why a 1 TB drive shows as about 931 GB.",
+  "/bytes-converter/": "Convert between bytes, KB, MB, GB and TB, using 1,024 per step. Learn why a 1 TB drive shows as about 931 GB.",
   "/cagr-calculator/": "Calculate CAGR from a beginning value, ending value and number of years. Money that doubles in 5 years has grown at 14.87% a year.",
   "/calorie-calculator/": "Estimate the daily calories you need to maintain weight from sex, age, kg, cm and activity. It multiplies Mifflin-St Jeor BMR by a factor of 1.2 to 1.9.",
   "/calories-burned-running-calculator/": "Estimate calories burned running from body weight in kg and distance in miles. It uses a MET of 9.8, so a 70 kg runner burns about 120 kcal per mile.",

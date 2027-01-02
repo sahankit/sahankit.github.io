@@ -215,7 +215,7 @@ export const thinPageDepth4 = {
         list: [
           "<strong>Neck:</strong> just below the larynx, with the tape sloping slightly down at the front.",
           "<strong>Waist, men:</strong> level with the navel.",
-          "<strong>Waist, women:</strong> at the narrowest point. The label on this page says navel, but the original method uses the narrowest point for women.",
+          "<strong>Waist, women:</strong> at the narrowest point.",
           "<strong>Hip, women only:</strong> at the widest point of the buttocks.",
         ],
       },

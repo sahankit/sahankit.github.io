@@ -10,7 +10,7 @@ export function batch29Tools(ad) {
       file: "ai-translator.html",
       category: "writing",
       title: "AI Translator — Chrome On-Device Translation",
-      desc: "Translate text with Chrome’s Translator API. Private on-device translation—no upload to Sahankit.",
+      desc: "Translate text with Chrome’s Translator API. Private on-device translation—no upload to ToolHQ.",
       card: "AI translator",
       cardDesc: "Chrome Translator API.",
       body: `<h1>AI translator (Chrome)</h1>

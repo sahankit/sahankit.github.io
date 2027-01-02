@@ -107,8 +107,8 @@ export function batch53Tools(ad) {
       vatTool({
         path: "/nigeria-vat-calculator.html",
         file: "nigeria-vat-calculator.html",
-        title: "Nigeria VAT Calculator 7.5% — FIRS VAT (₦)",
-        desc: "Add or extract 7.5% Nigeria VAT from a price in naira. Free FIRS-style VAT calculator for invoices.",
+        title: "Nigeria VAT Calculator 7.5% — NRS VAT (₦)",
+        desc: "Add or extract 7.5% Nigeria VAT from a price in naira. Free NRS-style VAT calculator for invoices.",
         card: "Nigeria VAT",
         cardDesc: "7.5% VAT add/remove.",
         h1: "Nigeria VAT calculator (7.5%)",
@@ -347,7 +347,7 @@ document.getElementById('go').click();
       card: "Nigeria CIT",
       cardDesc: "CIT + development levy.",
       body: `<h1>Nigeria corporate tax calculator</h1>
-<p class="prose" style="font-size:0.9rem">Illustration under common Nigeria Tax Act 2025 framing: <strong>small companies</strong> (turnover ≤ ₦100m and assets ≤ ₦250m, excluding some professional services) at <strong>0% CIT</strong>; otherwise <strong>30% CIT</strong> plus <strong>4% development levy</strong> on taxable profit. Not FIRS advice.</p>
+<p class="prose" style="font-size:0.9rem">Illustration under common Nigeria Tax Act 2025 framing: <strong>small companies</strong> (turnover ≤ ₦100m and assets ≤ ₦250m, excluding some professional services) at <strong>0% CIT</strong>; otherwise <strong>30% CIT</strong> plus <strong>4% development levy</strong> on taxable profit. Not NRS advice.</p>
 ${ad}
 <div class="tool-panel" data-share-calc data-copy-summary>
 <label for="turnover">Annual turnover (₦)</label><input id="turnover" type="number" min="0" value="250000000" />
@@ -379,7 +379,7 @@ document.getElementById('go').onclick=function(){
   document.getElementById('cit').textContent=fmt(cit);
   document.getElementById('levy').textContent=fmt(levy);
   document.getElementById('total').textContent=fmt(cit+levy);
-  out.textContent='Minimum effective tax for large groups and capital allowances are not modelled. Confirm with FIRS.';
+  out.textContent='Minimum effective tax for large groups and capital allowances are not modelled. Confirm with NRS.';
   ${done}
 };
 document.getElementById('go').click();

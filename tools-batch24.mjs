@@ -230,7 +230,7 @@ document.getElementById('go').click();
 <label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select>
 <label for="h">Height (cm)</label><input id="h" type="number" value="175" />
 <label for="neck">Neck (cm)</label><input id="neck" type="number" step="0.1" value="38" />
-<label for="waist">Waist (cm, at navel)</label><input id="waist" type="number" step="0.1" value="85" />
+<label for="waist">Waist (cm)</label><input id="waist" type="number" step="0.1" value="85" />
 <label for="hip">Hip (cm, women only)</label><input id="hip" type="number" step="0.1" value="95" />
 <button type="button" class="primary" id="go">Calculate</button>
 <p id="out" class="ok"></p>
@@ -290,7 +290,7 @@ document.getElementById('go').click();
       body: `<h1>Steps to miles calculator</h1>${ad}
 <div class="tool-panel">
 <label for="steps">Steps</label><input id="steps" type="number" value="10000" />
-<label for="stride">Stride (inches)</label><input id="stride" type="number" step="0.1" value="30" />
+<label for="stride">Step length (inches)</label><input id="stride" type="number" step="0.1" value="30" />
 <button type="button" class="primary" id="go">Convert</button>
 <div class="stats" id="stats"></div>
 </div>

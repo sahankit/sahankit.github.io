@@ -114,7 +114,7 @@ export const sitePageSeo = {
       {
         h2: "PAYE, VAT and company tax for African markets",
         paragraphs: [
-          "Estimate take-home pay for Nigeria, Kenya, South Africa and Ghana; add or remove VAT by country; plan company tax and UIF; and check M-Pesa send fees. Not FIRS, KRA, SARS or GRA advice.",
+          "Estimate take-home pay for Nigeria, Kenya, South Africa and Ghana; add or remove VAT by country; plan company tax and UIF; and check M-Pesa send fees. Not NRS, KRA, SARS or GRA advice.",
         ],
       },
     ],

@@ -573,7 +573,7 @@ export const micrositeDefs = [
     ],
     faqs: [
       {
-        q: "Are these official FIRS / KRA / SARS / GRA tools?",
+        q: "Are these official NRS / KRA / SARS / GRA tools?",
         a: "No. Independent estimates for planning. Confirm rates and remittances with your local tax authority or payroll provider.",
       },
     ],

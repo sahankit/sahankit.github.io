@@ -80,7 +80,7 @@ document.getElementById('go').click();
       path: "/fraction-calculator.html",
       file: "fraction-calculator.html",
       category: "calculators",
-      title: "Fraction Calculator — Add Two Fractions",
+      title: "Fraction Calculator — Add, Subtract, Multiply, Divide",
       desc: "Add, subtract, multiply, or divide two simple fractions.",
       card: "Fraction calculator",
       cardDesc: "Operate on fractions.",

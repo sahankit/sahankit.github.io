@@ -18,7 +18,7 @@ export const batch20PageSeo = {
       {
         h2: "Private video to MP3 conversion",
         paragraphs: [
-          "This tool is for files you already have on your device. ffmpeg runs as WebAssembly inside Chrome, Edge, or Firefox—Sahankit does not receive your video.",
+          "This tool is for files you already have on your device. ffmpeg runs as WebAssembly inside Chrome, Edge, or Firefox—ToolHQ does not receive your video.",
           "It does not download from YouTube, Instagram, or TikTok URLs. Use platform-approved methods to obtain video first, then convert here if you have the rights.",
         ],
       },

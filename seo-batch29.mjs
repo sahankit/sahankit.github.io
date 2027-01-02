@@ -1,7 +1,7 @@
 /** SEO metadata for batch 29 — Chrome built-in AI tools. */
 
 const aiNote =
-  "Requires desktop Chrome with built-in AI and enough free disk space. Text is processed on your device—not on Sahankit servers.";
+  "Requires desktop Chrome with built-in AI and enough free disk space. Text is processed on your device—not on ToolHQ servers.";
 
 export const batch29PageSeo = {
   "ai-translator.html": {
