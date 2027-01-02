@@ -344,7 +344,7 @@ document.getElementById('go').onclick=async()=>{
       path: "/image-resizer.html",
       file: "image-resizer.html",
       category: "documents",
-      title: "Image Resizer — Max Width or Height",
+      title: "Image Resizer — Set a Maximum Width",
       desc: "Resize images by max width while keeping aspect ratio. Download PNG.",
       card: "Image resizer",
       cardDesc: "Scale image locally.",

@@ -37,7 +37,7 @@ export const validatorRefSection = {
     table: {
       headers: ["Position", "Rule", "Example"],
       rows: [
-        ["1–5", "Letters A–Z (name)", "ABCDE"],
+        ["1–5", "Letters A–Z (the 5th is the first letter of the surname or name)", "ABCDE"],
         ["6–9", "Digits 0–9", "1234"],
         ["10", "Letter A–Z (checksum)", "F"],
         ["4th char", "P=Person, C=Company, H=HUF, F=Firm, A=AOP, T=Trust", "P in EPAPS1234F"],

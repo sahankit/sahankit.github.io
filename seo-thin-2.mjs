@@ -544,7 +544,7 @@ export const thinPageDepth2 = {
         h2: "Why there is no exact conversion",
         paragraphs: [
           "EU sizes go up in steps of two thirds of a centimeter, about 6.7 mm. US sizes go up in steps of one third of an inch, about 8.5 mm. The steps do not line up, so one EU size can fall between two US sizes.",
-          "EU sizes are the same for men and women. US sizes are not. A US women's number is about 1.5 higher than the men's number for the same foot.",
+          "EU sizes are the same for men and women. US sizes are not. In this chart, the US women's number is 1.5 to 2.5 higher than the men's number for the same EU size.",
         ],
       },
       {

@@ -1190,7 +1190,7 @@ t.addEventListener('input',upd); upd();
     path: "/character-counter.html",
     file: "character-counter.html",
     category: "writing",
-    title: "Character Counter — Letters & Bytes Online",
+    title: "Character Counter — Letters, Spaces & Lines",
     desc: "Count characters with and without spaces. Free character counter for tweets, SMS, and forms.",
     card: "Character counter",
     cardDesc: "Character limits for social and forms.",
