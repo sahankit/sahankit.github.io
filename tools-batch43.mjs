@@ -526,7 +526,7 @@ document.getElementById('go').onclick=function(){
       file: "germany-income-tax-calculator.html",
       category: "calculators",
       title: "Germany Income Tax Calculator — Einkommensteuer Estimate",
-      desc: "Rough estimate of German income tax and solidarity surcharge on annual gross salary.",
+      desc: "Rough estimate of German income tax and solidarity surcharge on annual taxable income.",
       card: "Germany income tax",
       cardDesc: "German tax estimate.",
       body: `<h1>Germany income tax calculator</h1>${ad}

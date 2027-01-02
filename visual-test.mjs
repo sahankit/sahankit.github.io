@@ -86,6 +86,8 @@ async function main() {
     for (const vp of VIEWPORTS) {
       const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
       const url = `http://127.0.0.1:${PORT}${pathname}`;
+      // Ads and analytics load at a different moment each time and move the page, so only local files are allowed.
+      await page.route((u) => u.hostname !== "127.0.0.1", (r) => r.abort());
       const resp = await page.goto(url, { waitUntil: "load", timeout: 25000 });
       await page.waitForTimeout(200);
 

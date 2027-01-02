@@ -36,6 +36,7 @@ assert.equal(localeFile("en", "/"), "index.html");
 
 assert.equal(localeHref("hi", "/assets/site.css"), "/assets/site.css");
 assert.equal(localeHref("hi", "/sitemap.xml"), "/sitemap.xml");
+assert.equal(localeHref("hi", "/manifest.webmanifest"), "/manifest.webmanifest");
 assert.equal(localeHref("hi", "/y-chat/"), "/y-chat/");
 assert.equal(localeHref("hi", "#find-tool"), "#find-tool");
 assert.equal(localeHref("hi", "/gst-calculator/"), "/hi/gst-calculator/");

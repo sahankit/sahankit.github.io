@@ -168,7 +168,7 @@ export const batch43PageSeo = {
   },
   "germany-income-tax-calculator.html": {
     metaTitle: "Germany Income Tax Calculator — Einkommensteuer",
-    metaDescription: "Rough German income tax and solidarity surcharge estimate on gross salary.",
+    metaDescription: "Rough German income tax and solidarity surcharge estimate on taxable income.",
     keywords: "germany income tax calculator, einkommensteuer rechner, german tax calculator",
     sitemapPriority: "0.9",
     related: [

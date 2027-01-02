@@ -92,7 +92,7 @@ export function localeHref(locale, href) {
     pathOnly === "/robots.txt" ||
     pathOnly === "/favicon.ico" ||
     pathOnly.startsWith("/y-chat") ||
-    /\.(css|js|xml|svg|json|png|jpe?g|gif|webp|ico|woff2?|txt)$/i.test(pathOnly)
+    /\.(css|js|xml|svg|json|webmanifest|png|jpe?g|gif|webp|ico|woff2?|txt|csv)$/i.test(pathOnly)
   ) {
     return href;
   }

@@ -509,7 +509,7 @@ export const thinPageDepth8 = {
       {
         h2: "Taxable income is less than gross pay",
         paragraphs: [
-          "The field is labeled gross income, but the tariff applies to taxable income (zu versteuerndes Einkommen). Your employer deducts allowances first, including €1,230 for work expenses and a large part of your pension and health contributions.",
+          "Enter taxable income (zu versteuerndes Einkommen), not gross pay, because the tariff applies to taxable income. Your employer deducts allowances first, including €1,230 for work expenses and a large part of your pension and health contributions.",
           "For an employee, taxable income is often many thousands of euros below the gross salary. If you enter gross pay, the result is too high. Use the figure from your last tax assessment if you have one.",
         ],
       },

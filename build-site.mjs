@@ -36,7 +36,7 @@ import { thinPageDepth15 } from "./seo-thin-15.mjs";
 import { thinPageDepth16 } from "./seo-thin-16.mjs";
 import { thinPageDepth17 } from "./seo-thin-17.mjs";
 import { extraRelated, hasEnglishOnlyLinks } from "./seo-link-boost.mjs";
-import { ENGLISH_DESCRIPTIONS } from "./seo-descriptions.mjs";
+import { ENGLISH_DESCRIPTIONS, LOCALE_DESCRIPTIONS } from "./seo-descriptions.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
@@ -2358,7 +2358,7 @@ function writeLocaleCopies(englishPath, title, desc, sharedMain, breadcrumb, sha
     const locTitle = own?.title || titleHit || titleKey(title);
     // No translated title means the copy is mostly English: an indexable duplicate of the English page.
     const untranslated = !titleHit || titleHit === titleKey(title) || titleHit === title;
-    const locDesc = own?.desc || localizedMetaDescription(dict, desc, opts);
+    const locDesc = own?.desc || LOCALE_DESCRIPTIONS[urlPath] || localizedMetaDescription(dict, desc, opts);
     const locMain = withLeadFallback(main, opts, dict);
     const baseNoindex = typeof opts.noindexFor === "function" ? opts.noindexFor(code) : opts.noindex;
     const noindex = Boolean(baseNoindex || untranslated || !keepTranslation(code, englishPath));
