@@ -68,6 +68,11 @@ const GROUPS = [
   [["blog/json-formatter-online-pretty-print-validate"], ["json-formatter", "json-minifier", "json-path-finder"], false],
   [["blog/oz-to-ml-and-kmh-to-mph-converters"], ["fluid-ounces-to-ml-converter", "kph-to-mph-converter", "mph-to-kph-converter"], false],
   [["blog/sip-calculator-how-to-estimate-returns"], ["sip-calculator", "step-up-sip-calculator", "mutual-fund-returns-calculator"], false],
+  // Pages that fewer than three others linked to (2 January 2027).
+  [["png-to-pdf"], ["jpg-to-pdf", "merge-pdf", "image-converter", "webp-to-png-converter", "svg-to-png-converter"], false],
+  [["pdf-info-viewer"], ["pdf-page-counter", "compress-pdf", "split-pdf", "photo-metadata-viewer"], false],
+  [["percentage-to-cgpa-calculator"], ["cgpa-calculator", "gpa-calculator", "percentage-calculator", "semester-gpa-calculator"], false],
+  [["security"], ["password-generator", "password-strength", "passphrase-generator"], false],
 ];
 
 /** Titles for pages that are not in the tool list. */
@@ -88,6 +93,7 @@ const LABELS = {
   "pan-card-photo-signature-resizer": "PAN card photo and signature resizer",
   "pan-card-photo-20kb": "PAN card photo under 20 KB",
   "upi-qr-fixed-amount": "UPI QR code with a fixed amount",
+  security: "Security and password tools",
   "guides/budget-2027-income-tax": "Budget 2027 income tax guide",
   "blog/free-online-word-counter-for-seo-writers": "Word counter for SEO writers",
   "blog/gst-inclusive-vs-exclusive-calculator": "GST inclusive vs exclusive",

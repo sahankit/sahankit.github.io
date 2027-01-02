@@ -26,7 +26,7 @@ export const batch41PageSeo = {
     keywords: "apy calculator, atal pension yojana calculator, apy monthly contribution, apy pension calculator",
     sitemapPriority: "0.85",
     related: [
-      { href: "/nps-calculator/", label: "NPS calculator" },
+      { href: "/nps-tier-1-calculator/", label: "NPS calculator" },
       { href: "/ppf-calculator/", label: "PPF calculator" },
       { href: "/india/", label: "India tools" },
     ],

@@ -36,6 +36,7 @@ import { thinPageDepth15 } from "./seo-thin-15.mjs";
 import { thinPageDepth16 } from "./seo-thin-16.mjs";
 import { thinPageDepth17 } from "./seo-thin-17.mjs";
 import { extraRelated, hasEnglishOnlyLinks } from "./seo-link-boost.mjs";
+import { ENGLISH_DESCRIPTIONS } from "./seo-descriptions.mjs";
 import { guidePageDepth } from "./seo-guides-depth.mjs";
 import { growthPageDepth } from "./seo-growth-depth.mjs";
 import { buildEmbedPages, buildEmbedLanding } from "./embed-widgets.mjs";
@@ -680,6 +681,8 @@ function page(urlPath, title, desc, mainHtml, breadcrumb = "", opts = {}) {
   const lang = opts.lang || DEFAULT_LOCALE;
   const dir = opts.dir || "ltr";
   const pagePath = opts.pagePath || canonicalPath;
+  // English only: translated descriptions are looked up by the older English text.
+  if (lang === DEFAULT_LOCALE) desc = ENGLISH_DESCRIPTIONS[canonicalPath] || desc;
   return `<!DOCTYPE html>
 <html lang="${lang}"${dir === "rtl" ? ' dir="rtl"' : ""} ${uiDataAttrs(lang)}>
 <head>${headCommon(title, desc, canonicalPath, opts.keywords || "", opts)}
@@ -3139,6 +3142,7 @@ for (const post of chatBlogPosts) {
 ${ad}
 ${post.html}
 ${blogPostCta(post)}
+<p>Read next: ${chatBlogPosts.filter((p) => p !== post).map((p) => `<a href="${p.path}">${escapeMeta(p.title)}</a>`).join(" · ")}</p>
 <p>More: <a href="/y-chat/blog/">all chat posts</a> · <a href="/guides/y-chat-guide/">Y-Chat guide</a> · <a href="/y-chat/chat-rooms.html">rooms</a> · <a href="/y-chat/messenger.html">messenger</a></p>
 </article>`;
   const opts = {
